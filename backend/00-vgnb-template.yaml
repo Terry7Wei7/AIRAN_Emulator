@@ -1,0 +1,87 @@
+# O1 PM exporter template. Rendered once per gNB by O1AgentProvisioningService.
+# Build image: docker build -t airan-o1-agent:v17-pm-utc -f backend/o1-agent/netconf/Dockerfile backend/o1-agent
+# Required Secret in ranemu: o1-agent-credentials
+# Keys: DB_USER, DB_PASSWORD, FTP_USER, FTP_PASSWORD
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${AGENT_NAME}
+  namespace: ranemu
+  labels:
+    app: o1-pm-agent
+    scene-id: "${SCENE_ID}"
+    gnb-id: "${GNB_ID}"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      agent: ${AGENT_NAME}
+  template:
+    metadata:
+      labels:
+        app: o1-pm-agent
+        agent: ${AGENT_NAME}
+        scene-id: "${SCENE_ID}"
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: o1-agent
+          image: airan-o1-agent:v17-pm-utc
+          volumeMounts:
+            - {name: ssh-hostkey, mountPath: /run/ssh-hostkey, readOnly: true}
+            - {name: pm-data, mountPath: /var/lib/o1}
+            - {name: sftp-hostkeys, mountPath: /run/sftp-hostkeys, readOnly: true}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+            - {name: netconf, containerPort: 830}
+          readinessProbe:
+            exec:
+              command: [python, /app/netconf/ready.py]
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          envFrom:
+            - secretRef:
+                name: o1-agent-credentials
+                optional: true
+          env:
+            - {name: SCENE_ID, value: "${SCENE_ID}"}
+            - {name: GNB_ID, value: "${GNB_ID}"}
+            - {name: RU_IDS, value: ${RU_IDS}}
+            - {name: DB_HOST, value: central-db.shared-infra.svc.cluster.local}
+            - {name: DB_PORT, value: "3306"}
+            - {name: DB_NAME, value: oran_twin_shared}
+            - {name: FTP_HOST, value: "140.96.102.9"}
+            - {name: FTP_PORT, value: "21"}
+            - {name: FTP_DIRECTORY, value: ${FTP_DIRECTORY}}
+            - {name: FTP_SERVER_ENABLED, value: "false"}
+            - {name: FTP_SERVER_PUBLIC_HOST, value: "140.96.102.38"}
+            - {name: SYSREPO_SHM_PREFIX, value: "airan_o1"}
+            - {name: PM_DELIVERY_MODE, value: "sftp"}
+            - {name: O1_COMPAT_PROFILE, value: "pegatron"}
+            # Legacy rows on this installation were verified 8 hours behind UTC.
+            # Canonical recordedAtEpochMs rows ignore this correction. New installations use 0.
+            - {name: PM_LEGACY_TIMESTAMP_OFFSET_SECONDS, value: "28800"}
+            - {name: PM_SFTP_HOST, value: "140.96.102.9"}
+            - {name: PM_SFTP_PORT, value: "22"}
+            - {name: PM_SFTP_DIRECTORY, value: "/home/k200/PMemu"}
+            - {name: PM_INTERVAL_SECONDS, value: "15"}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL], add: [NET_BIND_SERVICE, CHOWN]}
+      volumes:
+        - name: ssh-hostkey
+          secret:
+            secretName: ${AGENT_NAME}-ssh-hostkey
+            defaultMode: 0400
+        - name: pm-data
+          persistentVolumeClaim:
+            claimName: ${AGENT_NAME}-pm-data
+        - name: sftp-hostkeys
+          secret:
+            secretName: o1-sftp-hostkeys

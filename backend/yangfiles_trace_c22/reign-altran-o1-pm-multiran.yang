@@ -1,0 +1,24 @@
+module reign-altran-o1-pm-multiran {
+  yang-version 1.1;
+  namespace "urn:reign-altran-o1-pm-multiran:1.0";
+  prefix reign-altran-o1-pm-multiran;
+
+  import _3gpp-common-measurements {
+    prefix meas3gpp;
+  }
+
+  description
+    "Altran o1 pm proprietary for multiran";
+
+  list multiran-pm {
+    key "ran-id";
+    leaf ran-id {
+      type string;
+      description
+        "indicate ran id";
+    }
+    container reign-pm-measurement-job-control {
+      uses meas3gpp:MeasurementSubtree;
+    }
+  }
+}

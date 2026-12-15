@@ -1,0 +1,406 @@
+module reign-altran-o1-cm {
+  yang-version 1.1;
+  namespace "urn:reign-altran-o1-cm:1.0";
+  prefix reign-altran-o1-cm;
+
+  description
+    "Altran o1 cm proprietary";
+
+  container gNodeB_CU_Configuration {
+    leaf GNB_F1U_CU_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_NGU_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_PDCP_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_OAM_AGNT_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_SNMP_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_CU_SDM_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_HRM_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_UEMR_RRC_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_UEMR_L3_API_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_BHSCTP_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_FHSCTP_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_CEC_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_TRM_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_ADPT_L3S_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_L3_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_RRM_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_SON_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_TR069_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_CU_OAM_CLI_INTERFACE_IP_ADDRESS {
+      type string;
+    }
+    leaf GNB_CU_OAM_IP_ADDRESS {
+      type string;
+    }
+  }
+
+  container gNB_DU_Configuration {
+    leaf DUCLI_IP_ADDRESS {
+      type string;
+    }
+    leaf DUF1U_IP_ADDRESS {
+      type string;
+    }
+    leaf RLC_IP_ADDRESS {
+      type string;
+    }
+    leaf MAC_IP_ADDRESS {
+      type string;
+    }
+    leaf DUMGR_IP_ADDRESS {
+      type string;
+    }
+    leaf DUOAM_IP_ADDRESS {
+      type string;
+    }
+  }
+
+  container Proprietary_gNodeB_CU_Data_Model {
+    container gNodeBParams {
+      container stack_config {
+        container L3Params {
+          container F1AP {
+            container du_CommInfo {
+              leaf IPAddr {
+                type string;
+              }
+              container NR-CGI {
+                leaf CellIdentity {
+                  type string;
+                }
+                leaf PLMNID {
+                  type string;
+                }
+              }
+            }
+          }
+        }
+        container L2params {
+          container F1UParams {
+            container NRCGI {
+              leaf Cell_Identity {
+                type string;
+              }
+              leaf PLMN_ID {
+                type string;
+              }
+            }
+          }
+          container EGTPUParams {
+            container NRCGI {
+              leaf Cell_Identity {
+                type string;
+              }
+              leaf PLMN_ID {
+                type string;
+              }
+            }
+          }
+          container PDCPParams {
+            container NRCGI {
+              leaf Cell_Identity {
+                type string;
+              }
+              leaf PLMN_ID {
+                type string;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  container Proprietary_gNodeB_DU_Data_Model {
+    container gNBDUParams {
+      container CbsdProvisioningParams {
+        leaf cbsdEnabled {
+          type string;
+          description
+            "1: enable, 0: disalbe";
+        }
+        leaf sasUrl {
+          type string;
+        }
+      }
+    }
+  }
+
+  container UserDefined_TR196_gNodeB_CU_Data_Model {
+    container InternetGatewayDevice {
+        container LANDevice {
+          container LAN_HostConfigManagement {
+            leaf IPInterfaceNumberOfEntries {
+              type string;
+            }
+            list IPInterface {
+              key X_VENDOR_INTERFACE_TYPE;
+              leaf Enable {
+                type string;
+              }
+              leaf IPInterfaceIPAddress {
+                type string;
+              }
+              leaf IPInterfaceSubnetMask {
+                type string;
+              }
+              leaf IPInterfaceAddressingType {
+                type string;
+              }
+              leaf X_VENDOR_INTERFACE_TYPE {
+                type string;
+              }
+              leaf X_VENDOR_SOURCE_PORT_NUMBER {
+                type string;
+              }
+            }
+          }
+        }
+        container Services {
+          leaf FAPServiceNumberOfEntries {
+            type string;
+          }
+          container FAPService {
+            container FAPControl {
+              container NR {
+                container Gateway {
+                  leaf NumOfSupportedAmf {
+                    type string;
+                  }
+                  container AMF {
+                    leaf NGSigLinkServerList {
+                      type string;
+                    }
+                  }
+                }
+              }
+            }
+            container CellConfig {
+              container LTE {
+                container RAN {
+                  container Common {
+                    leaf PLMNListNumberOfEntries {
+                      type string;
+                    }
+                    container PLMNListItem {
+                      leaf Enable {
+                        type string;
+                      }
+                      leaf PLMNID {
+                        type string;
+                      }
+                    }
+                    leaf PLMNID {
+                      type string;
+                    }
+                    leaf CellIdentity {
+                      type string;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+    }
+  }
+
+  container UserDefined_TR196_gNodeB_DU_Data_Model {
+    container InternetGatewayDevice {
+      leaf FrequencySetting {
+        type enumeration {
+          enum N79_48;
+          enum N78_34;
+          enum N78_37;
+          enum N79_48_2;
+          enum N78_34_2;
+          enum N48_358;
+          enum N48_363;
+          enum N48_368;
+          enum N77_38;
+          enum unknown;
+        }
+      }
+      container LANDevice {
+        container LAN_HostConfigManagement {
+          leaf IPInterfaceNumberOfEntries {
+            type string;
+          }
+          container IPInterface {
+            leaf IPInterfaceIPAddress_1 {
+              type string;
+            }
+            leaf IPInterfaceIPAddress_2 {
+              type string;
+            }
+          }
+        }
+      }
+      container Services {
+        leaf FAPServiceNumberOfEntries {
+          type string;
+        }
+        container FAPService {
+          container CBSDConfig {
+            container RegistrationParams {
+              leaf UserId {
+                type string;
+              }
+              leaf FccId {
+                type string;
+              }
+              leaf CbsdSerialNumber {
+                type string;
+              }
+            }
+          }
+          container FAPControl {
+            container NR {
+              container Gateway {
+                leaf F1APSigLinkServer {
+                  type string;
+                }
+              }
+            }
+          }
+          container CellConfig {
+            container FIVEGNR {
+              container RAN {
+                container CommonInfo {
+                  leaf PLMNListNumberOfEntries {
+                    type string;
+                  }
+                  container PLMNList {
+                    leaf IsPrimary {
+                      type string;
+                    }
+                    leaf PLMNID {
+                      type string;
+                    }
+                    leaf SNSSAINumberOfEntries {
+                      type string;
+                    }
+                    container SNSSAIList {
+                      leaf Slice_SST {
+                        type string;
+                      }
+                      leaf Slice_SD {
+                        type string;
+                      }
+                    }
+                  }
+                  leaf CellIdentity {
+                    type string;
+                  }
+                  leaf NRPCI {
+                    type string;
+                  }
+                  leaf FIVEGSTAC {
+                    type string;
+                  }
+                }
+                container MacParams {
+                  container PHYCommInfo {
+                    container SelfInfo {
+                      leaf IPV4Address {
+                        type string;
+                      }
+                    }
+                  }
+                }
+                container PhyParams {
+                  container MeasurementTimingConfiguration {
+                    leaf frequencyAndTimingCount {
+                      type string;
+                    }
+                  }
+                  leaf DlBwpCount {
+                    type string;
+                  }
+                  container BwpConfig {
+                    leaf DlBwpCount {
+                      type string;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  container cbsd_configurations {
+    container cbsdConfigurationParams {
+      leaf cbsd_cpi_protectedHeader {
+        type string;
+      }
+      leaf cbsd_cpi_encodedCpiSignedData {
+        type string;
+      }
+      leaf cbsd_cpi_digitalSignatur {
+        type string;
+      }
+    }
+  }
+
+  container state_data {
+    config false;
+    container NCI {
+        leaf gNB_ID {
+          type string;
+        }
+        leaf cell_ID {
+          type string;
+        }
+    }
+    leaf nr_band {
+      type string;
+    }
+    leaf nr_mode {
+      type string;
+    }
+    leaf dl_arfcn {
+      type string;
+    }
+    leaf scs {
+      type string;
+    }
+  }
+}

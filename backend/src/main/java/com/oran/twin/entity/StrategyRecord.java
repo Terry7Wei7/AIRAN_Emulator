@@ -16,7 +16,7 @@ public class StrategyRecord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** cell-split / energy-night / downtilt */
+    /** radio-control / interference-management */
     @Column(nullable = false, length = 32)
     private String strategyKey;
 

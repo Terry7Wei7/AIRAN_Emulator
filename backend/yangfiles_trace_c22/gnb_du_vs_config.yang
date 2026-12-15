@@ -1,0 +1,137 @@
+module gnb_du_vs_config {
+		yang-version 1.1;
+
+		//namespace "http://tail-f.com/ns/example/gnb-du";
+		namespace "urn:rdns:com:radisys:nr:gnb-du";
+		prefix "duVsConfig";
+
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+                import gnb_log_vs_config { prefix logVsConfig; }
+                import gnb_sctp_vs_config {prefix sctpVsConfig; }
+                import gnb_cell_du_vs_config { prefix cellDuVsConfig; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO ";
+
+                contact
+                      " Author: Balaji Shankaran
+                      <mailto:balaji.shankaran@radisys.com>";
+
+		description "Vendor Specific GNBDU parameters ";
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+
+		grouping flowCtrlCfgInfo {
+
+				leaf maxRlcSduQSize {
+						type uint16 {
+								range "100..10000" {
+										error-message "Maximum Queue size of RLC SDUs should be between 100 to 10000";
+								}
+						}
+						description "This contains Maximum Queue size of RLC SDUs";
+						mandatory false;
+				}
+
+				leaf rlcSduQLwrThr {
+						type uint16 {
+								range "0..10000" {
+										error-message "RLC SDU Queue lower threshold should be between 0 and 10000";
+								}
+						}
+						must ". <= ../rlcSduQUprThr and " + " . <= ../maxRlcSduQSize" {
+								error-message "Lower Threshold should be less than or equal to Upper Threshold and Max Rlc Sdu size";
+						}
+						description "This contains RLC SDU Queue lower threshold";
+						mandatory false;
+				}
+
+				leaf rlcSduQUprThr {
+						type uint16 {
+								range "0..10000" {
+										error-message "RLC SDU Queue upper threshold should be between 0 and 10000";
+								}
+						}
+						must ". >= ../rlcSduQLwrThr and " + ". <= ../maxRlcSduQSize" {
+								error-message "Upper Threshold should be greater than or equal to Lower Threshold but less than or equal to Max Rlc Sdu size";
+						}
+						description "This contains RLC SDU Queue upper threshold";
+						mandatory false;
+				}
+
+				leaf nrupFlowCtrlTmrInMS {
+						type uint16 {
+								range "1..65535" {
+										error-message "NR user plane flow control timer should in [1,65535] in Milliseconds";
+								}
+						}
+						description "NR user plane flow control timer in Milliseconds";
+						mandatory false;
+				}
+
+				leaf enNrupMissingReport {
+						type uint8 {
+								range 1..255 {
+										error-message "Value should be in the range of [1,255]";
+								}
+						}
+						mandatory false;
+				}
+
+		} //flow_ctrl_cfg_info
+
+		grouping nsSysCfg {
+				leaf nsiId {
+						type uint32 {
+								range "1..8" {
+										error-message "nsi id should be between 1 to 8";
+								}
+						}
+						description "This contains nsi id";
+				}
+
+				leaf-list coreList {
+						type uint16;
+						max-elements 21;
+						description "This contains the core list";
+				}
+		}
+
+		grouping  nsSysInfo{
+
+				list nsSysCfg {
+						key nsiId;
+						uses nsSysCfg;
+						max-elements 21;
+				}
+
+
+		} //ns_sys_cfg_vect
+
+		grouping gnbDuVsConfig {
+			 	description "Contains Vendor specific configuration at GNBDU Level";
+                                uses logVsConfig:gnbLogVsConfigDu;
+                                uses sctpVsConfig:gnbSctpVsConfig;
+				uses nsSysInfo;
+				uses flowCtrlCfgInfo;
+		} //gnbDuVsConfig
+
+		grouping gnbDuConfig {
+			 	description "Contains specific configuration at GNBDU Level";
+				leaf id {
+						config "true";
+						description "";
+						type nrmtype3gpp:t_dn;
+				}
+				uses gnbDuVsConfig;
+				list gnbCellDuVsConfig { 
+						key "id";
+						uses cellDuVsConfig:gnbCellDuVsConfig; 
+						max-elements 21;
+				}
+		} //gnbDuConfig
+
+} //module

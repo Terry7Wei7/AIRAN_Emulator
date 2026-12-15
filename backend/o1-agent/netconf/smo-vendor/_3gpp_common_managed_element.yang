@@ -1,0 +1,112 @@
+module _3gpp_common_managed_element {
+	yang-version 1.1;
+	namespace "urn:3gpp:tsg:sa5:nrm:ManagedElement";
+	prefix "me3gpp";
+	import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+	import _3gpp_common_top { prefix top3gpp; }
+	import _3gpp_common_vs_data_container {prefix vsData3gpp; }
+	import _3gpp_common_measurements { prefix meas3gpp; }
+	import _3gpp_common_trace { prefix trace3gpp; } // Added `24/12/18 for Groundhog Tech.
+	import _3gpp_common_subscription_control { prefix subscr3gpp; }
+	import _3gpp_common_fm { prefix fm3gpp; }
+
+	organization "Radisys India Private Limited
+		Copyright TODO";
+
+	contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+
+
+	description "define basic ManagedElement which will be augmented by other IOCs";
+
+	revision 2018-07-31 {
+		description "Initial revision";
+	}
+
+	feature MeasurementsUnderManagedElement {
+		description "The MeasurementSubtree shall be contained under ManageElement";
+	}
+
+	feature FmUnderManagedElement {
+		description "The FmSubtree shall be contained under ManageElement";
+	}
+
+	grouping ManagedElement {
+		uses top3gpp:Top;
+		leaf id {
+			config "true";
+			description "";
+			type nrmtype3gpp:t_dn;
+		}
+		leaf vendorName {
+			mandatory "false";
+			//config "false";
+			config "true";
+			description "";
+			type string;
+		}
+		leaf userDefinedState {
+			config "true";
+			description "";
+			type string;
+		}
+		leaf swVersion {
+			mandatory "false";
+			//config "false";
+			config "true";
+			description "";
+			type string;
+		}
+		leaf dnPrefix {
+			mandatory "false";
+			//config "false";
+			config "true";
+			description "";
+			type string;
+		}
+		leaf userLabel {
+			description "";
+			config "true";
+			type string;
+		}
+		leaf locationName {
+			mandatory "false";
+			//config "false";
+			config "true";
+			type string;
+		}
+		leaf-list managedBy {
+			description "";
+			//config "false";
+			config "true";
+			type nrmtype3gpp:t_dn;
+			max-elements 1;
+		}
+		leaf-list managedElementTypeList {
+			min-elements "0";
+			//config "false";
+			config "true";
+			description "";
+			type string;
+			max-elements 1;
+		}	
+		list vsDataContainer {
+			key "id";
+			min-elements "0";
+			max-elements 21;
+			uses vsData3gpp:VsDataContainer;
+		}
+
+		uses meas3gpp:Measurements;
+		uses trace3gpp:TraceSubtree; // Added 24/12/18  for Groundhog Tech.
+
+		uses meas3gpp:MeasurementSubtree;
+		uses meas3gpp:MeasurementSubtree2;
+
+		uses fm3gpp:FmSubtree;
+
+		uses subscr3gpp:SubscriptionControlSubtree;
+	}
+}
+
+
+

@@ -1,0 +1,36 @@
+module airan-oran-pm {
+  yang-version 1.1;
+  namespace "urn:airan:oran-pm:1.0";
+  prefix aop;
+  import o-ran-performance-management { prefix opm; }
+  revision 2026-11-13 { description "Simulation KPI bridge, not physical O-RU instrumentation."; }
+  grouping sample {
+    leaf start-time { type string; }
+    leaf end-time { type string; }
+    leaf sample-count { type uint32; }
+    leaf source { type string; }
+    list cell {
+      key ru-id;
+      leaf ru-id { type string; }
+      list metric {
+        key name;
+        leaf name { type string; }
+        leaf value { type decimal64 { fraction-digits 6; } }
+        leaf unit { type string; }
+      }
+    }
+  }
+  augment "/opm:performance-measurement-objects" {
+    leaf simulation-measurement-active { type boolean; default true; }
+    leaf simulation-measurement-interval { type uint16 { range "1..3600"; } units seconds; default 10; }
+    container simulation-capabilities {
+      config false;
+      leaf description { type string; }
+      leaf-list supported-metric { type string; }
+    }
+    container simulation-measurement-result { config false; uses sample; }
+  }
+  augment "/opm:measurement-result-stats" {
+    container simulation-measurement-result { uses sample; }
+  }
+}

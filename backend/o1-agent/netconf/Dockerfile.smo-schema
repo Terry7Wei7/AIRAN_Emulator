@@ -1,0 +1,4 @@
+# Incremental dual-model build for a cluster already holding the v8 PM image.
+FROM airan-o1-agent:v8-pm-phase2 AS schema
+COPY netconf/smo-vendor/ /app/netconf/smo-vendor/
+RUN yanglint -p /app/netconf/smo-vendor -p /app/netconf/3gpp-rel17 /app/netconf/smo-vendor/_3gpp_nr_nrm.yang /app/netconf/3gpp-rel17/_3gpp-common-managed-element.yang /app/netconf/3gpp-rel17/_3gpp-nr-nrm-gnbdufunction.yang /app/netconf/3gpp-rel17/_3gpp-nr-nrm-nrcelldu.yang /app/netconf/airan-3gpp-profile.yang /app/netconf/airan-3gpp-pm.yang

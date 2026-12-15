@@ -1,12 +1,32 @@
 package com.oran.twin.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonAlias;
 import lombok.Data;
 
 import java.util.List;
 
 @Data 
 public class Topology {
+
+    // 💡 接收 JSON 最外層的 scene_name (例如 "5f")
+    @JsonProperty("scene_name")
+    private String sceneName;
+
+    @JsonProperty("scene_id")
+    private Long sceneId;
+
+    @JsonProperty("radio_control_reservations")
+    private com.fasterxml.jackson.databind.JsonNode radioControlReservations;
+
+    @JsonProperty("propagation_model")
+    private String propagationModel;
+
+    @JsonProperty("propagation_comparison")
+    private com.fasterxml.jackson.databind.JsonNode propagationComparison;
+
+    @JsonProperty("propagation_details")
+    private com.fasterxml.jackson.databind.JsonNode propagationDetails;
 
     private Meta meta;
 
@@ -23,6 +43,10 @@ public class Topology {
     // =========================================================
     @Data
     public static class Meta {
+        
+        // 💡 同時於 meta 內接收 scene_name
+        @JsonProperty("scene_name")
+        private String sceneName;
 
         @JsonProperty("generated_at")
         private String generatedAt;
@@ -116,6 +140,8 @@ public class Topology {
         // "100 MHz"
         private String bandwidth;
 
+        private Integer arfcn;
+
         // 15 / 30 / 60
         @JsonProperty("scs_khz")
         private Integer scsKhz;
@@ -131,12 +157,18 @@ public class Topology {
     @Data
     public static class RadioUnitDTO {
 
+        private Boolean enabled;
+
         @JsonProperty("ru_id")
         private String ruId;
 
         private Position3D position;
 
         private Antenna antenna;
+        // ===== gNB Config =====
+
+        @JsonProperty("gnb_id")
+        private Integer gnbId;
 
         // ===== 5G Cell Config =====
 
@@ -145,9 +177,22 @@ public class Topology {
 
         // Physical Cell ID
         private Integer pci;
+        // Cell Local ID
+        @JsonProperty("cell_id")
+        private Integer cellId;
+
+        // NR Cell Identity
+        private Long nci;
+        
+        // 一個 gNB 可以服務多個 Cell
+        @JsonProperty("served_cells")
+        private List<ServedCellDTO> servedCells;
 
         // NR Absolute RF Channel Number
         private Integer arfcn;
+
+        @JsonAlias("Frequency")
+        private String frequency;
 
         @JsonProperty("tx_power_dbm")
         private Double txPowerDbm;
@@ -161,7 +206,18 @@ public class Topology {
         @JsonProperty("tdd_pattern")
         private String tddPattern;
     }
+    // =========================================================
+    // SERVED CELL
+    // =========================================================
+    @Data
+    public static class ServedCellDTO {
 
+        // NR Cell Identity
+        private Long nci;
+
+        // Physical Cell ID
+        private Integer pci;
+    }
     // =========================================================
     // RU POSITION
     // =========================================================
@@ -184,6 +240,8 @@ public class Topology {
     @Data
     public static class Antenna {
 
+        private String pattern;
+
         @JsonProperty("azimuth_deg")
         private Double azimuthDeg;
 
@@ -199,6 +257,8 @@ public class Topology {
     // =========================================================
     @Data
     public static class UserEquipmentDTO {
+
+        private Boolean active;
 
         @JsonProperty("ue_id")
         private String ueId;
@@ -218,6 +278,14 @@ public class Topology {
 
         @JsonProperty("calculated_sinr")
         private Double calculatedSinr;
+
+        private Integer cqi;
+
+        @JsonProperty("mcs_index")
+        private Integer mcsIndex;
+
+        @JsonProperty("spectral_efficiency")
+        private Double spectralEfficiency;
         
         // =====================================================
         // 新增：Performance Metrics (吞吐量與 RB 資源分配)
@@ -241,6 +309,19 @@ public class Topology {
         @JsonProperty("rb_width")
         private Integer rbWidth;
 
+        @JsonProperty("rb_start_ul")
+        private Integer rbStartUl;
+        @JsonProperty("rb_width_ul")
+        private Integer rbWidthUl;
+        @JsonProperty("rb_controlled")
+        private Boolean rbControlled;
+        @JsonProperty("required_prbs_dl")
+        private Long requiredPrbsDl;
+        @JsonProperty("required_prbs_ul")
+        private Long requiredPrbsUl;
+        @JsonProperty("rb_congested")
+        private Boolean rbCongested;
+
         // =====================================================
         // Serving Cell Info
         // =====================================================
@@ -257,6 +338,12 @@ public class Topology {
 
         @JsonProperty("handover_target_ru_id")
         private String handoverTargetRuId;
+
+        @JsonProperty("handover_from_ru_id")
+        private String handoverFromRuId;
+
+        @JsonProperty("handover_rsrp_diff_db")
+        private Double handoverRsrpDiffDb;
 
         // =====================================================
         // Neighbor Measurements
@@ -277,6 +364,9 @@ public class Topology {
 
         @JsonProperty("y_m")
         private Double yM;
+
+        @JsonProperty("height_m")
+        private Double heightM;
     }
 
     // =========================================================
@@ -319,6 +409,9 @@ public class Topology {
 
         private Integer arfcn;
 
+        @JsonAlias("Frequency")
+        private String frequency;
+
         // ===== Cell Type =====
 
         private Boolean serving;
@@ -332,6 +425,18 @@ public class Topology {
 
         @JsonProperty("path_loss_db")
         private Double pathLossDb;
+
+        @JsonProperty("channel_gain_db")
+        private Double channelGainDb;
+
+        @JsonProperty("path_count")
+        private Integer pathCount;
+
+        @JsonProperty("wall_count")
+        private Integer wallCount;
+
+        @JsonProperty("wall_loss_db")
+        private Double wallLossDb;
 
         @JsonProperty("rsrp_dbm")
         private Double rsrpDbm;
@@ -365,6 +470,14 @@ public class Topology {
     // =========================================================
     @Data
     public static class WallDTO {
+
+        private String material;
+
+        @JsonProperty("height_m")
+        private Double heightM;
+
+        @JsonProperty("thickness_m")
+        private Double thicknessM;
 
         @JsonProperty("x1_m")
         private Double x1M;

@@ -1,0 +1,73 @@
+module gnb_xnc_vs_config {
+		yang-version 1.1;
+
+		namespace "urn:rdns:com:radisys:nr:gnb_xnc";
+		prefix "xncVsConfig";
+
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "Vendor Specific XNC parameters ";
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+
+		grouping nrNeighbourCellId {
+				leaf id {
+						description "This Contains value of neighbour Cell ID List";
+						type nrmtype3gpp:t_dn;
+				}
+				uses nrmtype3gpp:pLMNId;
+				leaf gNBId {
+						description "It identifies a gNB within a PLMN. See gNB Identifier (gNB ID) of subclause 8.2 of 3GPP TS 38.300 [3]). See Global gNB ID in subclause 9.3.1.6 of 3GPP TS 38.413 [5]. ";
+						type uint32;
+						mandatory "false";
+						config "true";
+				}
+				leaf nrCellId {
+						type uint32;
+						mandatory "false";
+						config "true";
+						description "This Contains value of nr Cell ID";
+				}
+		}
+
+		grouping gnbXncVsConfig{
+				description "Vendor Specific Data Container Xn interface";
+
+				leaf id {
+						config "true";
+						description "";
+						type nrmtype3gpp:t_dn;
+				}
+
+				leaf xncSctpAssocType {
+						type nrmtype3gpp:sctpAssocType;
+						mandatory "false";
+						config "true";
+						description "This contains sctp association type";
+				}
+				leaf xncTimeToWaitInSec {
+						type uint32;
+						must " . = '1' or " + " . = '2' or " + " . = '5' or " + " . = '10' or " + " . = '20' or " + " . = '60' "{
+							error-message "xncTimeToWaitInSec must be one of 1,2,5,10,20,60 according to specification";
+				}          
+						units seconds; 
+						mandatory "false";
+						config "true";
+						description "DU Interface procedure backoff Time  in seconds";
+				}
+				list nrNeighbourCellId {
+						key "id";
+						uses nrNeighbourCellId;
+						max-elements 21;
+				}
+		} //gnbXncVsConfig
+} //module

@@ -1,0 +1,88 @@
+module gnb_sctp_vs_config {
+		yang-version 1.1;
+
+		namespace "urn:rdns:com:radisys:nr:gnb-sctp";
+		prefix "sctpVsConfig";
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "Vendor Specific SCTP parameters ";
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+		grouping gnbSctpVsConfig{
+
+				leaf numOutboundStreams {
+						type uint16 {
+								range 0..255 {
+										error-message "Value should be in the range of [0,255]";
+								}
+						}
+						description "Number of outbound streams";
+						must ". != '0' " {
+								error-message "out bound stream number should not be 0";
+						}
+						mandatory false;
+						config true;
+				}
+
+				leaf maxInboundStreams{
+						type uint16 {
+								range 0..255 {
+										error-message "Value should be in the range of [0,255]";
+								}
+						}
+						description "The gNB-DU ID is independently configured from cell identifiers, i.e. no connection between gNB-DU ID and cell identifiers";
+						must ". != '0' " {
+								error-message "max in bound stream number should not be 0";
+						}
+						mandatory false;
+						config true;
+				}
+
+				leaf maxInitAttempts{
+						type uint16 {
+								range "1..30" {
+										error-message "attempts should be in range 1 to 30";
+								}
+						}
+						must ". = '5' " {
+							error-message "max number of attempts should be 5 according to rsys.";
+						}
+						description "This contains maximum number of attempts";
+						mandatory false;
+						config true;
+				}
+
+				leaf heartBeatIntervalInMs{
+						type uint16 {
+								range "0..10000" {
+										error-message "value should be in range 0 to 10000 milliseconds";
+								}
+						}
+						description "This contains hb interval in Milliseconds";
+						mandatory false;
+						config true;
+				}
+
+				leaf maxPathRetx{
+					type uint16 {
+						range "1..30" {
+							error-message "value should be in range 1 to 30";
+						}
+					}
+					must ". = '1' " {
+						error-message "maxPathRetx should be 1 according to rsys.";
+					}
+					mandatory false;
+					config true;
+				}
+		} //gnbSctpVsConfig
+
+} //module

@@ -1,0 +1,5 @@
+# Test-only image. Does not deploy or contact the running emulator/SMO.
+FROM airan-o1-agent:v9-smo-dual
+RUN pip install --no-cache-dir paramiko==3.5.1
+COPY netconf/integration_smo.py /app/netconf/integration_smo.py
+RUN python /app/netconf/integration_smo.py

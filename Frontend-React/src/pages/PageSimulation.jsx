@@ -1,22 +1,11 @@
+import { APP_THEME as C } from '../theme';
 // src/pages/PageSimulation.jsx
 
 import { useState, useRef, useEffect } from 'react';
 import useOranStore from '../hooks/useOranStore';
 import { runSimulation } from '../api/api';
 
-const C = {
-  bg: '#02080f',
-  bg2: '#050e1a',
-  panel: '#071525',
-  p2: '#0a1c2e',
-  border: '#0f2840',
-  cyan: '#22d3ee',
-  green: '#10b981',
-  yellow: '#f59e0b',
-  red: '#ef4444',
-  text: '#cbd5e1',
-  t2: '#4a7090'
-};
+
 
 export default function PageSimulation({ onGoStrategy }) {
   const { kpi, snapshotId, setSimResult } = useOranStore();
@@ -57,7 +46,7 @@ export default function PageSimulation({ onGoStrategy }) {
     ctx.fillRect(0, 0, W, H);
 
     // 網格
-    ctx.strokeStyle = 'rgba(15,40,64,0.3)';
+    ctx.strokeStyle = C.border;
     ctx.lineWidth = 0.5;
     for (let x = 0; x < W; x += 35) {
       ctx.beginPath();
@@ -129,7 +118,7 @@ export default function PageSimulation({ onGoStrategy }) {
 
       ctx.fillStyle = C.green;
       ctx.font = '9px IBM Plex Mono';
-      ctx.fillText('+ RU-A', 342, 285);
+      ctx.fillText("+ Cell-A", 342, 285);
     }
 
     // UE 位置點
@@ -159,7 +148,7 @@ export default function PageSimulation({ onGoStrategy }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <Panel title="模擬參數">
           <SlRow
-            label="RU-A"
+            label="Cell-A"
             min={0}
             max={1}
             val={ruA ? 1 : 0}
@@ -192,14 +181,14 @@ export default function PageSimulation({ onGoStrategy }) {
                 style={{
                   fontSize: 52,
                   fontWeight: 700,
-                  fontFamily: 'IBM Plex Mono',
+                  fontFamily: 'var(--font-ui)',
                   color: C.green
                 }}
               >
                 {result.score}
               </div>
-              <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 9, color: C.t2 }}>/100</div>
-              <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2, marginTop: 6 }}>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2 }}>/100</div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2, marginTop: 6 }}>
                 {result.recommendation}
               </div>
             </div>
@@ -249,10 +238,10 @@ export default function PageSimulation({ onGoStrategy }) {
                       marginBottom: 3
                     }}
                   >
-                    <span style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2 }}>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2 }}>
                       {labels[k]}
                     </span>
-                    <div style={{ display: 'flex', gap: 10, fontFamily: 'IBM Plex Mono', fontSize: 10 }}>
+                    <div style={{ display: 'flex', gap: 10, fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)' }}>
                       <span style={{ color: C.red }}>
                         {typeof b === 'number' ? b.toFixed(1) : b}
                       </span>
@@ -260,7 +249,7 @@ export default function PageSimulation({ onGoStrategy }) {
                       <span style={{ color: C.green }}>
                         {typeof a === 'number' ? a.toFixed(1) : a}
                       </span>
-                      <span style={{ color: improved ? C.green : C.red, fontSize: 9 }}>
+                      <span style={{ color: improved ? C.green : C.red, fontSize: 'var(--type-detail)' }}>
                         {improved ? '↓' : '↑'}
                         {Math.abs(a - b).toFixed(1)}
                       </span>
@@ -271,12 +260,12 @@ export default function PageSimulation({ onGoStrategy }) {
             </Panel>
 
             <Panel title="模擬結論">
-              <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2, lineHeight: 2, whiteSpace: 'pre-line' }}>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2, lineHeight: 2, whiteSpace: 'pre-line' }}>
                 {result.after.prbPct < result.before.prbPct && 
                   `✓ PRB 從 ${result.before.prbPct}% 降至 ${result.after.prbPct}%\n`}
                 {result.after.interferedUe < result.before.interferedUe && 
                   `✓ 干擾 UE 減少 ${result.before.interferedUe - result.after.interferedUe} 台\n`}
-                {ruA && `✓ 新增 RU-A 提升覆蓋\n`}
+                {ruA && `✓ 新增 Cell-A 提升覆蓋\n`}
                 <br />
                 <span style={{ color: C.cyan }}>{result.recommendation}</span>
               </div>
@@ -301,8 +290,8 @@ function Panel({ title, children }) {
     >
       <div
         style={{
-          fontFamily: 'IBM Plex Mono',
-          fontSize: 9,
+          fontFamily: 'var(--font-ui)',
+          fontSize: 'var(--type-detail)',
           letterSpacing: '1.5px',
           color: C.t2,
           textTransform: 'uppercase',
@@ -319,7 +308,7 @@ function Panel({ title, children }) {
 function SlRow({ label, min, max, val, onChange, fmt }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-      <div style={{ width: 80, fontFamily: 'IBM Plex Mono', fontSize: 11, color: C.t2 }}>
+      <div style={{ width: 80, fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2 }}>
         {label}
       </div>
       <input
@@ -330,7 +319,7 @@ function SlRow({ label, min, max, val, onChange, fmt }) {
         onChange={(e) => onChange(Number(e.target.value))}
         style={{ flex: 1 }}
       />
-      <div style={{ width: 80, textAlign: 'right', fontFamily: 'IBM Plex Mono', fontSize: 13, color: C.cyan }}>
+      <div style={{ width: 80, textAlign: 'right', fontFamily: 'var(--font-ui)', fontSize: 'var(--type-label)', color: C.cyan }}>
         {fmt ? fmt(val) : val}
       </div>
     </div>
@@ -340,11 +329,11 @@ function SlRow({ label, min, max, val, onChange, fmt }) {
 const btnC = {
   padding: '10px 16px',
   background: C.cyan,
-  color: '#000',
+  color: C.bg,
   border: 'none',
   borderRadius: 4,
-  fontFamily: 'IBM Plex Mono',
-  fontSize: 13,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 'var(--type-label)',
   fontWeight: 600,
   cursor: 'pointer',
   flex: 1
@@ -353,11 +342,11 @@ const btnC = {
 const btnR = {
   padding: '10px 16px',
   background: C.red,
-  color: '#fff',
+  color: C.bg,
   border: 'none',
   borderRadius: 4,
-  fontFamily: 'IBM Plex Mono',
-  fontSize: 13,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 'var(--type-label)',
   fontWeight: 600,
   cursor: 'pointer'
 };
@@ -366,11 +355,11 @@ const btnG = {
   marginTop: 12,
   padding: '12px 16px',
   background: C.green,
-  color: '#000',
+  color: C.bg,
   border: 'none',
   borderRadius: 4,
-  fontFamily: 'IBM Plex Mono',
-  fontSize: 14,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 'var(--type-label)',
   fontWeight: 600,
   cursor: 'pointer',
   width: '100%'

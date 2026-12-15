@@ -1,0 +1,17 @@
+<ME xmlns="urn:3gpp:tsg:sa5:nrm:ngran">
+    <TraceJob>
+        <id>0</id>
+        <attributes>
+            <tjJobType>TRACE_ONLY</tjJobType>
+            <tjListOfInterfaces>
+                <idx>1</idx>
+                <MSCServerInterfaces>CAP</MSCServerInterfaces>
+            </tjListOfInterfaces>
+            <tjListOfNeTypes>GNB_DU</tjListOfNeTypes>
+            <tjPLMNTarget>46699</tjPLMNTarget>
+            <tjTraceReportingFormat>STREAMING</tjTraceReportingFormat>
+            <tjStreamingTraceConsumerURI>scp:k200@140.96.102.58</tjStreamingTraceConsumerURI>
+            <tjTraceReference>46699</tjTraceReference>
+        </attributes>
+    </TraceJob>
+</ME>

@@ -1,0 +1,153 @@
+submodule _3gpp_nr_nrm_gnbdufunction {
+		yang-version 1.1;
+
+		belongs-to _3gpp_nr_nrm { prefix ngnrm; }
+
+		import _3gpp_common_ep_rp { prefix eprp3gpp; }
+		import _3gpp_common_managed_function { prefix mf3gpp; }
+		//import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+		include _3gpp_nr_nrm_nrcelldu;
+		include _3gpp_nr_nrm_nrsectorcarrier;
+		include _3gpp_nr_nrm_nrbwp;
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "GNBDUFunction derived from basic ManagedFunction, for 3 split deployment mode only";
+
+		revision 2018-08-02 {
+				description "15.0.2";
+		}
+
+      typedef nsAgentCfgEnum {
+         type enumeration {
+            enum "disableNs";
+            enum "oamBasedNsCfg";
+            enum "sliceMgrBasedNsCfg";
+         }
+
+      }
+
+
+		grouping GNBDUFunction {
+				uses mf3gpp:ManagedFunction;
+
+				leaf gNBDUId {
+						description "It uniquely identifies the DU at least within a gNB. See gNB-DU ID in subclause 9.3.1.9 of 3GPP TS 38.473 ";
+						config "true";
+						type uint32
+						{
+								range "0..4294967294" {
+										error-message "gnb_DU_Id should be in range [0, 4294967294]";
+								}
+						}
+
+
+				}
+				leaf gNBDUName {
+						description "PrintableString(SIZE(1..150,))";
+						mandatory "false";
+						config "true";
+						type string {
+								length "1..150";
+						}
+				}
+				leaf gNBId {
+						description "It identifies a gNB within a PLMN. See gNB Identifier (gNB ID) of subclause 8.2 of 3GPP TS 38.300 [3]). See Global gNB ID in subclause 9.3.1.6 of 3GPP TS 38.413 [5]. ";
+						mandatory "false";
+						//config "false";
+						config "true";
+						type uint32
+						{
+								range "0..4294967295" {
+										error-message "gnbId should be in between  0..4294967295" ;
+								}
+						}
+				}
+				leaf gNBIdLength {
+						description "It indicates the number of bits for encoding the gNB ID.";
+						mandatory "false";
+						//config "false";
+						config "true";
+						type uint32 {
+								range "22..32";
+						}
+				}      
+
+
+            container sliceManagerCfg {
+
+               leaf nsAgentCfgType {
+                  type nsAgentCfgEnum;
+                  description "This indicates network slice configuration type";
+                  mandatory false;
+               }
+
+               leaf localAddress  {
+                  description "";
+                  mandatory "false";
+                  type string {
+                     pattern
+                        '(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.){3}'
+                        + '([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])'
+                        + '(%[\p{N}\p{L}]+)?';
+                  }
+               }
+
+
+               leaf localPort {
+                  type uint16;
+                  default "4343";
+                  description "This contains destination port number";
+               }
+
+               leaf remoteAddress  {
+                  description "";
+                  mandatory "false";
+                  type string {
+                     pattern
+                        '(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.){3}'
+                        + '([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])'
+                        + '(%[\p{N}\p{L}]+)?';
+                  }
+               }       
+
+               leaf remotePort {
+                  type uint16;
+                  default "4343";
+                  description "This contains destination port number";
+               }
+
+            }
+
+				container F1C_EP { 
+						uses eprp3gpp:EP_F1C; 
+				}
+				list EP_F1U { 
+						key "id";
+						uses eprp3gpp:EP_F1U; 
+						max-elements 21;
+				}
+
+				list NRCellDU { 
+						key "id";
+						uses NRCellDU; 
+						max-elements 21;
+				}
+				list NRSectorCarrier { 
+						key "id";
+						uses NRSectorCarrier; 
+						max-elements 21;
+				}
+				list BWP {
+						key "id";
+						uses BWP;
+						max-elements 21;
+				}
+		}
+}
+

@@ -1,0 +1,854 @@
+{
+  "cu": [
+    {
+      "p": "10001",
+      "name": "RRC.ConnEstabAtt.sum"
+    },
+    {
+      "p": "70001",
+      "name": "RRC.ConnMean"
+    },
+    {
+      "p": "70002",
+      "name": "RRC.ConnMax"
+    },
+    {
+      "p": "530002",
+      "name": "OR.UESA.MaxRrcConnectedUes"
+    },
+    {
+      "p": "1000000",
+      "name": "DRB.PdcpReordDelayUl"
+    },
+    {
+      "p": "290010",
+      "name": "DRB.PdcpSduVolumeDL_5QI9"
+    },
+    {
+      "p": "300010",
+      "name": "DRB.PdcpSduVolumeUl_5QI9"
+    },
+    {
+      "p": "290522",
+      "name": "gnb.DRB.SdapSduVolumeDL.5QI9"
+    },
+    {
+      "p": "300522",
+      "name": "gnb.DRB.SdapSduVolumeUl.5QI9"
+    },
+    {
+      "p": "2075172",
+      "name": "CU_availability"
+    },
+    {
+      "p": "10023",
+      "name": "RRC.ConnEstabSucc.sum"
+    },
+    {
+      "p": "9000000",
+      "name": "RRC.ConnEstabAtt"
+    },
+    {
+      "p": "9000001",
+      "name": "RRC.ConnEstabSucc"
+    },
+    {
+      "p": "9000002",
+      "name": "DRB.EstabAtt.sum"
+    },
+    {
+      "p": "9000003",
+      "name": "DRB.EstabSucc.sum"
+    },
+    {
+      "p": "180010",
+      "name": "DRB.EstabAtt.5QI9"
+    },
+    {
+      "p": "180267",
+      "name": "DRB.EstabSucc.5QI9"
+    },
+    {
+      "p": "180257",
+      "name": "DRB.EstabAtt.5QI.sum"
+    },
+    {
+      "p": "180514",
+      "name": "DRB.EstabSucc.5QI.sum"
+    },
+    {
+      "p": "9000004",
+      "name": "PDCP.UEThpDl"
+    },
+    {
+      "p": "9000005",
+      "name": "PDCP.UEThpUl"
+    },
+    {
+      "p": "110001",
+      "name": "SM.PDUSessionSetupReq"
+    },
+    {
+      "p": "110002",
+      "name": "SM.PDUSessionSetupSucc"
+    },
+    {
+      "p": "9000006",
+      "name": "SM.PDUSessionSetupReq.01000111"
+    },
+    {
+      "p": "9000007",
+      "name": "SM.PDUSessionSetupSucc.01000111"
+    },
+    {
+      "p": "11000001",
+      "name": "SM.PDUSessionSetupReq.SNSSAI01000111"
+    },
+    {
+      "p": "11032769",
+      "name": "SM.PDUSessionSetupSucc.SNSSAI01000111"
+    },
+    {
+      "p": "9000008",
+      "name": "DRB.PacketLossRateUl"
+    },
+    {
+      "p": "9000009",
+      "name": "DRB.PacketLossRateUl.01000111"
+    },
+    {
+      "p": "9000010",
+      "name": "DRB.PdcpPacketDropRateDl"
+    },
+    {
+      "p": "9000011",
+      "name": "DRB.PdcpPacketDropRateDl.01000111"
+    },
+    {
+      "p": "310010",
+      "name": "DRB.PdcpPacketLossRateUl.5QI9"
+    },
+    {
+      "p": "310266",
+      "name": "DRB.PdcpPacketDropRateDl.5QI9"
+    },
+    {
+      "p": "20001",
+      "name": "RRC.ReEstabAtt"
+    },
+    {
+      "p": "9000012",
+      "name": "RRC.ReEstabSuccWithUeContext"
+    },
+    {
+      "p": "9000013",
+      "name": "RRC.ReEstabSuccWithoutUeContext"
+    },
+    {
+      "p": "20013",
+      "name": "RRC.ReEstabSuccWithUeContext.sum"
+    },
+    {
+      "p": "20017",
+      "name": "RRC.ReEstabSuccWithoutUeContext.sum"
+    },
+    {
+      "p": "20016",
+      "name": "RRC.ReEstabSuccWithUeContext.otherFailure"
+    },
+    {
+      "p": "9000014",
+      "name": "Availability.Att"
+    },
+    {
+      "p": "9000015",
+      "name": "Availability.Succ"
+    },
+    {
+      "p": "9000016",
+      "name": "RRC.ConnEstabAtt.0"
+    },
+    {
+      "p": "9000017",
+      "name": "RRC.ConnEstabAtt.1"
+    },
+    {
+      "p": "9000018",
+      "name": "RRC.ConnEstabAtt.2"
+    },
+    {
+      "p": "9000019",
+      "name": "RRC.ConnEstabAtt.3"
+    },
+    {
+      "p": "9000020",
+      "name": "RRC.ConnEstabAtt.4"
+    },
+    {
+      "p": "9000021",
+      "name": "RRC.ConnEstabAtt.5"
+    },
+    {
+      "p": "9000022",
+      "name": "RRC.ConnEstabAtt.6"
+    },
+    {
+      "p": "9000023",
+      "name": "RRC.ConnEstabAtt.7"
+    },
+    {
+      "p": "9000024",
+      "name": "RRC.ConnEstabAtt.8"
+    },
+    {
+      "p": "9000025",
+      "name": "RRC.ConnEstabAtt.9"
+    },
+    {
+      "p": "9000026",
+      "name": "RRC.ConnEstabAtt.10"
+    },
+    {
+      "p": "9000027",
+      "name": "RRC.ConnEstabAtt.11"
+    },
+    {
+      "p": "9000028",
+      "name": "RRC.ConnEstabAtt.12"
+    },
+    {
+      "p": "9000029",
+      "name": "RRC.ConnEstabAtt.13"
+    },
+    {
+      "p": "9000030",
+      "name": "RRC.ConnEstabAtt.14"
+    },
+    {
+      "p": "9000031",
+      "name": "RRC.ConnEstabAtt.15"
+    },
+    {
+      "p": "9000032",
+      "name": "RRC.ConnEstabSucc.0"
+    },
+    {
+      "p": "9000033",
+      "name": "RRC.ConnEstabSucc.1"
+    },
+    {
+      "p": "9000034",
+      "name": "RRC.ConnEstabSucc.2"
+    },
+    {
+      "p": "9000035",
+      "name": "RRC.ConnEstabSucc.3"
+    },
+    {
+      "p": "9000036",
+      "name": "RRC.ConnEstabSucc.4"
+    },
+    {
+      "p": "9000037",
+      "name": "RRC.ConnEstabSucc.5"
+    },
+    {
+      "p": "9000038",
+      "name": "RRC.ConnEstabSucc.6"
+    },
+    {
+      "p": "9000039",
+      "name": "RRC.ConnEstabSucc.7"
+    },
+    {
+      "p": "9000040",
+      "name": "RRC.ConnEstabSucc.8"
+    },
+    {
+      "p": "9000041",
+      "name": "RRC.ConnEstabSucc.9"
+    },
+    {
+      "p": "9000042",
+      "name": "RRC.ConnEstabSucc.10"
+    },
+    {
+      "p": "9000043",
+      "name": "RRC.ConnEstabSucc.11"
+    },
+    {
+      "p": "9000044",
+      "name": "RRC.ConnEstabSucc.12"
+    },
+    {
+      "p": "9000045",
+      "name": "RRC.ConnEstabSucc.13"
+    },
+    {
+      "p": "9000046",
+      "name": "RRC.ConnEstabSucc.14"
+    },
+    {
+      "p": "9000047",
+      "name": "RRC.ConnEstabSucc.15"
+    },
+    {
+      "p": "9000048",
+      "name": "DRB.EstabAtt.1"
+    },
+    {
+      "p": "9000049",
+      "name": "DRB.EstabAtt.2"
+    },
+    {
+      "p": "9000050",
+      "name": "DRB.EstabAtt.3"
+    },
+    {
+      "p": "9000051",
+      "name": "DRB.EstabAtt.4"
+    },
+    {
+      "p": "9000052",
+      "name": "DRB.EstabAtt.5"
+    },
+    {
+      "p": "9000053",
+      "name": "DRB.EstabAtt.6"
+    },
+    {
+      "p": "9000054",
+      "name": "DRB.EstabAtt.7"
+    },
+    {
+      "p": "9000055",
+      "name": "DRB.EstabAtt.8"
+    },
+    {
+      "p": "9000056",
+      "name": "DRB.EstabAtt.9"
+    },
+    {
+      "p": "9000057",
+      "name": "DRB.EstabSucc.1"
+    },
+    {
+      "p": "9000058",
+      "name": "DRB.EstabSucc.2"
+    },
+    {
+      "p": "9000059",
+      "name": "DRB.EstabSucc.3"
+    },
+    {
+      "p": "9000060",
+      "name": "DRB.EstabSucc.4"
+    },
+    {
+      "p": "9000061",
+      "name": "DRB.EstabSucc.5"
+    },
+    {
+      "p": "9000062",
+      "name": "DRB.EstabSucc.6"
+    },
+    {
+      "p": "9000063",
+      "name": "DRB.EstabSucc.7"
+    },
+    {
+      "p": "9000064",
+      "name": "DRB.EstabSucc.8"
+    },
+    {
+      "p": "9000065",
+      "name": "DRB.EstabSucc.9"
+    },
+    {
+      "p": "500001",
+      "name": "MM.HoExeIntraReq"
+    },
+    {
+      "p": "500002",
+      "name": "MM.HoExeIntraSucc"
+    },
+    {
+      "p": "9000066",
+      "name": "MM.HoExeInterReq"
+    },
+    {
+      "p": "9000067",
+      "name": "MM.HoExeInterSucc"
+    },
+    {
+      "p": "9000068",
+      "name": "HO.PrepAtt"
+    },
+    {
+      "p": "9000069",
+      "name": "HO.PrepSucc"
+    },
+    {
+      "p": "9000070",
+      "name": "HoPrepInterAtt"
+    },
+    {
+      "p": "9000071",
+      "name": "HoPrepInterSucc"
+    },
+    {
+      "p": "9000072",
+      "name": "HoResAlloInterAtt"
+    },
+    {
+      "p": "9000073",
+      "name": "HoResAlloInterSucc"
+    },
+    {
+      "p": "9000074",
+      "name": "DRB.F1uPdcpSduVolumeDl"
+    },
+    {
+      "p": "9000075",
+      "name": "DRB.F1uPdcpSduVolumeDl.1"
+    },
+    {
+      "p": "9000076",
+      "name": "DRB.F1uPdcpSduVolumeDl.2"
+    },
+    {
+      "p": "9000077",
+      "name": "DRB.F1uPdcpSduVolumeDl.3"
+    },
+    {
+      "p": "9000078",
+      "name": "DRB.F1uPdcpSduVolumeDl.4"
+    },
+    {
+      "p": "9000079",
+      "name": "DRB.F1uPdcpSduVolumeDl.5"
+    },
+    {
+      "p": "9000080",
+      "name": "DRB.F1uPdcpSduVolumeDl.6"
+    },
+    {
+      "p": "9000081",
+      "name": "DRB.F1uPdcpSduVolumeDl.7"
+    },
+    {
+      "p": "9000082",
+      "name": "DRB.F1uPdcpSduVolumeDl.8"
+    },
+    {
+      "p": "9000083",
+      "name": "DRB.F1uPdcpSduVolumeDl.9"
+    },
+    {
+      "p": "9000084",
+      "name": "DRB.F1uPdcpSduVolumeUl"
+    },
+    {
+      "p": "9000085",
+      "name": "DRB.F1uPdcpSduVolumeUl.1"
+    },
+    {
+      "p": "9000086",
+      "name": "DRB.F1uPdcpSduVolumeUl.2"
+    },
+    {
+      "p": "9000087",
+      "name": "DRB.F1uPdcpSduVolumeUl.3"
+    },
+    {
+      "p": "9000088",
+      "name": "DRB.F1uPdcpSduVolumeUl.4"
+    },
+    {
+      "p": "9000089",
+      "name": "DRB.F1uPdcpSduVolumeUl.5"
+    },
+    {
+      "p": "9000090",
+      "name": "DRB.F1uPdcpSduVolumeUl.6"
+    },
+    {
+      "p": "9000091",
+      "name": "DRB.F1uPdcpSduVolumeUl.7"
+    },
+    {
+      "p": "9000092",
+      "name": "DRB.F1uPdcpSduVolumeUl.8"
+    },
+    {
+      "p": "9000093",
+      "name": "DRB.F1uPdcpSduVolumeUl.9"
+    }
+  ],
+  "du": [
+    {
+      "p": "3140002",
+      "name": "RRU.PrbTotUlDist.Bin0"
+    },
+    {
+      "p": "3240900",
+      "name": "DRB.UEThpUlDist5QI9.Bin1"
+    },
+    {
+      "p": "3240901",
+      "name": "DRB.UEThpUlDist5QI9.Bin2"
+    },
+    {
+      "p": "3200041",
+      "name": "DRB.RlcSduLatencyDlDist.5QI9.Bin0"
+    },
+    {
+      "p": "3200042",
+      "name": "DRB.RlcSduLatencyDlDist.5QI9.Bin1"
+    },
+    {
+      "p": "3130002",
+      "name": "RRU.PrbTotDlDist.Bin0"
+    },
+    {
+      "p": "3210001",
+      "name": "DRB.AirIfDelayDistDl.5QI1.Bin0"
+    },
+    {
+      "p": "3020028",
+      "name": "CARR.WBCQIDist.BinCQI11.BinTable2"
+    },
+    {
+      "p": "3020029",
+      "name": "CARR.WBCQIDist.BinCQI12.BinTable2"
+    },
+    {
+      "p": "3230900",
+      "name": "DRB.UEThpDlDist5QI9.Bin1"
+    },
+    {
+      "p": "3230901",
+      "name": "DRB.UEThpDlDist5QI9.Bin2"
+    },
+    {
+      "p": "3230514",
+      "name": "DRB.UEThpDl.5QI1"
+    },
+    {
+      "p": "3230522",
+      "name": "DRB.UEThpDl.5QI9"
+    },
+    {
+      "p": "3240514",
+      "name": "DRB.UEThpUl.5QI1"
+    },
+    {
+      "p": "3240522",
+      "name": "DRB.UEThpUl.5QI9"
+    },
+    {
+      "p": "3130001",
+      "name": "RRU.PrbTotDl"
+    },
+    {
+      "p": "3130012",
+      "name": "RRU.PrbUsedDl"
+    },
+    {
+      "p": "3130013",
+      "name": "RRU.PrbAvailDl"
+    },
+    {
+      "p": "3140001",
+      "name": "RRU.PrbTotUl"
+    },
+    {
+      "p": "3140012",
+      "name": "RRU.PrbUsedUl"
+    },
+    {
+      "p": "3140013",
+      "name": "RRU.PrbAvailUl"
+    },
+    {
+      "p": "3090001",
+      "name": "TB.TotNbrDlInitial"
+    },
+    {
+      "p": "3090003",
+      "name": "TB.TotNbrDlInitial.16Qam"
+    },
+    {
+      "p": "3090006",
+      "name": "TB.IntialErrNbrDl"
+    },
+    {
+      "p": "3090008",
+      "name": "TB.IntialErrNbrDl.16Qam"
+    },
+    {
+      "p": "3090009",
+      "name": "TB.IntialErrNbrDl.64Qam"
+    },
+    {
+      "p": "3090010",
+      "name": "TB.IntialErrNbrDl.256Qam"
+    },
+    {
+      "p": "3090011",
+      "name": "TB.TotNbrDl.Tot"
+    },
+    {
+      "p": "3090012",
+      "name": "TB.TotNbrDl.1"
+    },
+    {
+      "p": "3090013",
+      "name": "TB.TotNbrDl.2"
+    },
+    {
+      "p": "3090016",
+      "name": "TB.ErrTotalNbrDl.Tot"
+    },
+    {
+      "p": "3090018",
+      "name": "TB.ErrTotalNbrDl.2"
+    },
+    {
+      "p": "3110001",
+      "name": "TB.TotNbrUlInit"
+    },
+    {
+      "p": "3110004",
+      "name": "TB.TotNbrUlInit.64Qam"
+    },
+    {
+      "p": "3110006",
+      "name": "TB.ErrNbrUlInitial"
+    },
+    {
+      "p": "3110008",
+      "name": "TB.ErrNbrUlInitial.16Qam"
+    },
+    {
+      "p": "3110009",
+      "name": "TB.ErrNbrUlInitial.64Qam"
+    },
+    {
+      "p": "3110010",
+      "name": "TB.ErrNbrUlInitial.256Qam"
+    },
+    {
+      "p": "3110011",
+      "name": "TB.TotNbrUl.Tot"
+    },
+    {
+      "p": "3110013",
+      "name": "TB.TotNbrUl.2"
+    },
+    {
+      "p": "3110016",
+      "name": "TB.ErrTotalNbrUl.Tot"
+    },
+    {
+      "p": "3110018",
+      "name": "TB.ErrTotalNbrUl.2"
+    },
+    {
+      "p": "3230009",
+      "name": "DRB.ThpVolDl.5QI9"
+    },
+    {
+      "p": "3230265",
+      "name": "DRB.ThpTimeDl.5QI9"
+    },
+    {
+      "p": "3240009",
+      "name": "DRB.ThpVolUl.5QI9"
+    },
+    {
+      "p": "3240265",
+      "name": "DRB.ThpTimeUl.5QI9"
+    },
+    {
+      "p": "3020050",
+      "name": "wbCqiDist.AvgTable2"
+    },
+    {
+      "p": "3020053",
+      "name": "wbCqiDist.MaxTable2"
+    },
+    {
+      "p": "3020056",
+      "name": "wbCqiDist.MinTable2"
+    },
+    {
+      "p": "3250001",
+      "name": "gnb.DRB.MeanActiveUeDl.5QI1"
+    },
+    {
+      "p": "3250009",
+      "name": "gnb.DRB.MeanActiveUeDl.5QI9"
+    },
+    {
+      "p": "3260001",
+      "name": "gnb.DRB.MeanActiveUeUl.5QI1"
+    },
+    {
+      "p": "3260009",
+      "name": "gnb.DRB.MeanActiveUeUl.5QI9"
+    },
+    {
+      "p": "3250033",
+      "name": "gnb.DRB.MaxActiveUeDl.5QI1"
+    },
+    {
+      "p": "3250041",
+      "name": "gnb.DRB.MaxActiveUeDl.5QI9"
+    },
+    {
+      "p": "3260033",
+      "name": "gnb.DRB.MaxActiveUeUl.5QI1"
+    },
+    {
+      "p": "3260041",
+      "name": "gnb.DRB.MaxActiveUeUl.5QI9"
+    },
+    {
+      "p": "3230780",
+      "name": "DRB.UEUnresVolDl"
+    },
+    {
+      "p": "3240780",
+      "name": "DRB.UEUnresVolUl"
+    },
+    {
+      "p": "3200189",
+      "name": "DRB.RlcSduLatencyDlAvg.5QI9"
+    },
+    {
+      "p": "3210181",
+      "name": "DRB.AirIfDelayDlAvg.5QI1"
+    },
+    {
+      "p": "3210189",
+      "name": "DRB.AirIfDelayDlAvg.5QI9"
+    },
+    {
+      "p": "3210949",
+      "name": "DRB.AirIfDelayUlAvg.5QI1"
+    },
+    {
+      "p": "3210957",
+      "name": "DRB.AirIfDelayUlAvg.5QI9"
+    },
+    {
+      "p": "3370001",
+      "name": "DRB.ThpVolDl"
+    },
+    {
+      "p": "3370002",
+      "name": "DRB.ThpVolUl"
+    },
+    {
+      "p": "3235001",
+      "name": "DRB.UEThpDlMax.5QI1"
+    },
+    {
+      "p": "3235009",
+      "name": "DRB.UEThpDlMax.5QI9"
+    },
+    {
+      "p": "3245001",
+      "name": "DRB.UEThpUlMax.5QI1"
+    },
+    {
+      "p": "3245009",
+      "name": "DRB.UEThpUlMax.5QI9"
+    },
+    {
+      "p": "3135001",
+      "name": "RRU.MaxPrbUsedDl"
+    },
+    {
+      "p": "3145001",
+      "name": "RRU.MaxPrbUsedUl"
+    },
+    {
+      "p": "3275001",
+      "name": "gnb.UlSinr.Avg"
+    },
+    {
+      "p": "3275002",
+      "name": "gnb.UlSinr.Min"
+    },
+    {
+      "p": "3275003",
+      "name": "gnb.UlSinr.Max"
+    },
+    {
+      "p": "2075001",
+      "name": "gnb.PEE.CellAvailPer"
+    },
+    {
+      "p": "3205301",
+      "name": "DRB.RlcDelayUlAvg.5QI1"
+    },
+    {
+      "p": "3205309",
+      "name": "DRB.RlcDelayUlAvg.5QI9"
+    },
+    {
+      "p": "3055137",
+      "name": "CARR.PDSCHMCSDist.BinRank1.BinTable2.BinMCS8"
+    },
+    {
+      "p": "3055233",
+      "name": "CARR.PDSCHMCSDist.BinRank2.BinTable2.BinMCS8"
+    },
+    {
+      "p": "3065220",
+      "name": "CARR.PUSCHMCSDist.BinRank2.BinTable1.BinMCS27"
+    },
+    {
+      "p": "2075173",
+      "name": "DU_availability"
+    },
+    {
+      "p": "2075174",
+      "name": "RU_availability"
+    },
+    {
+      "p": "2075166",
+      "name": "PEE.AvgPower"
+    },
+    {
+      "p": "2075167",
+      "name": "PEE.MinPower"
+    },
+    {
+      "p": "2075168",
+      "name": "PEE.MaxPower"
+    },
+    {
+      "p": "2075169",
+      "name": "PEE.AvgTemperature"
+    },
+    {
+      "p": "2075170",
+      "name": "PEE.MinTemperature"
+    },
+    {
+      "p": "2075171",
+      "name": "PEE.MaxTemperature"
+    },
+    {
+      "p": "9000094",
+      "name": "DRB.AirIfDelayDl"
+    },
+    {
+      "p": "9000095",
+      "name": "DRB.AirIfDelayUl"
+    }
+  ]
+}

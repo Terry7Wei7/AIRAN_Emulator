@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/ru")
 @CrossOrigin(
     originPatterns = "*",     // 使用 originPatterns 取代 origins = "*"
     allowedHeaders = "*",

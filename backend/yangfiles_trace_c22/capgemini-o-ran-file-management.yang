@@ -1,0 +1,64 @@
+module capgemini-o-ran-file-management {
+  yang-version 1.1;
+  namespace "urn:capgemini-o-ran-file-management:1.0";
+  prefix altran-oran-fm;
+
+  description
+    "Simon write for test only.";
+
+  notification notifyFileReady {
+	leaf ran-id {
+	  type string;
+	  description
+	    "indicate ran id, only valid for multiran case";
+	}
+
+    leaf objectClass {
+      type string;
+    }
+
+    leaf objectInstance {
+      type string;
+    }
+
+    leaf notificationId {
+      type string;
+    }
+
+    leaf notificationType {
+      type string;
+    }
+
+    leaf eventTime {
+      type string;
+    }
+
+    leaf systemDN {
+      type string;
+    }
+
+	container fileInfoList {
+		leaf fileLocation {
+		  type string;
+		}
+		leaf fileSize {
+		  type string;
+		}
+		leaf fileReadyTime {
+		  type string;
+		}
+		leaf fileExpirationTime {
+		  type string;
+		}
+		leaf fileCompression {
+		  type string;
+		}
+		leaf fileFormat {
+		  type string;
+		}
+		leaf fileDataType {
+		  type string;
+		}
+	}
+  }
+}

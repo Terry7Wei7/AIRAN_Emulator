@@ -1,0 +1,43 @@
+module _3gpp_nr_nrm {
+		yang-version 1.1;
+
+		namespace "urn:3gpp:tsg:sa5:nrm:ngran";
+		prefix "ngnrm";
+
+		import _3gpp_common_managed_element { prefix me3gpp; }
+
+		include _3gpp_nr_nrm_nrcellcu;
+		include _3gpp_nr_nrm_nrcelldu;
+		include _3gpp_nr_nrm_nrsectorcarrier;
+		include _3gpp_nr_nrm_nrbwp;
+		include _3gpp_nr_nrm_gnbdufunction;
+		//include _3gpp_nr_nrm_gnbcucpfunction;
+		//include _3gpp_nr_nrm_gnbcuupfunction;
+		include _3gpp_nr_nrm_gnbcufunction;
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "Main YANG module for the NRM NG-RAN Defined gNB as ManagedElement
+				(subclass of ME) for overaching all other functions supported
+				ngran Define constitued MFs and EPs as container in submodule";
+
+		revision 2018-07-27 {
+				description "15.0.2";
+		}
+
+
+		container ME {
+				description "list constituted MF and EP below, let's discuss if umbrella ManagedElement needed for NR
+						if it's not required, we can just remove the me and keep the container below";
+				uses me3gpp:ManagedElement;
+				list GNBDUFunction { key "id"; uses GNBDUFunction; max-elements 1;}
+				//list GNBCUCPFunction { key "id"; uses GNBCUCPFunction; max-elements 1;}
+				//list GNBCUUPFunction { key "id"; uses GNBCUUPFunction; max-elements 1;}
+				list GNBCUFunction { key "id"; uses GNBCUFunction; max-elements 1; }
+		}
+}
+

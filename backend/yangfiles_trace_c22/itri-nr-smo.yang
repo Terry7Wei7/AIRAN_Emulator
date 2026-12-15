@@ -1,0 +1,36 @@
+module itri-nr-smo {
+  yang-version 1.1;
+  namespace "urn:rdns:com:itri:nr-smo:1.0";
+  prefix "itri-nr-smo";
+  revision 2021-09-23;
+
+  container SMO {
+    leaf TxPower {
+        type int16;
+        description "TxPower";
+    }
+    leaf file-upload-interval {
+      type uint16;
+      units seconds;
+      description
+        "file upload interval for the measurement result file to be
+         uploaded periodically.";
+    }
+    leaf ftpip {
+        type string;
+        description "ftpip";
+    }
+    leaf ftpid {
+        type string;
+        description "ftpid";
+    }
+    leaf ftpkey {
+        type string;
+        description "ftpkey";
+    }
+    leaf ftppath {
+        type string;
+        description "ftppath";
+    }
+  }
+}

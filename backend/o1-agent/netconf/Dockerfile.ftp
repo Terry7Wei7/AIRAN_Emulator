@@ -1,0 +1,5 @@
+FROM airan-o1-agent:v9-smo-dual
+RUN pip install --no-cache-dir pyftpdlib==2.0.1
+COPY ftp_server.py /app/
+COPY netconf/launcher.py /app/netconf/
+EXPOSE 2121

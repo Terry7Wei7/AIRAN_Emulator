@@ -1,0 +1,754 @@
+module gnb_log_vs_config {
+	yang-version 1.1;
+
+	namespace "urn:rdns:com:radisys:nr:gnb-log";
+	prefix "logVsConfig";
+
+	organization "Radisys India Private Limited
+		Copyright TODO";
+
+	contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+
+
+	description "Vendor Specific LOG parameters ";
+
+	revision 2019-12-31 {
+		description "Initial revision";
+	}
+
+	typedef logModuleDU {
+		type enumeration {
+			enum OAMAG;
+			enum DUMGR;
+			enum DURRM;
+			enum APPUE;
+			enum CODEC;
+			enum EVENT;
+			enum EGTPU;
+			enum DUUDP;
+			enum DUCMN;
+			enum DURLC;
+			enum DUMAC;
+			enum SCHL1;
+			enum SCHL2;
+			enum DUCL;
+			enum DUNS;
+			enum FSPKT;
+			enum NRUP;
+			enum F1AP;
+			enum SCTP_DU;
+			enum CL;
+			enum COMMON_UMM;
+			enum MAC_COMMON;
+			enum MAC_UL;
+			enum MAC_DL;
+			enum SCH;
+			enum RLC_UL;
+			enum RLC_DL;
+			enum RLC_COMMON;
+		}
+	}
+	typedef logModuleCU{
+		type enumeration {
+			enum INVALID_MODULE {
+				value  0;
+			}
+			enum APP {
+				value  1;
+			}
+			enum COMMON {
+				value  2;
+			}
+			enum OAM_AGENT {
+				value  3;
+			}
+			enum GNB_MGR {
+				value  4;
+			}
+			enum CU_UP_MGR {
+				value  5;
+			}
+			enum RM {
+				value  6;
+			}
+			enum UE_CONN_MGR {
+				value  7;
+			}
+			enum BEARER_MGR {
+				value  8;
+			}
+			enum CODEC_COMMON {
+				value  9;
+			}
+			enum X2AP_CODEC {
+				value  10;
+			}
+			enum F1AP_CODEC {
+				value  11;
+			}
+			enum RRC_CODEC {
+				value  12;
+			}
+			enum NGAP_CODEC {
+				value  13;
+			}
+			enum XNAP_CODEC {
+				value  14;
+			}
+			enum E1AP_CODEC {
+				value  15;
+			}
+			enum SCTP_COMMON {
+				value  16;
+			}
+			enum SCTP_CNTRL {
+				value  17;
+			}
+			enum SCTP_TX {
+				value  18;
+			}
+			enum SCTP_RX {
+				value  19;
+			}
+			enum EGTPU_COMMON {
+				value  20;
+			}
+			enum EGTPU_UPPER_TX_CNTRL {
+				value  21;
+			}
+			enum EGTPU_UPPER_RX_CNTRL {
+				value  22;
+			}
+			enum EGTPU_UPPER_TX {
+				value  23;
+			}
+			enum EGTPU_UPPER_RX {
+				value  24;
+			}
+			enum EGTPU_LOWER_TX_CNTRL {
+				value  25;
+			}
+			enum EGTPU_LOWER_RX_CNTRL {
+				value  26;
+			}
+			enum EGTPU_LOWER_TX {
+				value  27;
+			}
+			enum EGTPU_LOWER_RX {
+				value  28;
+			}
+			enum PDCP_COMMON {
+				value  29;
+			}
+			enum PDCP_TX_CNTRL {
+				value  30;
+			}
+			enum PDCP_RX_CNTRL {
+				value  31;
+			}
+			enum PDCP_TX {
+				value  32;
+			}
+			enum PDCP_RX {
+				value  33;
+			}
+			enum PDCP_C_CNTRL {
+				value  34;
+			}
+			enum PDCP_C_RX {
+				value  35;
+			}
+			enum PDCP_C_TX {
+				value  36;
+			}
+			enum UDP_CNTRL {
+				value  37;
+			}
+			enum UDP_TX {
+				value  38;
+			}
+			enum UDP_DL_RX {
+				value  39;
+			}
+			enum UDP_UL_RX {
+				value  40;
+			}
+			enum NRUP_CODEC {
+				value  41;
+			}
+			enum SDAP_COMMON {
+				value  42;
+			}
+			enum SDAP_TX_CNTRL {
+				value  43;
+			}
+			enum SDAP_RX_CNTRL {
+				value  44;
+			}
+			enum SDAP_TX {
+				value  45;
+			}
+			enum SDAP_RX {
+				value  46;
+			}
+			enum SDAP_CODEC {
+				value  47;
+			}
+			enum TIMER {
+				value  48;
+			}
+			enum EGTPU_TIMER {
+				value  49;
+			}
+			enum CRYPTO_RX {
+				value  50;
+			}
+			enum PM {
+				value  51;
+			}
+			enum FM {
+				value  52;
+			}
+		}
+	}
+
+	typedef logModuleCUCP{
+		type enumeration {
+			enum INVALID_MODULE {
+				value  0;
+			}
+			enum APP {
+				value  1;
+			}
+			enum COMMON {
+				value  2;
+			}
+			enum OAM_AGENT {
+				value  3;
+			}
+			enum GNB_MGR {
+				value  4;
+			}
+			enum RM {
+				value  6;
+			}
+			enum UE_CONN_MGR {
+				value  7;
+			}
+			enum BEARER_MGR {
+				value  8;
+			}
+			enum CODEC_COMMON {
+				value  9;
+			}
+			enum X2AP_CODEC {
+				value  10;
+			}
+			enum F1AP_CODEC {
+				value  11;
+			}
+			enum RRC_CODEC {
+				value  12;
+			}
+			enum NGAP_CODEC {
+				value  13;
+			}
+			enum XNAP_CODEC {
+				value  14;
+			}
+			enum E1AP_CODEC {
+				value  15;
+			}
+			enum SCTP_COMMON {
+				value  16;
+			}
+			enum SCTP_CNTRL {
+				value  17;
+			}
+			enum SCTP_TX {
+				value  18;
+			}
+			enum SCTP_RX {
+				value  19;
+			}
+			enum PDCP_COMMON {
+				value  29;
+			}
+			enum PDCP_C_CNTRL {
+				value  34;
+			}
+			enum PDCP_C_RX {
+				value  35;
+			}
+			enum PDCP_C_TX {
+				value  36;
+			}
+			enum TIMER {
+				value  47;
+			}
+			enum CRYPTO_RX {
+				value  49;
+			}
+			enum PM {
+				value  50;
+			}
+			enum FM {
+				value  51;
+			}
+		}
+	}
+	typedef logModuleCUUP{
+		type enumeration {
+			enum INVALID_MODULE {
+				value  0;
+			}
+			enum APP {
+				value  1;
+			}
+			enum COMMON {
+				value  2;
+			}
+			enum OAM_AGENT {
+				value  3;
+			}
+			enum CU_UP_MGR {
+				value  5;
+			}
+			enum RM {
+				value  6;
+			}
+			enum BEARER_MGR {
+				value  8;
+			}
+			enum CODEC_COMMON {
+				value  9;
+			}
+			enum E1AP_CODEC {
+				value  15;
+			}
+			enum SCTP_COMMON {
+				value  16;
+			}
+			enum SCTP_CNTRL {
+				value  17;
+			}
+			enum SCTP_TX {
+				value  18;
+			}
+			enum SCTP_RX {
+				value  19;
+			}
+			enum EGTPU_COMMON {
+				value  20;
+			}
+			enum EGTPU_UPPER_TX_CNTRL {
+				value  21;
+			}
+			enum EGTPU_UPPER_RX_CNTRL {
+				value  22;
+			}
+			enum EGTPU_UPPER_TX {
+				value  23;
+			}
+			enum EGTPU_UPPER_RX {
+				value  24;
+			}
+			enum EGTPU_LOWER_TX_CNTRL {
+				value  25;
+			}
+			enum EGTPU_LOWER_RX_CNTRL {
+				value  26;
+			}
+			enum EGTPU_LOWER_TX {
+				value  27;
+			}
+			enum EGTPU_LOWER_RX {
+				value  28;
+			}
+			enum PDCP_COMMON {
+				value  29;
+			}
+			enum PDCP_TX_CNTRL {
+				value  30;
+			}
+			enum PDCP_RX_CNTRL {
+				value  31;
+			}
+			enum PDCP_TX {
+				value  32;
+			}
+			enum PDCP_RX {
+				value  33;
+			}
+			enum UDP_CNTRL {
+				value  37;
+			}
+			enum UDP_TX {
+				value  38;
+			}
+			enum UDP_DL_RX {
+				value  39;
+			}
+			enum UDP_UL_RX {
+				value  40;
+			}
+			enum NRUP_CODEC {
+				value  41;
+			}
+			enum SDAP_COMMON {
+				value  42;
+			}
+			enum SDAP_TX_CNTRL {
+				value  43;
+			}
+			enum SDAP_RX_CNTRL {
+				value  44;
+			}
+			enum SDAP_TX {
+				value  45;
+			}
+			enum SDAP_RX {
+				value  46;
+			}
+			enum SDAP_CODEC {
+				value  47;
+			}
+			enum TIMER {
+				value  48;
+			}
+			enum EGTPU_TIMER {
+				value  49;
+			}
+			enum CRYPTO_RX {
+				value  50;
+			}
+			enum PM {
+				value  51;
+			}
+			enum FM {
+				value  52;
+			}
+		}
+	}
+
+	typedef logModuleNgp{
+		type enumeration {
+			enum MEM {
+				value  4096;
+			}
+			enum BUF {
+				value  4097;
+			}
+			enum STATS {
+				value  4098;
+			}
+			enum TIMER {
+				value  4099;
+			}
+			enum STHREAD {
+				value  4100;
+			}
+			enum CTHREAD {
+				value  4101;
+			}
+			enum SYS {
+				value  4102;
+			}
+			enum EXCP {
+				value  4103;
+			}
+			enum COMM {
+				value  4104;
+			}
+			enum SCTP {
+				value  4105;
+			}
+			enum UDP {
+				value  4106;
+			}
+			enum TCP {
+				value  4107;
+			}
+			enum MSGQ {
+				value  4108;
+			}
+			enum PRIOQ {
+				value  4109;
+			}
+			enum WORKQ {
+				value  4110;
+			}
+			enum PERF {
+				value  4111;
+			}
+		}
+	}
+
+	typedef logLevel {
+		type enumeration {
+			enum NIL;
+			enum FATAL;
+			enum ERR;
+			enum WRN;
+			enum INF;
+			enum TRC;
+		}
+	}
+
+	grouping ngpLog{
+		leaf moduleId {
+			type logModuleNgp;
+		}
+
+		leaf logLevel {
+			mandatory false;
+			config true;
+			type logLevel;
+		}
+	}
+
+	grouping  duLog{
+		leaf moduleId {
+			type logModuleDU;
+		}
+
+		leaf logLevel {
+			mandatory false;
+			config true;
+			type logLevel;
+		}
+	}
+
+	grouping  loggingLevelConfigDU{
+		list duLog {
+			key "moduleId";
+			uses duLog;
+			max-elements 32;
+		}
+		list ngpLog {
+			key "moduleId";
+			uses ngpLog;
+			max-elements 16;
+		}
+
+	} //loggingLevelConfigDU
+
+	grouping  cuLog{
+		leaf moduleId {
+			type logModuleCU;
+		}
+
+		leaf logLevel {
+			mandatory false;
+			config true;
+			type logLevel;
+		}
+	}
+
+	grouping  loggingLevelConfigCU{
+		list cuLog {
+			key "moduleId";
+			uses cuLog;
+			max-elements 52;
+		}
+		list ngpLog {
+			key "moduleId";
+			uses ngpLog;
+			max-elements 16;
+		}
+
+	} //loggingLevelConfigDU
+
+	grouping  cuCpLog{
+		leaf moduleId {
+			type logModuleCUCP;
+		}
+
+		leaf logLevel {
+			mandatory false;
+			config true;
+			type logLevel;
+		}
+	}
+
+	grouping  loggingLevelConfigCUCP{
+		list cuCpLog {
+			key "moduleId";
+			uses cuCpLog;
+			max-elements 52;
+		}
+		list ngpLog {
+			key "moduleId";
+			uses ngpLog;
+			max-elements 16;
+		}
+
+	} //loggingLevelConfigCUCP
+
+	grouping  cuUpLog{
+		leaf moduleId {
+			type logModuleCUUP;
+		}
+
+		leaf logLevel {
+			mandatory false;
+			config true;
+			type logLevel;
+		}
+	}
+
+	grouping  loggingLevelConfigCUUP{
+		list cuUpLog {
+			key "moduleId";
+			uses cuUpLog;
+			max-elements 52;
+		}
+		list ngpLog {
+			key "moduleId";
+			uses ngpLog;
+			max-elements 16;
+		}
+
+	} //loggingLevelConfigCUUP
+
+	grouping  commonLoggingConfig{
+
+
+		leaf logFileName {
+			mandatory false;
+			config true;
+			type string;
+			description "This contains Log file name";
+		}
+
+		leaf maxLogFileSize {
+			mandatory false;
+			config true;
+			type uint32 {
+				range 1..16777216 {
+					error-message "Value should be in the range of [1,16777216]";
+				}
+			}
+			description "This contains maximum Log file size in bytes";
+		}
+
+		leaf maxLogFileCount {
+			mandatory false;
+			config true;
+			type uint8 {
+				range 1..5 {
+					error-message "Value should be in the range of [1,5]";
+				}
+			}
+			description "This contains maximum Log file count";
+		}
+
+	} //commonLoggingConfig
+
+	grouping gnbLogVsConfigDu {
+		uses  loggingLevelConfigDU;
+		uses  commonLoggingConfig;
+	}  
+
+	grouping gnbLogVsConfigCu {
+		uses  loggingLevelConfigCU;
+		uses  commonLoggingConfig;
+		container rrcWiresharkDisector {
+			leaf enableRrcWiresharkDisector{
+				description "It represents whether to enable RRC wireshark disector logging";
+				config "true";
+				mandatory "false";
+				type boolean;
+				default "false";
+			}
+
+			leaf localAddress  {
+				description "It represents local IP";
+				mandatory "false";
+				default "127.0.0.1";
+				//type inet:ip-address;
+				type string {
+					pattern
+						'(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.){3}'
+						+ '([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])'
+						+ '(%[\p{N}\p{L}]+)?';
+				}
+			}
+
+			leaf remoteAddress  {
+				description "It represents remote IP to send RRC buffer dump";
+				mandatory "false";
+				default "127.0.0.1";
+				//type inet:ip-address;
+				type string {
+					pattern
+						'(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.){3}'
+						+ '([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])'
+						+ '(%[\p{N}\p{L}]+)?';
+				}
+			}
+
+			leaf  remotePort{
+				description "It represents remote port to send RRC buffer dump";
+				config "true";
+				mandatory "false";
+				type uint16;
+				default "9999";
+			}
+		} //rrcWiresharkDisector
+	}  
+
+	grouping gnbLogVsConfigCucp {
+		uses  loggingLevelConfigCUCP;
+		uses  commonLoggingConfig;
+		container rrcWiresharkDisector {
+			leaf enableRrcWiresharkDisector{
+				description "It represents whether to enable RRC wireshark disector logging";
+				config "true";
+				mandatory "false";
+				type boolean;
+				default "false";
+			}
+
+			leaf localAddress  {
+				description "It represents local IP";
+				mandatory "false";
+				default "127.0.0.1";
+				//type inet:ip-address;
+				type string {
+					pattern
+						'(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.){3}'
+						+ '([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])'
+						+ '(%[\p{N}\p{L}]+)?';
+				}
+			}
+
+			leaf remoteAddress  {
+				description "It represents remote IP to send RRC buffer dump";
+				mandatory "false";
+				default "127.0.0.1";
+				//type inet:ip-address;
+				type string {
+					pattern
+						'(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\.){3}'
+						+ '([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])'
+						+ '(%[\p{N}\p{L}]+)?';
+				}
+			}
+
+			leaf  remotePort{
+				description "It represents remote port to send RRC buffer dump";
+				config "true";
+				mandatory "false";
+				type uint16;
+				default "9999";
+			}
+		} //rrcWiresharkDisector
+	}  
+
+	grouping gnbLogVsConfigCuup {
+		uses  loggingLevelConfigCUUP;
+		uses  commonLoggingConfig;
+	}  
+
+} //module

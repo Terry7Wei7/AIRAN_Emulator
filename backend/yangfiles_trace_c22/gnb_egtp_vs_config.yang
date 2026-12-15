@@ -1,0 +1,80 @@
+module  gnb_egtp_vs_config{
+		yang-version 1.1;
+
+		namespace "urn:rdns:com:radisys:nr:gnb_egtp";
+		prefix "egtpVsConfig";
+
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+
+                description " Vendor Specific information for EGTP";
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+		grouping gnbEgtpVsConfig{
+				leaf sendUdpPortExtWithErrorInd {
+						description "Indicates the error for the UDP send port";
+						mandatory false;
+						config true;
+						type boolean;
+				}
+
+				leaf endMarkerTimerInMs {
+						description "Indicates the end marker timer duration in milliseconds";
+						mandatory false;
+						config true;
+						type uint16;
+						units milliseconds;
+						when "../sendUdpPortExtWithErrorInd = 'true'";
+				}
+
+				container pathMgmtConfig {
+						description "Contains the path management configuration";
+						leaf echoT3ResponseInSec{
+								description "Indicates the echo T3 response time in seconds";
+								mandatory false;
+								config true;
+								type uint16 {
+										range "1 .. 65535" { 
+												error-message "echoT3ResponseInSec value Should be in Between 1 to 65535.";
+										}
+								}
+								units seconds;
+						}
+
+						leaf echoN3Requests {
+								description "Indicates the number of N3 requests";
+								mandatory false;
+								config true;
+								type uint16 {
+										range "1 .. 65535" { 
+												error-message "echoN3Requests value Should be in range from [1, 65535].";
+										}  
+								}
+								must " .  = '1'" {
+										error-message "echoN3Requests value should be 1 according to rsys.";
+								}
+						}
+
+						leaf echoIntervalInSec{
+								description "Indicates the time interval between successive echo transmission in seconds";
+								mandatory false;
+								config true;
+								type uint16 {
+										range "60 .. 65535" { 
+												error-message "echoIntervalInSec value Should be in range from [60,65535].";
+										}  
+								}
+								must " .  = '60'" {
+										error-message "echoIntervalInSec value should be 60 according to rsys.";
+								}
+								units seconds;
+						}
+				}
+		}
+} //module

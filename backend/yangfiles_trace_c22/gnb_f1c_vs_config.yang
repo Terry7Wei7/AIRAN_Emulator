@@ -1,0 +1,54 @@
+module gnb_f1c_vs_config {
+		yang-version 1.1;
+
+		namespace "urn:rdns:com:radisys:nr:gnb_f1c";
+		prefix "f1cVsConfig";
+
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "Vendor Specific F1C parameters";
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+
+		grouping gnbF1cVsConfig{
+				description "Contains Vendor specific F1C parameters";
+
+				leaf id {
+						config "true";
+						description "";
+						type nrmtype3gpp:t_dn;
+				}
+
+				leaf duId {
+						description "Indicates DU ID of the DU with which this F1C connection shall establish";
+						type uint64 {
+							range "1..68719476735" {
+								error-message "Value Must be in range from [1,68719476735]";
+							}
+						}
+						mandatory false;
+						config "true";
+				}
+
+				leaf f1cTimeToWaitInSec {
+						description "Indicates the DU Interface procedure backoff Time in seconds";
+						type uint32;
+						must " . = '1' or " + " . = '2' or " + " . = '5' or " + " . = '10' or " + " . = '20' or " + " . = '60' "{
+							error-message "f1cTimeToWaitInSec must be one of 1,2,5,10,20,60 according to specification";
+				}          
+						units seconds; 
+						mandatory false;
+						config "true";
+				}
+		} //gnbF1cVsConfig
+
+} //module

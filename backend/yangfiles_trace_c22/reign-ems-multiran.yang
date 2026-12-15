@@ -1,0 +1,137 @@
+module reign-ems-multiran {
+  yang-version 1.1;
+  namespace "urn:reign-ems-multiran:1.0";
+  prefix reign-multiran;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+
+  organization
+    "O-RAN Alliance";
+  contact
+    "www.o-ran.org";
+  description
+    "For EMS integration test.";
+
+  revision 2023-04-26 {
+    description
+      "version 0.2.0
+       1) support rpc &lt;reset&gt; which defined in O-RAN.WG10.O1-Interface.0-v08.00 2.9 PNF Reset Management Services (cannot find official release for the yang module, so use propritary so far)";
+  }
+  revision 2022-09-26 {
+    description
+      "version 0.1.0
+       1) support Reign ran_service() API for multiran.";
+  }
+
+  container CSI-upload {
+    leaf target-url {
+      type inet:uri;
+      default "http://default-upload-url";
+      description
+        "Target URL of CSI data upload.";
+    }
+    leaf enable {
+      type boolean;
+      default "false";
+      description
+        "Enable (true) or disable (false) CSI data upload.";
+    }
+  }
+
+  rpc reset {
+    description
+      "This RPC is used to reset a PNF.";
+
+    input {
+      leaf unitToReset {
+        type enumeration {
+          enum "BBU";
+        }
+        description
+          "The ID of the PNF or PNF Unit to be reset. The PNF identifier must correspond to the identifier used in the subscription and notification messages.";
+      }
+      leaf resetCommandType {
+        type enumeration {
+          enum "warm";
+          enum "cold";
+        }
+        default "warm";
+        description
+          "The reset command type to be issued to the PNF Unit or PNF. The valid values are 'warm' (graceful reset) or 'cold' (immediate reset). The default value is 'warm'.";
+      }
+    }
+    output {
+      leaf status {
+        type enumeration {
+          enum "success";
+          enum "failure";
+        }
+        description
+          "Indicates whether the reset operation was successful or not. The valid values are 'success' and 'failure'.";
+      }
+    }
+  }
+  rpc ran-service {
+    description
+      "Map to Reign ran_service() API.";
+
+    input {
+      leaf ran-id {
+        type string {
+          pattern "ran[1-9][0-9]*";
+        }
+        mandatory true;
+        description
+          "Indicates RAN id. Must be 'ran' followed by a positive integer (e.g., ran1, ran2, ..., or ran4).";
+      }
+      leaf operation {
+        type enumeration {
+          enum "stop";
+          enum "start";
+          enum "check";
+        }
+        mandatory true;
+      }
+    }
+    output {
+      leaf status {
+        type enumeration {
+          enum "UP";
+          enum "PARTIAL";
+          enum "DOWN";
+        }
+        description
+          "perform output only when operation = check";
+      }
+    }
+  }
+
+  notification ran-service-event {
+    leaf ran-id {
+      type string {
+        pattern "ran[1-9][0-9]*";
+      }
+      description
+        "Indicates RAN id. Must be 'ran' followed by a positive integer (e.g., ran1, ran2, ..., or ran4).";
+    }
+    leaf operation {
+      type enumeration {
+        enum "stop";
+        enum "start";
+      }
+    }
+    leaf status {
+      type enumeration {
+        enum "success";
+        enum "failure";
+      }
+    }
+    leaf error-message {
+      type string;
+      description
+        "perform output only when status = failure";
+    }
+  }
+}

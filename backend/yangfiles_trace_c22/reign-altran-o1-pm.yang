@@ -1,0 +1,14 @@
+module reign-altran-o1-pm {
+  yang-version 1.1;
+  namespace "urn:reign-altran-o1-pm:1.0";
+  prefix reign-altran-o1-pm;
+
+  import _3gpp-common-measurements { prefix meas3gpp; }
+
+  description
+    "Altran o1 pm proprietary";
+
+  container reign-pm-measurement-job-control {
+    uses meas3gpp:MeasurementSubtree;
+  }
+}

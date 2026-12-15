@@ -1,0 +1,80 @@
+submodule _3gpp_nr_nrm_nrcellcu {
+		yang-version 1.1;
+
+		belongs-to _3gpp_nr_nrm { prefix ngnrm; }
+
+		import _3gpp_common_managed_function { prefix mf3gpp; }
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "NRCellCU derived from basic ManagedFunction";
+
+		revision 2018-08-02 {
+				description "Initial revision";
+		}
+
+		grouping NRCellCU {
+				uses mf3gpp:ManagedFunction;
+
+				leaf nCI {        	
+						config "true";
+						description "It uniquely identifies a NR cell within a PLMN.";
+						reference "See NR Cell identifier (NCI) subclause 8.2 of 3GPP
+								TS 38.300 [3].";
+						type nrmtype3gpp:t_NCI;        	
+				}
+
+				list pLMNId {
+						min-elements "1";
+						description "a list of PLMN-Id, PLMN-Id= Mobile Country Codes (MCC)|| Mobile Network Codes(MNC) ";
+						config "true";
+						key MCC;
+						uses nrmtype3gpp:pLMNId;
+						max-elements 6;
+				}
+
+				leaf-list s-NSSAI {
+						min-elements "0";
+						config "true";
+						description "It represents the list of S-NSSAI the managed object is capable of supporting, an S-NSSAI is comprised of a SST (Slice/Service
+								type) and an optional SD (Slice Differentiator) field, (Ref. 3GPPTS 23.003 [13]). ";
+						reference "3GPP TS 23.003";
+						//type nrmtype3gpp:t_s-NSSAI; 
+						type uint32; 
+						max-elements 8;
+				}
+
+				leaf rRMPolicyType {
+						config "true";
+						type uint16;
+				}
+
+				leaf rRMPolicyNSSIId {
+						config "true";
+						type nrmtype3gpp:t_dn;
+				}
+
+				leaf rRMPolicyRatio {
+						config "true";
+						type uint8 {	range 0..100; }
+				}
+
+				leaf rRMPolicy {
+						description "It represents RRM policy which includes guidance for split of radio resources between multiple slices the cell supports. The RRM policy is implementation dependent.";
+						config "true";
+						type string;
+				}
+				container rRMPolicyRatio2 {
+						presence "true";
+						config "true";
+						uses nrmtype3gpp:RRMPolicyRatio2;
+				}
+
+		}
+}
+

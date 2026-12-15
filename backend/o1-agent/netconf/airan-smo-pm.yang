@@ -1,0 +1,20 @@
+module airan-smo-pm {
+  yang-version 1.1;
+  namespace "urn:airan:smo:pm:1.0";
+  prefix asp;
+  import _3gpp_nr_nrm { prefix nrm; }
+  import ietf-inet-types { prefix inet; }
+  revision 2026-11-12 { description "Writable SFTP PM delivery configuration."; }
+  augment "/nrm:ME" {
+    container SMO {
+      container PMControl {
+        presence "Enable NETCONF-configured SFTP delivery.";
+        leaf pMServerIpAddress { type inet:host; mandatory true; }
+        leaf pMServerPort { type inet:port-number { range "1..65535"; } default 22; }
+        leaf pMServerUser { type string { length "1..128"; } mandatory true; }
+        leaf pMServerPassword { type string { length "1..1024"; } mandatory true; }
+        leaf pMServerPath { type string { length "1..1024"; pattern '/.*'; } mandatory true; }
+      }
+    }
+  }
+}

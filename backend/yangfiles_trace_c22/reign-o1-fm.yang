@@ -1,0 +1,28 @@
+module reign-o1-fm {
+  yang-version 1.1;
+  namespace "urn:reign-o1-fm:1.0";
+  prefix reign-o1-fm;
+
+  import _3gpp-common-fm {
+    prefix fm3gpp;
+  }
+
+  description
+    "Reign O1 _3gpp-common-fm proprietary";
+
+  revision 2023-01-12 {
+    description
+      "version 1";
+  }
+
+  list reign-fm {
+    key "ran-id";
+    config false;
+    leaf ran-id {
+      type string;
+      description
+        "indicate ran id";
+    }
+    uses fm3gpp:FmSubtree;
+  }
+}

@@ -11,4 +11,5 @@ public class DeployResponse {
     private Long recordId;
     private String status;
     private String message;
+    private List<Map<String, String>> affectedUes;
 }

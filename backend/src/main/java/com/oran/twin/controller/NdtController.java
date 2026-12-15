@@ -34,11 +34,12 @@ import java.util.Map;
 @Slf4j
 @RestController
 @RequestMapping("/api/ndt")
-@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
+//@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:5173"})
+@CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class NdtController {
 
-    private final SimulatorService              simulatorService;
+    private final com.oran.twin.service.PropagationSimulationService simulatorService;
     private final CellFeatureAggregatorService  cellFeatureAggregator;
     private final InferenceClientService        inferenceClient;
     private final NdtOutputService              ndtOutputService;
@@ -63,7 +64,7 @@ public class NdtController {
 
         try {
             // ── Step 1-5：執行 Simulation（已有 SimulatorService）
-            Topology simResult = simulatorService.runSimulation(inputTopology);
+            Topology simResult = simulatorService.simulate(inputTopology);
 
             // ── Module 6：Cell Feature Aggregation
             List<NdtResult.CellFeatureVector> cellFeatures =

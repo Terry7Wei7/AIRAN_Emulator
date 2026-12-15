@@ -1,0 +1,4300 @@
+module gnb_cell_du_vs_config {
+	yang-version 1.1;
+
+	//namespace "http://tail-f.com/ns/example/gnb-du-cell";
+	namespace "urn:rdns:com:radisys:nr:gnb-du-cell";
+	prefix "cellDuVsConfig";
+
+
+	import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+	organization "Radisys India Private Limited
+		Copyright TODO ";
+
+	contact
+		" Author: Balaji Shankaran
+		<mailto:balaji.shankaran@radisys.com>";
+
+	description "Vendor Specific NRCELLDU parameters ";
+
+	revision 2019-12-31 {
+		description "Initial revision";
+	}
+
+	typedef nTimingAdvanceValue {
+		type enumeration {
+			enum nTimingAdvance_0;
+			enum nTimingAdvance_25600;
+			enum nTimingAdvance_39936;
+		}
+	}
+
+	typedef tciInDciValue {
+		type enumeration {
+			enum tciInDci_disabled;
+			enum tciInDci_enabled;
+		}
+	}
+	typedef deploymentModeValue {
+		type enumeration {
+			enum "NSA";
+			enum "SA";
+			enum "NSA_SA";
+		}
+
+	}
+	typedef timingAlignmentTimer {
+		type enumeration {
+			enum TA_TIMER_PRD_INFINITY_MS;
+			enum TA_TIMER_PRD_500MS;
+			enum TA_TIMER_PRD_750MS;
+			enum TA_TIMER_PRD_1280MS;
+			enum TA_TIMER_PRD_1920MS;
+			enum TA_TIMER_PRD_2560MS;
+			enum TA_TIMER_PRD_5120MS;
+			enum TA_TIMER_PRD_10240MS;
+		}
+	}
+
+	typedef snFieldLengthAmValue
+	{
+		type enumeration {
+			enum "am_size12" {
+				value 1;
+			}
+			enum "am_size18" {
+				value 2;
+			}
+		}
+	}
+
+	typedef snFieldLengthUmValue 
+	{
+		type enumeration {
+			enum "um_size6" {
+				value 1;
+			}
+			enum "um_size12" {
+				value 2;
+			}
+		}
+	}
+
+
+	typedef pollRetransmitTimerValue 
+	{
+		type enumeration {
+
+			enum "milliseconds5" {
+				value 5;
+			}
+			enum "milliseconds10" {
+				value 10;
+			}
+			enum "milliseconds15" {
+				value 15;
+			}
+			enum "milliseconds20" {
+				value 20;
+			}
+			enum "milliseconds25" {
+				value 25;
+			}
+			enum "milliseconds30" {
+				value 30;
+			}
+			enum "milliseconds35" {
+				value 35;
+			}
+			enum "milliseconds40" {
+				value 40;
+			}
+			enum "milliseconds45" {
+				value 45;
+			}
+			enum "milliseconds50" {
+				value 50;
+			}
+			enum "milliseconds55" {
+				value 55;
+			}
+			enum "milliseconds60" {
+				value 60;
+			}
+			enum "milliseconds65" {
+				value 65;
+			}
+			enum "milliseconds70" {
+				value 70;
+			}
+			enum "milliseconds75" {
+				value 75;
+			}
+			enum "milliseconds80" {
+				value 80;
+			}
+			enum "milliseconds85" {
+				value 85;
+			}
+			enum "milliseconds90" {
+				value 90;
+			}
+			enum "milliseconds95" {
+				value 95;
+			}
+			enum "milliseconds100" {
+				value 100;
+			}
+			enum "milliseconds105" {
+				value 105;
+			}
+			enum "milliseconds110" {
+				value 110;
+			}
+			enum "milliseconds115" {
+				value 115;
+			}
+			enum "milliseconds120" {
+				value 120;
+			}
+			enum "milliseconds125" {
+				value 125;
+			}
+			enum "milliseconds130" {
+				value 130;
+			}
+			enum "milliseconds135" {
+				value 135;
+			}
+			enum "milliseconds140" {
+				value 140;
+			}
+			enum "milliseconds145" {
+				value 145;
+			}
+			enum "milliseconds150" {
+				value 150;
+			}
+			enum "milliseconds155" {
+				value 155;
+			}
+			enum "milliseconds160" {
+				value 160;
+			}
+			enum "milliseconds165" {
+				value 165;
+			}
+			enum "milliseconds170" {
+				value 170;
+			}
+			enum "milliseconds175" {
+				value 175;
+			}
+			enum "milliseconds180" {
+				value 180;
+			}
+			enum "milliseconds185" {
+				value 185;
+			}
+			enum "milliseconds190" {
+				value 190;
+			}
+			enum "milliseconds195" {
+				value 195;
+			}
+			enum "milliseconds200" {
+				value 200;
+			}
+			enum "milliseconds205" {
+				value 205;
+			}
+			enum "milliseconds210" {
+				value 210;
+			}
+			enum "milliseconds215" {
+				value 215;
+			}
+			enum "milliseconds220" {
+				value 220;
+			}
+			enum "milliseconds225" {
+				value 225;
+			}
+			enum "milliseconds230" {
+				value 230;
+			}
+			enum "milliseconds235" {
+				value 235;
+			}
+			enum "milliseconds240" {
+				value 240;
+			}
+			enum "milliseconds245" {
+				value 245;
+			}
+			enum "milliseconds250" {
+				value 250;
+			}
+			enum "milliseconds300" {
+				value 300;
+			}
+			enum "milliseconds350" {
+				value 350;
+			}
+			enum "milliseconds400" {
+				value 400;
+			}
+			enum "milliseconds450" {
+				value 450;
+			}
+			enum "milliseconds500" {
+				value 500;
+			}
+			enum "milliseconds800" {
+				value 800;
+			}
+			enum "milliseconds1000" {
+				value 1000;
+			}
+			enum "milliseconds2000" {
+				value 2000;
+			}
+			enum "milliseconds4000" {
+				value 4000;
+			}
+		}
+	}
+
+	typedef pollPduValue 
+	{
+		type enumeration {
+
+			enum "pdu4" {
+				value 4;
+			}
+			enum "pdu8" {
+				value 8;
+			}
+			enum "pdu16" {
+				value 16;
+			}
+			enum "pdu32" {
+				value 32;
+			}
+			enum "pdu64" {
+				value 64;
+			}
+			enum "pdu128" {
+				value 128;
+			}
+			enum "pdu256" {
+				value 256;
+			}
+			enum "pdu512" {
+				value 512;
+			}
+			enum "pdu1024" {
+				value 1024;
+			}
+			enum "pdu2048" {
+				value 2048;
+			}
+			enum "pdu4096" {
+				value 4096;
+			}
+			enum "pdu6144" {
+				value 6144;
+			}
+			enum "pdu8192" {
+				value 8192;
+			}
+			enum "pdu12288" {
+				value 12288;
+			}
+			enum "pdu16384" {
+				value 16384;
+			}
+			enum "pdu20480" {
+				value 20480;
+			}
+			enum "pdu24576" {
+				value 24576;
+			}
+			enum "pdu28672" {
+				value 28672;
+			}
+			enum "pdu32768" {
+				value 32768;
+			}
+			enum "pdu40960" {
+				value 40960;
+			}
+			enum "pdu49152" {
+				value 49152;
+			}
+			enum "pdu57344" {
+				value 57344;
+			}
+			enum "pdu65536" {
+				value 65536;
+			}
+			enum "infinity" {
+				value -1;
+				//Handled in App
+			}
+		}
+	}
+
+	typedef pollByteValue 
+	{
+		type enumeration {
+
+			enum "kiloByte1";
+			enum "kiloByte2";
+			enum "kiloByte5";
+			enum "kiloByte8";
+			enum "kiloByte10";
+			enum "kiloByte15";
+			enum "kiloByte25";
+			enum "kiloByte50";
+			enum "kiloByte75";
+			enum "kiloByte100";
+			enum "kiloByte125";
+			enum "kiloByte250";
+			enum "kiloByte375";
+			enum "kiloByte500";
+			enum "kiloByte750";
+			enum "kiloByte1000";
+			enum "kiloByte1250";
+			enum "kiloByte1500";
+			enum "kiloByte2000";
+			enum "kiloByte3000";
+			enum "kiloByte4000";
+			enum "kiloByte4500";
+			enum "kiloByte5000";
+			enum "kiloByte5500";
+			enum "kiloByte6000";
+			enum "kiloByte6500";
+			enum "kiloByte7000";
+			enum "kiloByte7500";
+			enum "megaByte8";
+			enum "megaByte9";
+			enum "megaByte10";
+			enum "megaByte11";
+			enum "megaByte12";
+			enum "megaByte13";
+			enum "megaByte14";
+			enum "megaByte15";
+			enum "megaByte16";
+			enum "megaByte17";
+			enum "megaByte18";
+			enum "megaByte20";
+			enum "megaByte25";
+			enum "megaByte30";
+			enum "megaByte40";
+			enum "infinity" {
+				value -1;
+			}
+		}
+	}
+
+	typedef maxRetxThresholdValue 
+	{
+		type enumeration {
+
+			enum "timer1" {
+				value 1;
+			}
+			enum "timer2" {
+				value 2;
+			}
+			enum "timer3" {
+				value 3;
+			}
+			enum "timer4" {
+				value 4;
+			}
+			enum "timer6" {
+				value 6;
+			}
+			enum "timer8" {
+				value 8;
+			}
+			enum "timer16" {
+				value 16;
+			}
+			enum "timer32" {
+				value 32;
+			}
+
+		}
+	}
+
+	typedef statusProhibitTimerValue 
+	{
+		type enumeration {
+
+			enum "milliseconds0" {
+				value 0;
+			}
+			enum "milliseconds5" {
+				value 5;
+			}
+			enum "milliseconds10" {
+				value 10;
+			}
+			enum "milliseconds15" {
+				value 15;
+			}
+			enum "milliseconds20" {
+				value 20;
+			}
+			enum "milliseconds25" {
+				value 25;
+			}
+			enum "milliseconds30" {
+				value 30;
+			}
+			enum "milliseconds35" {
+				value 35;
+			}
+			enum "milliseconds40" {
+				value 40;
+			}
+			enum "milliseconds45" {
+				value 45;
+			}
+			enum "milliseconds50" {
+				value 50;
+			}
+			enum "milliseconds55" {
+				value 55;
+			}
+			enum "milliseconds60" {
+				value 60;
+			}
+			enum "milliseconds65" {
+				value 65;
+			}
+			enum "milliseconds70" {
+				value 70;
+			}
+			enum "milliseconds75" {
+				value 75;
+			}
+			enum "milliseconds80" {
+				value 80;
+			}
+			enum "milliseconds85" {
+				value 85;
+			}
+			enum "milliseconds90" {
+				value 90;
+			}
+			enum "milliseconds95" {
+				value 95;
+			}
+			enum "milliseconds100" {
+				value 100;
+			}
+			enum "milliseconds105" {
+				value 105;
+			}
+			enum "milliseconds110" {
+				value 110;
+			}
+			enum "milliseconds115" {
+				value 115;
+			}
+			enum "milliseconds120" {
+				value 120;
+			}
+			enum "milliseconds125" {
+				value 125;
+			}
+			enum "milliseconds130" {
+				value 130;
+			}
+			enum "milliseconds135" {
+				value 135;
+			}
+			enum "milliseconds140" {
+				value 140;
+			}
+			enum "milliseconds145" {
+				value 145;
+			}
+			enum "milliseconds150" {
+				value 150;
+			}
+			enum "milliseconds155" {
+				value 155;
+			}
+			enum "milliseconds160" {
+				value 160;
+			}
+			enum "milliseconds165" {
+				value 165;
+			}
+			enum "milliseconds170" {
+				value 170;
+			}
+			enum "milliseconds175" {
+				value 175;
+			}
+			enum "milliseconds180" {
+				value 180;
+			}
+			enum "milliseconds185" {
+				value 185;
+			}
+			enum "milliseconds190" {
+				value 190;
+			}
+			enum "milliseconds195" {
+				value 195;
+			}
+			enum "milliseconds200" {
+				value 200;
+			}
+			enum "milliseconds205" {
+				value 205;
+			}
+			enum "milliseconds210" {
+				value 210;
+			}
+			enum "milliseconds215" {
+				value 215;
+			}
+			enum "milliseconds220" {
+				value 220;
+			}
+			enum "milliseconds225" {
+				value 225;
+			}
+			enum "milliseconds230" {
+				value 230;
+			}
+			enum "milliseconds235" {
+				value 235;
+			}
+			enum "milliseconds240" {
+				value 240;
+			}
+			enum "milliseconds245" {
+				value 245;
+			}
+			enum "milliseconds250" {
+				value 250;
+			}
+			enum "milliseconds300" {
+				value 300;
+			}
+			enum "milliseconds350" {
+				value 350;
+			}
+			enum "milliseconds400" {
+				value 400;
+			}
+			enum "milliseconds450" {
+				value 450;
+			}
+			enum "milliseconds500" {
+				value 500;
+			}
+			enum "milliseconds800" {
+				value 800;
+			}
+			enum "milliseconds1000" {
+				value 1000;
+			}
+			enum "milliseconds1200" {
+				value 1200;
+			}
+			enum "milliseconds1600" {
+				value 1600;
+			}
+			enum "milliseconds2000" {
+				value 2000;
+			}
+			enum "milliseconds2400" {
+				value 2400;
+			}
+		}
+	}
+
+	typedef reassemblyTimerValue 
+	{
+		type enumeration {
+
+			enum "milliseconds0" {
+				value 0;
+			}
+			enum "milliseconds5" {
+				value 5;
+			}
+			enum "milliseconds10" {
+				value 10;
+			}
+			enum "milliseconds15" {
+				value 15;
+			}
+			enum "milliseconds20" {
+				value 20;
+			}
+			enum "milliseconds25" {
+				value 25;
+			}
+			enum "milliseconds30" {
+				value 30;
+			}
+			enum "milliseconds35" {
+				value 35;
+			}
+			enum "milliseconds40" {
+				value 40;
+			}
+			enum "milliseconds45" {
+				value 45;
+			}
+			enum "milliseconds50" {
+				value 50;
+			}
+			enum "milliseconds55" {
+				value 55;
+			}
+			enum "milliseconds60" {
+				value 60;
+			}
+			enum "milliseconds65" {
+				value 65;
+			}
+			enum "milliseconds70" {
+				value 70;
+			}
+			enum "milliseconds75" {
+				value 75;
+			}
+			enum "milliseconds80" {
+				value 80;
+			}
+			enum "milliseconds85" {
+				value 85;
+			}
+			enum "milliseconds90" {
+				value 90;
+			}
+			enum "milliseconds95" {
+				value 95;
+			}
+			enum "milliseconds100" {
+				value 100;
+			}
+			enum "milliseconds110" {
+				value 110;
+			}
+			enum "milliseconds120" {
+				value 120;
+			}
+			enum "milliseconds130" {
+				value 130;
+			}
+			enum "milliseconds140" {
+				value 140;
+			}
+			enum "milliseconds150" {
+				value 150;
+			}
+			enum "milliseconds160" {
+				value 160;
+			}
+			enum "milliseconds170" {
+				value 170;
+			}
+			enum "milliseconds180" {
+				value 180;
+			}
+			enum "milliseconds190" {
+				value 190;
+			}
+			enum "milliseconds200" {
+				value 200;
+			}
+
+		}
+	}
+
+	grouping commonRlcConfig {
+
+		leaf snFieldLengthUlAm
+		{
+			type snFieldLengthAmValue; 
+		}
+
+		leaf snFieldLengthDlAm
+		{
+			type snFieldLengthAmValue; 
+		}
+
+		leaf snFieldLengthUlUm
+		{
+			type snFieldLengthUmValue; 
+		}
+
+		leaf snFieldLengthDlUm
+		{
+			type snFieldLengthUmValue; 
+		}
+
+	}
+
+	grouping ueRlcConfig {
+
+		leaf pollRetransmitTimer {
+			type pollRetransmitTimerValue;
+		}
+
+		leaf pollPdu {
+			type pollPduValue;
+		}
+
+		leaf pollByte {
+			type pollByteValue;
+		}
+
+		leaf maxRetxThreshold {
+			type maxRetxThresholdValue;
+		}
+
+		leaf reassemblyTimer {
+			type reassemblyTimerValue;
+		}
+
+		leaf statusProhibitTimer {
+			type statusProhibitTimerValue;
+		}
+
+	}
+
+	grouping eutraQosGroup {
+		leaf qci {
+			type uint32;
+		}
+		uses commonRlcConfig;
+		uses ueRlcConfig;
+	}
+
+
+	grouping nrQfiGroup {
+		leaf fiveqi {
+			type uint32;
+		}
+		uses commonRlcConfig;
+		uses ueRlcConfig;
+	}
+
+	grouping  cellUeLimit{
+
+		leaf rntiStart {
+			type uint16 {
+				range "0..65535" {
+					error-message "rntiStart should be between 0 and 65535";
+				}
+			}
+			description "This contains starting RNTI value";
+			mandatory false;
+		}
+
+		leaf maxNumRnti {
+			type uint16 {
+				range "0..512" {
+					error-message "maxNumRntis should be between 0 and 512";
+				}
+			}
+			description "This contains maximum number of rnti";
+			mandatory false;
+		}
+
+		leaf maxNumUes {
+			type uint16 {
+				range "1..512" {
+					error-message "UEs should be between 1 and 512";
+				}
+			}
+			description "This contains maximum number of UEs";
+			mandatory false;
+		}
+
+	} //cellUeLimit
+	typedef modeInfo {
+		type enumeration {
+			enum "FDD";
+			enum "TDD";
+		}
+	}
+	typedef subCarrierSpacing {
+		type enumeration {
+			enum "scs_KHz15";
+			enum "scs_KHz30";
+			enum "scs_KHz60";
+			enum "scs_KHz120";
+			enum "scs_KHz240";
+		} 
+	}
+	typedef freqRangeType {
+		type enumeration {
+			enum "freqRangeType_FR1_LT_3";
+			enum "freqRangeType_FR1_LT_6";
+			enum "freqRangeType_FR2";
+		}
+	}
+	typedef cyclicPrefix {
+		type enumeration {
+			enum "cyclicPrefix_NORMAL";
+			enum "cyclicPrefix_EXTENDED";
+		}
+	}
+	typedef dmrsTypeAPosVal {
+		type enumeration {
+			enum dmrsTypAPos_pos2;
+			enum dmrsTypAPos_pos3;
+		}
+	}
+	typedef  mcsTbl
+	{
+		type enumeration {
+			enum   MCS_TBL_64QAM;
+			enum   MCS_TBL_256QAM;
+		}
+
+	}
+
+	grouping sNssaiT {
+		leaf sst {
+			type uint8;
+			mandatory false;
+			description "This contains sst number";
+		}
+		leaf sd {
+			type uint32 {
+				range "0..16777215" {
+					error-message "Value Should be in [0,16777215]";
+				}
+			}
+			mandatory false;
+			description "This contains sd value";
+		}
+	}
+
+	grouping nrCgiT {
+
+		container nrCgipLMNId {
+			uses nrmtype3gpp:pLMNId;
+		}
+
+		leaf nrCellId {
+			type nrmtype3gpp:t_NCI;
+			mandatory false;
+			description "This contains nr cell id";
+		}
+	}
+
+	grouping sliceList {
+		leaf sliceIndex {
+			type uint8;
+		}
+		uses sNssaiT;
+	}
+
+	grouping servedPlmnList {
+		leaf servedPlmnIndex {
+			type uint8;
+			description "It includes served plmn index";
+		}
+		container servedPlmnId {
+			uses nrmtype3gpp:pLMNId;
+		}
+		list sliceList {
+			key "sliceIndex";
+			uses sliceList;
+			max-elements 21;
+		}
+
+	}
+
+	grouping cellGenConfigInfo {
+		list servedPlmnList {
+			key "servedPlmnIndex";
+			uses servedPlmnList;
+			max-elements 21;
+		}
+
+		leaf modeType {
+			type modeInfo;
+			mandatory false;
+			description "It includes mode info";
+		}
+		container nRCGI {
+			uses nrCgiT;
+			description "This contains the NR cell global Id";
+		}
+
+		leaf nrMu {  
+			type subCarrierSpacing;
+			must " . = 'scs_KHz15' or" + " . = 'scs_KHz30' or " + " . = 'scs_KHz120'" {
+				error-message "As per spec, only 15 and 30 for FR1 and 120 for FR2:depends on freqRangeType";
+			}
+			mandatory false;
+			description "It includes sub carrier spacing value";  
+		}
+		leaf freqRangeType {
+			type freqRangeType;
+			mandatory false;
+			description "This contains the frequency range type";
+		}
+	}
+	grouping macConfigCommon {
+
+		leaf numSsb {
+			type uint8 {
+				range "1..64" {
+					error-message "Value Should be in Between 1 to 64.";
+				}
+			}
+			mandatory false;
+			description "It includes the number of SSB";
+		}
+
+		leaf maxUlUePerTTI {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxUlUeWithSrbPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxUlUeWithImsPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxUlUeWithVoicePerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxUlUeWithGbrPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxUlUeWithNonGbrPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxDlUePerTTI {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per downlink slot";
+		}
+		leaf maxDlUeWithCePerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxDlUeWithSrbPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxDlUeWithImsPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxDlUeWithVoicePerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxDlUeWithGbrPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+		leaf maxDlUeWithNonGbrPerTti {
+			type uint8 {
+				range "1..16" {
+					error-message "Value Should be in Between 1 to 16.";
+				}
+			}
+			mandatory false;
+			description "It includes maximum UE per uplink slot";
+		}
+
+		leaf tagId {
+			type uint8 { 
+				range "0..3" {
+					error-message "Value Should be in Between 0 to 3.";    
+				}                                                   
+			}
+			mandatory false;
+			description "It includes tag Id for serving cell";
+		}
+		leaf taTimerInMs {
+			type timingAlignmentTimer;
+			mandatory false;
+			description "This contains the ta timer enum value";
+		}
+
+		leaf maxUlHqTx {
+			type uint8 { 
+				range "1..15" {
+					error-message "Value Should be in Between 1 to 15.";    
+				}                                                   
+			}
+			mandatory false;
+			description "This contains the maximum UL harq transmission";
+		}
+		leaf maxDlHqTx {
+			type uint8 { 
+				range "1..15" {
+					error-message "Value Should be in Between 1 to 15.";    
+				}                                                   
+			}
+			mandatory false;
+			description "This contains the maximum DL hqra transmission";
+		}
+		leaf maxMsg4HqTx {
+			type uint8 { 
+				range "1..15" {
+					error-message "Value Should be in Between 1 to 15.";    
+				}                                                   
+			}
+			mandatory false;
+			description "This contains the maximum MSG4 harq transmission";
+		}
+		leaf preambleStart {
+			type uint8 { 
+				range "1..64" {
+					error-message "Value Should be in Between 1 to 64.";    
+				}                                                   
+			}
+			mandatory false;
+			description "This contains the preamble start";
+		}
+		leaf preambleSize {
+			type uint8 { 
+				range "1..64" {
+					error-message "Value Should be in Between 1 to 64.";    
+				}                                                   
+			}
+			mandatory false;
+			description "This contains the preamble size";
+		}
+		leaf isBmEnbld {
+			type boolean;
+			mandatory false;
+			description "The flag indicates if a beam is enable";
+		}
+		leaf cyclicPrefixType {
+			type cyclicPrefix;
+			mandatory false;
+			description "This contains the cyclic prefix enum value";
+		}
+
+		leaf dlRank {
+			type uint8 {
+				range "1..4" {
+					error-message "Value should be 1  to 4";
+				}  
+			}
+			mandatory false;
+			description "This contains the nr UE max downlink rank";
+		}
+		leaf isPhaseTrackingReferenceSignalEnb {
+			type boolean;
+			mandatory false;
+			description "This shows nr UE phase tracking reference signal is present or not";
+		}
+		leaf ulRank {
+			type uint8 {
+				range "1..4" {
+					error-message "Value should be 1  to 4";
+				}  
+			}
+			mandatory false;
+			description "This contains the nr UE max uplink rank";
+		}
+		leaf dlNumAntPorts {
+			type uint8 {
+				range "1..4" {
+					error-message "Value should be 1,2,4";
+				}  
+			}
+			must " .  != '3'" {
+				error-message "3 is not a valid value , choose a value between 1,2,4";
+			}
+			mandatory false;
+			description "This contains the nr downlink number of anti ports";
+		}
+		leaf ulNumOfAntPorts {
+			type uint8 {
+				range "1..4" {
+					error-message "Value should be 1,2,4";
+				}  
+			}
+			must " .  != '3'" {
+				error-message "3 is not a valid value , choose a value between 1,2,4";
+			}
+			mandatory false;
+			description "This contains the nr uplink number of anti ports";
+		}
+		leaf ulModulation { 
+			type mcsTbl;
+			mandatory false;
+			description "This contains the 5gnr ul modulation value";
+		}
+		leaf dlModulation {
+			type mcsTbl;
+			mandatory false;
+			description "This contains the 5gnr dl modulation value";
+		}
+		leaf dlMcs {
+			type uint8 {
+				range "0..31" {
+					error-message "Value should be 0-31";
+				}  
+			}
+			mandatory false;
+			description "This contains the downlink mcs scheduled value";
+		}
+		leaf ulMcs {
+			type uint8 {
+				range "0..31" {
+					error-message "Value should be 0-31";
+				}  
+			}
+			mandatory false;
+			description "This contains the uplink mcs scheduled value";
+		}
+      leaf enable_dci1_1And0_1 {
+         type boolean;
+			mandatory false;
+         description "This shows DCI Format 1_1 is present or not";
+      }
+      leaf enable_pdsch_in_ssb_slot {
+         type boolean;
+			mandatory false;
+         description "This flag is to enable or disable present or not";
+      }
+	}
+	grouping ConfigurationCommon {  //TOD:P4 Genreal comment: change long names in smaller ones
+		leaf numDlSlot {
+			type uint16{
+				range "0..320"{
+					error-message "Number of dl slot should be in range[0,320]";
+			}
+			}    
+			mandatory false;
+			description "This contains number of downlink slot should be in range[0,320]";   
+		}
+		leaf numDlSymbol {
+			type uint8{
+				range "0..13"{
+					error-message "Number of dl symbols should be in range[0,13]";
+			}
+			}    
+			mandatory false;
+			description "This contains number of downlink symbols for slot format"; 
+		}
+		leaf numUlSlot {
+			type uint16{
+				range "0..320"{
+					error-message "Number of ul slot should be in range[0,320]";
+			}
+			}    
+			mandatory false;
+			description "This contains number of uplink slot should be in range[0,320]"; 
+		}
+		leaf numUlSymbol {
+			type uint8{
+				range "0..13"{
+					error-message "Number of ul symbols should be in range[0,13]";
+			}
+			}
+			mandatory false;
+			description "This contains number of uplink symbols for slot format"; 
+		}
+		leaf p2Pres{
+			type uint8{
+				range "0..1"{
+					error-message "Pattern2 Presense should be in range[0,1]";
+			}
+			}
+			mandatory false;
+			description "This contains presence for Pattern2 config";
+		}
+		leaf numDlSlotP2 {
+			type uint16{
+				range "0..320"{
+					error-message "Number of P2 dl slot should be in range[0,320]";
+			}
+			}    
+			mandatory false;
+			description "This contains number of P2 downlink slot should be in range[0,320]";   
+		}
+		leaf numDlSymbolP2 {
+			type uint8{
+				range "0..13"{
+					error-message "Number of P2 dl symbols should be in range[0,13]";
+			}
+			}    
+			mandatory false;
+			description "This contains number of P2 downlink symbols for slot format"; 
+		}
+		leaf numUlSlotP2 {
+			type uint16{
+				range "0..320"{
+					error-message "Number of P2 ul slot should be in range[0,320]";
+			}
+			}    
+			mandatory false;
+			description "This contains number of P2 uplink slot should be in range[0,320]"; 
+		}
+		leaf numUlSymbolP2 {
+			type uint8{
+				range "0..13"{
+					error-message "Number of P2 ul symbols should be in range[0,13]";
+			}
+			}
+			mandatory false;
+			description "This contains number of P2 uplink symbols for slot format"; 
+		}
+	}
+	typedef cyclicPrefixVal {
+		type enumeration {
+			enum "extended";
+		}
+	}
+	typedef slotTypeValue {
+		type enumeration {
+			enum slot_1Null;
+			enum slot_2I;
+			enum slot_4I;
+			enum slot_5I;
+			enum slot_8I;
+			enum slot_10I;
+			enum slot_16I;
+			enum slot_20I;
+			enum slot_40I;
+			enum slot_80I;
+			enum slot_160I;
+			enum slot_320I;
+			enum slot_640I;
+			enum slot_1280I;
+			enum slot_2560I;
+		}
+	}
+
+	grouping controlResourceSetSearchSpaceConfig {
+
+		leaf avgAggregationlevel {
+			type uint8;
+			must ". = '1' or " + ". = '2' or " + ". = '4' or " + " . = '8' or " + " . = '16'" {
+				error-message "Value Should be one of 1,2,4,8,16.";
+			}
+			description "This contains Average aggregation level";
+			mandatory false;
+		}
+
+	}
+
+	grouping dlBwpConfig {     //TODO:P1 name alignment
+
+		leaf mu {
+			type subCarrierSpacing;
+			mandatory false;
+			description "This contains Sub carrier spacing type";
+		}
+
+		leaf cyclicPrefix {
+			type cyclicPrefixVal;
+			mandatory false;
+			description "This contains cyclic prefix";
+		}
+
+		leaf numRb {
+			type uint16 {
+				range "24..273" {
+					error-message "Value should be in between 24 to 273";
+				}
+			}
+			mandatory false;
+			description "This contains the number of resource block";
+		}
+
+		leaf startRb {
+			type uint16 {
+				range "0..249" {
+					error-message "Value should be in between 0 to 249";
+				}
+			}
+			description "This contains starting resource block";
+			mandatory false;
+
+		}
+
+		leaf resourceAllocationType {
+			type uint8 {
+				range "0..1" {
+					error-message "Value should be in between 0 to 1";
+				}
+			}
+			description "This contains resource allocation type";
+			mandatory false;
+
+		}
+
+		leaf resourceAllocationConfig {
+			type uint8 {
+				range "1..2" {
+					error-message "Value should be in between 1 to 2";
+				}
+			}
+			description "This contains resource allocation config type";
+			mandatory false;
+
+		}
+
+
+		container controlResourceSetSearchSpaceCfg {
+			uses controlResourceSetSearchSpaceConfig;
+		}
+
+	}
+
+	typedef bSChannelBw {
+		type enumeration {
+			enum "CHAN_BW_5MHZ";
+			enum "CHAN_BW_10MHZ";
+			enum "CHAN_BW_15MHZ";
+			enum "CHAN_BW_20MHZ";
+			enum "CHAN_BW_25MHZ";
+			enum "CHAN_BW_30MHZ";
+			enum "CHAN_BW_40MHZ";
+			enum "CHAN_BW_50MHZ";
+			enum "CHAN_BW_60MHZ";
+			enum "CHAN_BW_80MHZ";
+			enum "CHAN_BW_100MHZ";
+			enum "CHAN_BW_200MHZ";
+			enum "CHAN_BW_400MHZ";
+		}
+	}
+
+	grouping subCarrierCfg {
+		leaf offsetToCarrier {
+			type uint16 {
+				range "0..2199" {
+					error-message "value should be in between 0 to 2199";
+				}
+			}
+			description "This contains  L1 parameter 'offset-pointA-low-subCarrierSpacing";
+		}
+
+		leaf subCarrierSpacing {
+			type subCarrierSpacing;
+			mandatory false;
+			description "This contains  Subcarrier spacing of this carrier";
+		}
+
+		leaf carrierBw {
+			type uint16 {
+				range "1..275" {
+					error-message "value should be in between 1 to 275";
+				}
+			}
+			mandatory false;
+			description "This contains carrier bandwidth";
+		}
+
+	}
+
+	grouping  gnbDuSubCarriers {
+
+		list subCarrierCfg {
+			key "offsetToCarrier";
+			uses subCarrierCfg;
+			max-elements 21;
+		}
+
+	}
+
+	grouping gnbDuFreqInfoDlCfg {
+
+		leaf absoluteFreqPointA {
+			type uint32 {
+				range "450000..52600000" {
+					error-message "valuse should be in between 450000..52600000";
+				}
+			}
+			mandatory false;
+			description "This contains  Absolute frequency point a";
+		}
+
+		leaf absoluteArfcnPointA {
+			type uint32 {
+				range 0..3279165 {
+					error-message "Value should be in the range of [0,3279165]";
+				}
+			}
+			description "This contains  Absolute ARFCN point a";
+			mandatory false;
+		}
+
+		leaf absoluteFreqSsb {
+			type uint32 {
+				range 450000..52600000 {
+					error-message "Value should be in the range of [450000,52600000]";
+				}
+			}
+			mandatory false;
+			description "This contains Absoulute frequency SSB";
+		}
+
+		leaf absoluteArfcnSsb {
+			type uint32 {
+				range "0..3279165" {
+					error-message "value should be in between 0..3279165";
+				}
+			}
+			mandatory false;
+			description "This contains Absolute ARFCN point";
+		}
+
+		leaf-list nrFreqBand {
+			type uint32 {
+				range "1..257 | 258 | 260..261" {
+					error-message "value should be in range [1,261] excluding 259";
+				}
+			}
+			max-elements 21;
+			description "This contains number of frequency band";
+		}
+
+
+
+		uses gnbDuSubCarriers;
+
+		leaf bSChannelBwDL {
+			type bSChannelBw;
+			mandatory false;
+			description "This contains downlink base channel band width";
+		}
+
+		leaf dlEarfcn {
+			type uint32 {
+				range "0..3279165" {
+					error-message "value Should be in range [0,3279165]";
+				}
+			}
+			description "This contains downlink EARFCN";
+			mandatory false;
+		}
+	}
+
+	grouping dlBwpCfg {
+		leaf bwpId {
+			type uint8;
+
+		}
+		uses dlBwpConfig;
+		description "This contains DL bwp configuration";
+	}
+
+	grouping DownlinkConfigCommon {
+		list dlBwpCfg {
+			key "bwpId";
+			max-elements 4;
+			uses dlBwpCfg;
+		}
+		container dlFreqInfo {
+			uses gnbDuFreqInfoDlCfg;
+			description "This contains DL frequency information";
+		}
+		leaf numCceRsvdForCommonPdcch{
+			type uint8 { 
+				range "1..8" {
+					error-message "Value Should be in Between 1 to 16.";    
+				}                                                   
+			}
+			mandatory false;
+			description "The number of CCEs to be reserved for Common PDCCH in CORESET";
+		}
+	}
+	typedef srPeriodicity {
+		type enumeration {
+			enum "srPeriodicity_sym2";
+			enum "srPeriodicity_sym6or7";
+			enum "srPeriodicity_sl1";
+			enum "srPeriodicity_sl2";
+			enum "srPeriodicity_sl4";
+			enum "srPeriodicity_sl5";
+			enum "srPeriodicity_sl8";
+			enum "srPeriodicity_sl10";
+			enum "srPeriodicity_sl16";
+			enum "srPeriodicity_sl20";
+			enum "srPeriodicity_sl40";
+			enum "srPeriodicity_sl80";
+			enum "srPeriodicity_sl160";
+			enum "srPeriodicity_sl320";
+			enum "srPeriodicity_sl640";
+		}
+	}
+
+	typedef csiPeriodicity {
+		type enumeration {
+			enum "csiPeriodicity_slots4"
+			{
+				value 4; 
+			}
+			enum "csiPeriodicity_slots5"
+			{
+				value 5;
+			}
+			enum "csiPeriodicity_slots8"
+			{
+				value 8;
+			}
+			enum "csiPeriodicity_slots10"
+			{
+				value 10;
+			}
+			enum "csiPeriodicity_slots16"
+			{
+				value 16 ;
+			}
+			enum "csiPeriodicity_slots20"
+			{
+				value 20 ;
+			}
+			enum "csiPeriodicity_slots40"
+			{
+				value 40 ;
+			}
+			enum "csiPeriodicity_slots80"
+			{
+				value 80 ;
+			}
+			enum "csiPeriodicity_slots160"
+			{
+				value 160 ;
+			}
+			enum "csiPeriodicity_slots320"
+			{
+				value 320; 
+			}
+		}
+	}
+
+	typedef puschTxConfig {
+		type enumeration {
+			enum codeBook;
+			enum nonCodeBook;
+			enum none;
+		}
+	}
+	typedef pucchGroupHopping {
+		type enumeration {
+			enum pucchGroupHopping_neither;
+			enum pucchGroupHopping_enable;
+			enum pucchGroupHopping_disable;
+		}
+	}
+
+	typedef maxCodeRate {
+		type enumeration {
+			enum "maxCodeRate_zeroDot08"
+			{
+				value 8; 
+			}
+			enum "maxCodeRate_zeroDot15"
+			{
+				value 15;
+			}
+			enum "maxCodeRate_zeroDot25"
+			{
+				value 25;
+			}
+			enum "maxCodeRate_zeroDot35"
+			{
+				value 35;
+			}
+			enum "maxCodeRate_zeroDot45"
+			{
+				value 45;
+			}
+			enum "maxCodeRate_zeroDot60"
+			{
+				value 60;
+			}
+			enum "maxCodeRate_zeroDot80"
+			{
+				value 80;
+			}
+		}
+	}
+
+	grouping PucchCmnCfg {
+
+		description "This contains Common PUCCH configuration";
+		leaf pucchResourceCommon {
+			type uint8 {
+				range "0..15" {
+					error-message "value should be in between 0 to 15";
+				}
+			}
+			must " . = 0" {
+				error-message " pucchResourceCommon value should be 0";
+			}
+			mandatory false;
+			description "An entry into a 16-row table where each row configures a set of cell-specific PUCCH resources/ parameters. The UE uses those PUCCH resources during initial access on the initial uplink BWP";
+		}
+
+		leaf pucchGroupHopping {
+			type pucchGroupHopping;
+			mandatory false;
+			description "Configuration of group- and sequence hopping for all the PUCCH formats 0, 1, 3 and 4";
+		}
+
+		leaf hoppingId {
+			type uint16 {
+				range "0..1023" {
+					error-message "Value should be in between 0 to 1023";
+				}
+			}
+			mandatory false;
+			description "Cell-Specific scrambling ID for group hopping and sequence hopping if enabled";
+		}
+
+		leaf p0Nominal {
+			type int16 {
+				range "-202..24" {
+					error-message "value should be in between -202 to 24";
+				}
+			}
+			mandatory false;
+			description "Power control parameter P0 for PUCCH transmissions. Value in dBm. Only even values (step size 2) allowed";
+		}
+
+		leaf maxCodeRate {
+			type maxCodeRate;
+			mandatory false;
+			description "This configuration is for PUCCH Max code rate";
+		}
+        leaf simultaneousHarqAckCsi
+        {
+            type boolean;
+            mandatory false;
+            description "This configuration is for simultaneous Harq csi";
+        }
+	}
+
+	typedef  preambleTransMax {
+		type enumeration {
+			enum "preambleTransMax_n3";
+			enum "preambleTransMax_n4";
+			enum "preambleTransMax_n5";
+			enum "preambleTransMax_n6";
+			enum "preambleTransMax_n7";
+			enum "preambleTransMax_n8";
+			enum "preambleTransMax_n10";
+			enum "preambleTransMax_n20";
+			enum "preambleTransMax_n50";
+			enum "preambleTransMax_n100";
+			enum "preambleTransMax_n200";
+		}
+	}
+
+	typedef pwrRampingStep {
+		type enumeration {
+			enum "pwrRampingStep_dB0";
+			enum "pwrRampingStep_dB2";
+			enum "pwrRampingStep_dB4";
+			enum "pwrRampingStep_dB6";
+		}
+	}
+
+	typedef rachResponseWindow {
+		type enumeration {
+			enum "rachResponseWindow_sl1"
+			{
+				value 1;
+			}
+			enum "rachResponseWindow_sl2"
+			{
+				value 2;
+			}
+			enum "rachResponseWindow_sl4"
+			{
+				value 4;
+			}
+			enum "rachResponseWindow_sl8"
+			{
+				value 8;
+			}
+			enum "rachResponseWindow_sl10"
+			{
+				value 10;
+			}
+			enum "rachResponseWindow_sl20"
+			{
+				value 20;
+			}
+			enum "rachResponseWindow_sl40"
+			{
+				value 40;
+			}
+			enum "rachResponseWindow_sl80"
+			{
+				value 80;
+			}
+		}
+	}
+
+
+	grouping gnbDuRachGenCfg {
+
+		leaf prachCfgIndex {
+			type uint8 {
+				range "0..255" {
+					error-message "Value Should be in between 0 to 255";
+				}
+			}
+			mandatory false;
+			description "This contains the prach config index";
+		}
+
+		leaf msg1Fdm {
+			type uint8;
+			must ". = '1' or " + ". = '2' or " + ". = '4' or " + " . = '8'" {
+				error-message "Value Should be one of 1,2,4,8.";
+			}
+			mandatory false;
+			description "This contains the msg1-FDM";
+		}
+
+		leaf msg1FreqStart {
+			type uint16 {
+				range "0..274" {
+					error-message "Value Should be in between 0 to 274";
+				}
+			}
+			mandatory false;
+			description "This shows offset of lowest PRACH transmission occasion in frequency domain with respective to PRB 0";
+		}
+
+		leaf zeroCorrelationZoneCfg {
+			type uint8 {
+				range "0..15" {
+					error-message "Value Should be in between 0 to 15";
+				}
+			}
+			mandatory false;
+			description "This contains zero correlation zone configuration";
+		}
+		leaf preambleReceivedTargetPwr {
+			type int16 {
+				range "-202..-60" {
+					error-message "Value Should be in between -202 to -60";
+				}
+			}
+			mandatory false;
+			description "This shows the target power level";
+		}
+
+		leaf preambleTransMax {
+			type  preambleTransMax;
+			mandatory false;
+			description "This shows maximum preamble transmission";
+		}
+
+		leaf pwrRampingStep {
+			type pwrRampingStep;
+			mandatory false;
+			description "This shows power ramping steps";
+		}
+
+		leaf rachResponseWindow {
+			type rachResponseWindow;
+			mandatory false;
+			description "This shows rach response window size";
+		}
+
+	}
+
+	typedef msg3SizeGroupA {
+		type enumeration {
+			enum "msg3SizeGroupA_b56"
+			{
+				value 56;
+			}
+			enum "msg3SizeGroupA_b144"
+			{
+				value 144;
+			}
+			enum "msg3SizeGroupA_b208"
+			{
+				value 208;
+			}
+			enum "msg3SizeGroupA_b256"
+			{
+				value 256;
+			}
+			enum "msg3SizeGroupA_b282"
+			{
+				value 282;
+			}
+			enum "msg3SizeGroupA_b480"
+			{
+				value 480;
+			}
+			enum "msg3SizeGroupA_b640"
+			{
+				value 640;
+			}
+			enum "msg3SizeGroupA_b800"
+			{
+				value 800;
+			}
+			enum "msg3SizeGroupA_b1000"
+			{
+				value 1000;
+			}
+			enum "msg3SizeGroupA_b72"
+			{
+				value 72;
+			}
+		}
+	}
+
+	grouping RachGroupBCfg {
+
+		leaf msg3SizeGroupA {
+			type msg3SizeGroupA;
+			mandatory false;
+			description "This shows MSG3 size threshold to select the Group B";
+		}
+
+		leaf numOfRachPreambleGroupA {
+			type uint8 {
+				range "1..64" {
+					error-message "valuse should be in between 1 to 64";
+				}
+			}
+			mandatory false;
+			description "The number of CB preambles per SSB in group A. This determines implicitly the number of CB preambles per SSB available in group B";
+		}
+
+	}
+
+	typedef ssbsPerRach {
+		type enumeration {
+			enum "SSB_ONE_EIGHT";
+			enum "SSB_ONE_FOURTH";
+			enum "SSB_ONE_HALF";
+			enum "SSB_ONE";
+			enum "SSB_TWO";
+			enum "SSB_FOUR";
+			enum "SSB_EIGHT";
+			enum "SSB_SIXTEEN";
+		}
+	}
+
+	typedef contentionResolutionTmrValue {
+		type enumeration {
+			enum "contentionResolutionTmr_sf8"
+			{
+				value 8;
+			}
+			enum "contentionResolutionTmr_sf16"
+			{
+				value 16 ;
+			}
+			enum "contentionResolutionTmr_sf24"
+			{
+				value 24;
+			}
+			enum "contentionResolutionTmr_sf32"
+			{
+				value 32;
+			}
+			enum "contentionResolutionTmr_sf40"
+			{
+				value 40;
+			}
+			enum "contentionResolutionTmr_sf48"
+			{
+				value 48;
+			}
+			enum "contentionResolutionTmr_sf56"
+			{
+				value 56;
+			}
+			enum "contentionResolutionTmr_sf64"
+			{
+				value 64 ;
+			}
+		}
+	}
+
+	typedef rootSeqId {
+		type enumeration {
+			enum rootSeqId_L839Int;
+			enum rootSeqId_L139Int;
+		}
+	}
+
+	typedef msg1Scs {
+		type enumeration {
+			enum "msg1Scs_KHz15";
+			enum "msg1Scs_KHz30";
+			enum "msg1Scs_KHz60";
+			enum "msg1Scs_KHz120";
+			enum "msg1Scs_KHz240";
+		}
+	}
+
+	typedef restrictedSetCfg {
+		type enumeration {
+			enum RACH_UNREST;
+			enum RACH_REST_TYPE_A;
+			enum RACH_REST_TYPE_B;
+		}
+	}
+
+
+
+	typedef preambleFormat {
+		type enumeration {
+			enum "ORAN_RACH_FORMAT_0";
+			enum "ORAN_RACH_FORMAT_1";
+			enum "ORAN_RACH_FORMAT_2";
+			enum "ORAN_RACH_FORMAT_3";
+			enum "ORAN_RACH_FORMAT_A1";
+			enum "ORAN_RACH_FORMAT_A2";
+			enum "ORAN_RACH_FORMAT_A3";
+			enum "ORAN_RACH_FORMAT_B1";
+			enum "ORAN_RACH_FORMAT_B2";
+			enum "ORAN_RACH_FORMAT_B3";
+			enum "ORAN_RACH_FORMAT_B4";
+			enum "ORAN_RACH_FORMAT_C0";
+			enum "ORAN_RACH_FORMAT_C2";
+		}
+	}
+
+	typedef powerAlpha {
+		type enumeration {
+			enum "POWER_ALPHA0"
+			{
+				value 0;
+			}
+			enum "POWER_ALPHA4"
+			{
+				value 4;
+			}
+			enum "POWER_ALPHA5"
+			{
+				value 5;
+			}
+			enum "POWER_ALPHA6"
+			{
+				value 6;
+			}
+			enum "POWER_ALPHA7"
+			{
+				value 7;
+			}
+			enum "POWER_ALPHA8"
+			{
+				value 8;
+			}
+			enum "POWER_ALPHA9"
+			{
+				value 9;
+			}
+			enum "POWER_ALPHALL"
+			{
+				value 10;
+			}
+		}
+	}
+
+
+	grouping  gnbDuRachCmnCfg {
+
+		container rachGenCfg {
+			uses gnbDuRachGenCfg;
+		}
+
+		leaf totalNumOfRachPreamble {
+			type uint8 {
+				range "1..64" {
+					error-message "Value should be in between 1-64";
+				}
+			}
+			mandatory false;
+			description "This shows total number of RACH preamble";
+		}
+
+		leaf ssbsPerRach {
+			type ssbsPerRach;
+			mandatory false;
+			description "This shows SSBs per rach occassion";
+		}
+
+		leaf cbPreamblePerSsb {
+			type uint8 {
+				range 1..64 {
+					error-message "Value should be in the range of [1,64]";
+				}
+			}
+			mandatory false;
+			description "This shows Contention based preamble per SSB";
+		}
+
+		container groupBPreambleCfg {
+			uses RachGroupBCfg;
+		}
+
+		leaf contentionResolutionTmr {
+			type contentionResolutionTmrValue;
+			mandatory false;
+			description "This shows Contention resolution timer ";
+		}
+
+		leaf rsrpThresholdSsb {
+			type uint8 {
+				range "0..124" {
+					error-message "Valuse should be in between 0 to 124";
+				}
+			}
+			mandatory false;
+			description "This shows RSRP threshold SSB";
+		}
+
+		leaf rootSequenceType {
+			type rootSeqId;
+			mandatory false;
+		}
+
+		leaf rootSequenceValue {
+			type uint16 {
+				range "0..837" {
+					error-message "valuse Should be in between 0 to 837";
+				}
+			}
+			mandatory false;
+		}
+		leaf msg1Scs {
+			type msg1Scs;
+			mandatory false;
+		}
+		leaf restrictedSetCfg{
+			type restrictedSetCfg;
+			mandatory false;
+
+		}
+
+		leaf maxMsg3Tx {
+			type uint8 {
+				range "0..8" {
+					error-message "value should be in [0,8]";
+				}
+			}
+			mandatory false;
+			description "This show maximum Msg3tx threshold";
+		}
+
+		leaf preambleFormot {
+			type preambleFormat;
+			mandatory false;
+			description "This shows preamble format";
+		}
+
+
+	}
+
+	grouping cyclicShift {
+
+		leaf numOfCyclicShift {
+			type uint8 {
+				range "0..12" {
+					error-message "value should be in between 0-12";
+				}
+			}
+			description "This shows number of cyclic shift";
+			mandatory false;
+		}
+
+		leaf cyclicShiftBitmap {
+			type uint16 {
+				range 0..4095 {
+					error-message "Value should be in the range of [0,4095]";
+				}
+			}
+			description "This shows cyclic shift bitmap";
+			mandatory false;
+		}
+
+	}
+
+	grouping  puschPowerConfig {
+
+		leaf msg3deltaPreamble {
+			type int8 {
+				range -1..6 {
+					error-message "Value should be in the range of -1 and 6";
+				}
+			}
+			mandatory false;
+			description "This contains power offset between msg3 and RACH preamble transmission";
+		}
+
+		leaf p0nominal {
+			type int16 {
+				range -202..24 {
+					error-message "Value should be in the range of -202 and 24";
+				}
+			}
+			mandatory false;
+			description "This contains  Pusch Nominal power";
+		}
+
+		leaf msg3alpha {
+			type powerAlpha;
+			mandatory false;
+			description "This contains value of alpha value for msg3 Pusch";
+		}
+
+		leaf p0 {
+			type int8 {
+				range "-16..15" {
+					error-message "value should be in between -16 to 15";
+				}
+			}
+			mandatory false;
+			description "This contains p0 value for Pusch with grant";
+		}
+
+		leaf alpha {
+			type powerAlpha;
+			mandatory false;
+			description "This contains value of alpha";
+		}
+
+		leaf deltaMcsEnabled {
+			type boolean;
+			mandatory false;
+			description "The flag indicates if delta MCS is enabled";
+		}
+
+		leaf isAccumulated{
+			type boolean;
+			mandatory false;
+			description "The flag indicates if accumulation is enabled";
+		}
+	}
+
+	grouping pucchPowerConfig {
+
+		leaf p0nominal {
+			type int16 {
+				range -202..24 {
+					error-message "Value should be in the range of -202 and 24";
+				}
+			}
+			mandatory false;
+			description "This contains Pucch Nominal power";
+		}
+
+		leaf deltaFpucchF0 {
+			type int8 {
+				range -16..15 {
+					error-message "Value should be in the range of -16 and 15";
+				}
+			}
+			mandatory false;
+			description "This contains deltaF for PUCCH format 0";
+		}
+
+		leaf deltaFpucchF1 {
+			type int8 {
+				range -16..15 {
+					error-message "Value should be in the range of -16 and 15";
+				}
+			}
+			mandatory false;
+			description "This contains deltaF for PUCCH format 1";
+		}
+
+		leaf deltaFpucchF2 {
+			type int8 {
+				range -16..15 {
+					error-message "Value should be in the range of -16 and 15";
+				}
+			}
+			mandatory false;
+			description "This contains deltaF for PUCCH format 2";
+		}
+
+		leaf deltaFpucchF3 {
+			type int8 {
+				range -16..15 {
+					error-message "Value should be in the range of -16 and 15";
+				}
+			}
+			mandatory false;
+			description "This contains deltaF for PUCCH format 3";
+		}
+
+		leaf deltaFpucchF4 {
+			type int8 {
+				range -16..15 {
+					error-message "Value should be in the range of -16 and 15";
+				}
+			}
+			mandatory false;
+			description "This contains deltaF for PUCCH format 4";
+		}
+
+		leaf p0PucchVal {
+			type int8 {
+				range "-16..15" {
+					error-message "value should be in between -16 to 15";
+				}
+			}
+			mandatory false;
+			description "This contains p0 value for PUCCH";
+		}
+	}
+
+	grouping ulBwpConfig {
+
+		leaf pucchCommonCfgPres {
+			type boolean;
+			mandatory false;
+			description "This contains presence for pucch common config";
+		}
+
+		leaf puschCommonCfgPres {
+			type boolean;
+			mandatory false;
+			description "This contains presence for pusch common config";
+		}
+
+
+		leaf mu {
+			type subCarrierSpacing;
+			mandatory false;
+			description "This contains Sub carrier spacing type";
+		}
+
+		leaf cyclicPrefix {
+			type cyclicPrefixVal;
+			mandatory false;
+			description "This contains cyclic prefix";
+		}
+
+		leaf numRb {
+			type uint16 {
+				range "24..276" {
+					error-message "Value should be in between 24 to 276";
+				}
+			}
+			mandatory false;
+			description "This contains Number of Resource blocks";
+		}
+
+		leaf startRb {
+			type uint16 {
+				range "0..274" {
+					error-message "Value should be in between 0 to 274";
+				}
+			}
+			mandatory false;
+			description "This contains starting RBs";
+		}
+
+		leaf distributePucchInBwpEdges {
+			type uint8 {
+				range "0..1" {
+					error-message "Value should be in between 0 to 1";
+				}
+			}
+			description "Decision to spread PUCCH resources in 0:PRBs or 1:SYMBOLS in edges";
+			mandatory false;
+
+		}
+
+		leaf resourceAllocationType {
+			type uint8 {
+				range "0..1" {
+					error-message "Value should be in between 0 to 1";
+				}
+			}
+			description "This contains resource allocation type";
+			mandatory false;
+
+		}
+
+		leaf resourceAllocationConfig {
+			type uint8 {
+				range "1..2" {
+					error-message "Value should be in between 1 to 2";
+				}
+			}
+			description "This contains resource allocation config type";
+			mandatory false;
+
+		}
+
+
+		uses PucchCmnCfg;
+
+		container  rachCfgInfo {
+			uses gnbDuRachCmnCfg;
+		}
+
+		leaf srPeriodicity {
+			type srPeriodicity;
+			mandatory false;
+		}
+
+		leaf csiEnable {
+			type boolean;
+			mandatory false;
+			description "This flag is used to enable or disable CSI feature";
+		}
+
+		leaf csiPeriodicity {
+			type csiPeriodicity;
+			mandatory false;
+		}
+
+		leaf f2MaxPayloadLen1 {
+			type uint16 {
+				range "4..1706" {
+					error-message "Value should be in between 4 to 1706";
+				}
+			}
+			mandatory false;
+			description "This contains f2 Maximum pay load length1";
+		}
+
+		leaf f2MaxPayloadLen2 {
+			type uint16 {
+				range "4..1706" {
+					error-message "Value should be in between 4 to 1706";
+				}
+			}
+			mandatory false;
+			description "This contains f2 Maximum pay load length2";
+		}
+
+		container cyclicShift {
+			uses cyclicShift;
+		}
+		leaf puschTxConfig {
+			type puschTxConfig;
+			mandatory false;
+		}
+
+		container srsCfg {
+
+			leaf numSrsSym {
+				type uint8;
+				must ". = '1' or " + ". = '2' or " + ". = '4'" {
+					error-message "numSrsSym should be 1 or 2 or 4";
+				}
+				mandatory false;
+			}
+
+			leaf ktc {
+				type uint8;
+				must ". = '2' or " + ". = '4'" {
+					error-message "kTC should be 2 or 4";
+				}
+				mandatory false;
+			}
+
+			leaf maxSrsUePerSlot {
+				type uint8 {
+					range 1..8 {
+						error-message "Value should be in the range of [1,8]";
+					}
+				}
+				mandatory false;
+			}
+
+		}
+
+		container puschPowerConfig {
+			uses puschPowerConfig;
+		}
+
+		container pucchPowerConfig {
+			uses pucchPowerConfig;
+        }
+      container uciOnPusch {
+
+         leaf semiStaticBetaOffsetAckIndex1 {
+            type uint8 {
+					range 0..15 {
+						error-message "Value should be in the range of [0,15]";
+					}
+				}           mandatory false;
+         }
+         leaf semiStaticBetaOffsetAckIndex2 {
+ 				type uint8 {
+					range 0..15 {
+						error-message "Value should be in the range of [0,15]";
+					}
+				}           mandatory false;
+         }
+         leaf semiStaticBetaOffsetAckIndex3 {
+ 				type uint8 {
+					range 0..15 {
+						error-message "Value should be in the range of [0,15]";
+					}
+				}           mandatory false;
+         }
+         leaf alphaScaling {
+            type uint8;
+            must ". = '0' or " + ". = '1' or " + ". = '2' or " + ". = '3'" {
+               error-message "alphaScaling should be 0 or 1 or 2 or 3";
+            }
+            mandatory false;
+         }
+
+		}
+
+	}
+
+	typedef freqShft7p5khz {
+		type enumeration {
+			enum "FREQ_SHFT_7P5KHZ_DISBL";
+			enum "FREQ_SHFT_7P5KHZ_ENBL";
+		}
+	}
+
+	grouping gnbDuFreqInfoUlCfg {
+
+		leaf absoluteFreqPointA {
+			type uint32 {
+				range "450000..52600000" {
+					error-message "value should be in between 450000..52600000";
+				}
+			}
+			mandatory false;
+			description "This contains  Absolute frequency point a";
+		}
+
+		leaf absoluteArfcnPointA {
+			type uint32 {
+				range 0..3279165 {
+					error-message "Value should be in the range of [0,3279165]";
+				}
+			}
+			description "This contains  Absolute ARFCN point a";
+			mandatory false;
+		}
+
+		leaf-list nrFreqBand {
+			type uint32 {
+				range "1..257 | 258 | 260..261" {
+					error-message "value should be in range [1,261] excluding 259";
+				}
+			}
+			max-elements 21;
+			description "This contains number of frequency bands";
+		}
+
+
+
+		uses gnbDuSubCarriers;
+
+		leaf bSChannelBwUl {
+			type bSChannelBw;
+			mandatory false;
+		}
+		leaf freqShft7p5khz {
+			type freqShft7p5khz;
+			mandatory false;
+			description "This contains the frequency shift";
+		}
+
+		leaf addtionalSpectrumEmission {
+			type uint32  {
+				range "0..7" {
+					error-message "Value should be in between 0 to 33";
+				}
+			}
+			description "This contains Additional spectrum emission";
+			mandatory false;
+		}
+
+		leaf pMax {
+			type int8 {
+				range "-30..33" {
+					error-message "Value should be in between -30 to 33";
+				}
+			}
+			mandatory false;
+			description "This contains P-MAX";
+		}
+
+		leaf ulEarfcn {
+			type uint32 {
+				range "0..3279165" {
+					error-message "value Should be in range [0,3279165]";
+				}
+			}
+			mandatory false;
+			description "This contains uplink ARFCN";
+		}
+
+	}
+
+	grouping ulBwpCfg {
+		leaf bwpId {
+			type uint8 {
+				range "0..4" {
+					error-message "bwpId should be in range [0,4]";
+				}
+			}
+		}
+		uses ulBwpConfig;
+		description "This contains UL bwp ocnfiguration"; 
+	}
+
+
+	grouping UlTargetCqiCfg {
+
+		leaf targetCqi {
+			type uint8 {
+				range 1..15 {
+					error-message "Value should be in the range of [1,15]";
+				}
+			}
+			description "This contains Target UL CQI to be achieved through power control.Range";
+			mandatory false;
+		}
+	}
+
+
+	grouping UplinkConfigCommon {
+
+		container ulTargetCqi {
+			uses UlTargetCqiCfg;
+			description "Target UL Cqi";
+		}
+
+		list ulBwpCfg{
+			key "bwpId";
+			max-elements 4;
+			uses ulBwpCfg;
+		}
+		container ulFreqInfo {
+			uses gnbDuFreqInfoUlCfg;
+			description "This contains UL frequency information";
+		}
+		leaf addnlUlCoresetEnable{
+			type boolean;
+			mandatory false;
+			description "The flag indicates if a seperate CORESET is required for UL";
+		}
+	}
+
+	grouping sulBwpCfg {
+
+		leaf bwpId {
+			type uint8 {
+				range "0..4" {
+					error-message "bwpId should be in range [0,4]";
+				}
+			}
+			description "This contain bandwidth part id";
+		}
+		uses ulBwpConfig;
+		description "This contains SUL bwp configuration";
+
+	}
+
+	grouping supplementaryUplinkConfigCommon {
+		leaf maxUePerUlSlot { //TODO:P1 maxulpertti
+			type uint8 {
+				range 1..16 {
+					error-message "Value should be in range [1,16]";
+				}
+			}
+			mandatory false;
+			description "This contains max UE per slot";
+		}
+		leaf isHarmonicEnb { //TODO:p1 check for the duplicate with sulharmonic in du model
+			type boolean;
+			mandatory false;
+		}
+		leaf isSulCfgFreqMute {
+			type boolean;
+			mandatory false;
+			description "This contains SUL frequency mute status";
+		}
+		leaf ccchCqi {
+			type uint8 {
+				range 1..15 {
+					error-message "Value should be in range [1,15]";
+				}
+			}
+			mandatory false;
+			description "Common control channel quality indicator";
+		}
+		container sulFreqInfo {
+			uses gnbDuFreqInfoUlCfg;
+			description "This contains SUL frequency configuration";
+		}
+		container sulTargetCqi {
+			uses UlTargetCqiCfg;
+			description "Target SUL Cqi";
+		}
+
+		list sulBwpCfg {   
+			key "bwpId";
+			max-elements 4;
+			uses sulBwpCfg;
+		}
+	}
+
+	typedef sibT {
+		type enumeration {
+			enum "sibT_rf8" {
+				value 8;
+			}
+			enum "sibT_rf16" {
+				value 16;
+			}
+			enum "sibT_rf32" {
+				value 32;
+			}
+			enum "sibT_rf64" {
+				value 64;
+			}
+			enum "sibT_rf128" {
+				value 128;
+			}
+			enum "sibT_rf256" {
+				value 256;
+			}
+			enum "sibT_rf512" {
+				value 512;
+			}
+		}
+	}
+
+
+	typedef sibType {
+		type enumeration {
+			enum "sibType_DU_SIB_TYPE_2";
+			enum "sibType_DU_SIB_TYPE_3";
+		}
+	}
+
+	grouping sibs {
+		leaf valueTag {      //TODO:p4 Libin check for Value tag
+			type uint8 {
+				range 0..31 {
+					error-message "Value should be in range [0,31]";
+				}
+			}
+		}
+		leaf sibType {
+			type sibType;
+			mandatory false;
+			description "This contains types of sib";
+		}
+	}
+
+	grouping si-SchedulingInfo {
+
+		leaf sib2Periodcity {
+			type sibT;
+			mandatory "false";
+			description "This contains sib2 value";
+		}
+
+		leaf sib3Periodicity {
+			type sibT;
+			mandatory "false";
+			description "This contains sib3 value";
+		}
+
+		list sibs {
+			key "valueTag";
+			max-elements 32;
+			uses sibs;
+		}
+	}
+	typedef prachFdm {
+		type enumeration {
+			enum prachFdm_one;
+			enum prachFdm_two;
+			enum prachFdm_four;
+			enum prachFdm_eight;
+		}
+	}
+	typedef prachSsbRach {
+		type enumeration {
+			enum prachSsbRach_oneEight;
+			enum prachSsbRach_oneFourth;
+			enum prachSsbRach_oneHalf;
+			enum prachSsbRach_one;
+			enum prachSsbRach_two;
+			enum prachSsbRach_four;
+			enum prachSsbRach_eight;
+		}
+	}
+
+	grouping l1PrachCfgInfo {
+
+		leaf l1PrachCfgInfoRootSequenceIndex {
+			type uint16 {
+				range "0..837" {
+					error-message "valuse Should be in between 0 to 837";
+				}
+			}
+			mandatory "false";
+			description "This contains the root sequence index";
+		}
+
+		leaf prachCfgIndex {
+			type uint8 {
+				range "0..255";
+			}
+			mandatory false;
+			description "This contains the prach config index";
+		}
+
+		leaf zeroCorrelationZoneCfg {
+			type uint8 {
+				range "0..15" {
+					error-message "valuse Should be in between 0 to 15";
+				}
+			}
+			mandatory false;
+			description "This contains PRACH zeroCorrelationZoneConfig (0..15)";
+		}
+
+		leaf highSpeedFlag {
+			type boolean;
+			description "This shows the high speed flag presence";
+			mandatory false;
+		}
+		leaf prachFreqOffset {
+			type uint8 {
+				range "0..94" {
+					error-message "valuse Should be in between 0 to 94";
+				}
+			}
+			mandatory false;
+			description "This shows the prach frequency offset";
+		}
+
+		leaf prachSubcSpacing {
+			type uint8 ;/*{
+				      range "0..1" {
+				      error-message "valuse Should be in between 0 to 1";
+				      }
+				      }
+				     */
+			mandatory false;
+			description "This contains the prach sub spacing";
+		}
+
+		leaf prachRestrictSet {
+			type uint8 {
+				range "0..2" {
+					error-message "valuse Should be in between 0 to 2";
+				}
+			}
+			mandatory false;
+			description "This contains PRACH restrictedSetConfig value";
+		}
+
+		leaf prachFreqStart {
+			type uint16 {
+				range "0..274" {
+					error-message "valuse Should be in between 0 to 274";
+				}
+			}
+			mandatory false;
+			description "This contains prach frequency start";
+		}
+
+		leaf prachFdm {
+			type prachFdm;
+			mandatory false;
+			description "This shows PRACH FDM";
+		}
+
+		leaf prachSsbRach {
+			type prachSsbRach;
+			mandatory false;
+			description "This contains  SSB-per-rach-occasion (0..7)";      }
+
+	}
+
+	typedef subCarrierSpacingCmn {
+		type enumeration {
+			enum scs15or60;
+			enum scs30or120;
+		}
+	}
+
+	typedef cellBarred {
+		type enumeration {
+			enum barred;
+			enum notBarred;
+		}
+	}
+	typedef intraFreqReselection {
+		type enumeration {
+			enum allowed;
+			enum notAllowed;
+		}
+	}
+
+	grouping mibParams {
+
+		leaf cellBarred {
+			type cellBarred;
+			mandatory false;
+		}
+
+		leaf intraFreqReselection {
+			type intraFreqReselection;
+			mandatory false;
+			description "This contains Intra Frequency Reselection";
+		}
+
+	}
+	grouping qRxLevMin {
+
+		leaf rsrpLvl {
+			type int8 {
+				range "-70..-22" {
+					error-message "value should be in between -70 to -22";
+				}
+			}
+			mandatory false;
+			description "This contains Minimum Rx Level in Cell (dBm)";
+		}
+	}
+
+	grouping qQualMin {
+		leaf rsrpLvl {
+			type int8 {
+				range "-43..-12" {
+					error-message "value should be in between -43 to -12";
+				}
+			}
+			mandatory false;
+			description "Minimum Required quality level in cell (dB)";
+		}
+	}
+
+	grouping cellSelectionInfo {
+
+		container qRxLevMin {
+			uses qRxLevMin;
+		}
+
+		container qRxLevMinSul {
+			uses qRxLevMin;
+		}
+
+		container qQualMin {
+			uses qQualMin;
+		}
+
+	}
+
+	typedef cellReservedOperatorUse {
+		type enumeration {
+			enum "reserved";
+			enum "notReserved";
+		}
+	}
+
+
+	grouping pLMNIdList {
+		leaf pLMNIdIndex {
+			type uint8;
+		}
+		uses nrmtype3gpp:pLMNId;
+	}
+
+	grouping pLMNIdentityInfo {
+		list pLMNIdList {
+			key "pLMNIdIndex";
+			uses pLMNIdList;
+			max-elements 6;
+		}
+		leaf tacBitMap {
+			type uint32;
+			mandatory false;
+		}
+		leaf ranac {
+			type uint8;
+			mandatory false;
+		}
+		leaf cellId {
+			type uint32 {
+				range "0..268435455" {
+					error-message "valuse should be in Between 0 to 268435455";
+				}
+			}
+			mandatory false;
+			description "This shows the cellId";
+		}
+		leaf cellReservedOperatorUse {
+			type cellReservedOperatorUse;
+			mandatory false;
+			description "This contains Cell reserved for operator use";
+		}
+	}
+
+	grouping pLMNIdentityList {
+		leaf pLMNIdentityInfoIndex {
+			type uint8;
+		}
+		uses pLMNIdentityInfo;
+	}
+
+	grouping cellAccessInfo {
+		list pLMNIdentityList {
+			key "pLMNIdentityInfoIndex";
+			uses pLMNIdentityList;
+			max-elements 6;
+		}
+	}
+
+	typedef t300TimerAndConst {
+		type enumeration {
+			enum  "T300_MS100";
+			enum  "T300_MS200";
+			enum  "T300_MS300";
+			enum  "T300_MS400";
+			enum  "T300_MS600";
+			enum  "T300_MS1000";
+			enum  "T300_MS1500";
+			enum  "T300_MS2000";
+		}
+	}
+
+	typedef t301TimerAndConst {
+		type enumeration {
+			enum  "T301_MS100";
+			enum  "T301_MS200";
+			enum  "T301_MS300";
+			enum  "T301_MS400";
+			enum  "T301_MS600";
+			enum  "T301_MS1000";
+			enum  "T301_MS1500";
+			enum  "T301_MS2000";
+		}
+	}
+
+	typedef t310TimerAndConst {
+		type enumeration {
+			enum  "T310_MS0";
+			enum  "T310_MS50";
+			enum  "T310_MS100";
+			enum  "T310_MS200";
+			enum  "T310_MS500";
+			enum  "T310_MS1000";
+			enum  "T310_MS2000";
+		}
+	}
+
+	typedef n310TimerAndConst {
+		type enumeration {
+			enum  "N310_N1";
+			enum  "N310_N2";
+			enum  "N310_N3";
+			enum  "N310_N4";
+			enum  "N310_N6";
+			enum  "N310_N8";
+			enum  "N310_N10";
+			enum  "N310_N20";
+		}
+	}
+
+	typedef t311TimerAndConst {
+		type enumeration {
+			enum  "t311TimerAndConst_T311_MS1000";
+			enum  "t311TimerAndConst_T311_MS3000";
+			enum  "t311TimerAndConst_T311_MS5000";
+			enum  "t311TimerAndConst_T311_MS10000";
+			enum  "t311TimerAndConst_T311_MS15000";
+			enum  "t311TimerAndConst_T311_MS20000";
+			enum  "t311TimerAndConst_T311_MS30000";
+		}
+	}
+
+	typedef n311TimerAndConst {
+		type enumeration {
+			enum  "N311_N1";
+			enum  "N311_N2";
+			enum  "N311_N3";
+			enum  "N311_N4";
+			enum  "N311_N5";
+			enum  "N311_N6";
+			enum  "N311_N8";
+			enum  "N311_N10";
+		}
+	}
+
+
+	typedef t319TimerAndConst {
+		type enumeration {
+			enum  "t319TimerAndConst_T319_MS100";
+			enum  "t319TimerAndConst_T319_MS200";
+			enum  "t319TimerAndConst_T319_MS300";
+			enum  "t319TimerAndConst_T319_MS400";
+			enum  "t319TimerAndConst_T319_MS600";
+			enum  "t319TimerAndConst_T319_MS1000";
+			enum  "t319TimerAndConst_T319_MS1500";
+			enum  "t319TimerAndConst_T319_MS2000";
+		}
+	}
+
+	grouping ueTimersAndConstants {
+		leaf t300 {
+			type t300TimerAndConst;
+			mandatory false;
+		}
+		leaf t301 {
+			type t301TimerAndConst;
+			mandatory false;
+		}
+		leaf t310 {
+			type t310TimerAndConst;
+			mandatory false;
+		}
+		leaf n310 {
+			type n310TimerAndConst;
+			mandatory false;
+		}
+		leaf t311 {
+			type t311TimerAndConst;
+			mandatory false;
+		}
+		leaf n311 {
+			type n311TimerAndConst;
+			mandatory false;
+		}
+		leaf t319 {
+			type t319TimerAndConst;
+			mandatory false;
+		}
+	}
+
+
+	grouping sib1Params {
+		container cellSelectionInfo {
+			uses cellSelectionInfo;
+		}
+
+		container cellAccessInfo {
+			uses cellAccessInfo;
+		}
+
+		container ueTimersAndConstants {
+			uses ueTimersAndConstants;
+		}
+
+	}
+
+	grouping l1-CfgInfo{           //TODO:p4 we need to remove this and derive it form cell config params
+		//TODO: avoid derivacle params
+
+		leaf nDlCenterFreq{         
+			type uint32 {
+				range "450000..52600000" {
+					error-message "Value Should be in between 450000 to 52600000";
+				}
+			}
+			mandatory false;
+			description "This contains downlink center frequency";
+		}
+
+		leaf nUlCenterFreq {
+			type uint32 {
+				range "450000..52600000" {
+					error-message "Value Should be in between 450000 to 52600000";
+				}
+			}
+			mandatory false;
+			description "This contains uplink center frequency";
+		}
+
+		leaf nDlBandwidth{
+			type uint16 {
+				range "5..400" {
+					error-message "Value Should be in between 5 to 400";
+				}
+			}
+			mandatory false;
+			description "This contains downlink bandwidth";
+		}
+
+		leaf nUlBandwidth {
+			type uint16 {
+				range "5..400" {
+					error-message "Value Should be in between 5 to 400";
+				}
+			}
+			mandatory false;
+			description "This contains uplink bandwidth";
+		}
+
+		leaf nDlFftSize {
+			type uint32;
+			must ". = '512' or " + ". = '1024' or " + ". = '2048' or " + " . = '4096'" {
+				error-message "Value Must be one of 512,1024,2048,4096";
+			}
+			mandatory false;
+			description "This contains downlink fft size";
+		}
+
+		leaf nUlFftSize{
+			type uint32;
+			must ". = '512' or " + ". = '1024' or " + ". = '2048' or " + " . = '4096'" {
+				error-message "Value Must be one of 512,1024,2048,4096";
+			}
+			mandatory false;
+			description "This contains uplink fft size";
+		}
+
+		leaf nCarrierAggregationLevel{
+			type uint8 {
+				range "0..5" {
+					error-message "Value Should be in range [0,5]";
+				}
+			}
+			mandatory false;
+			description "This contain Carrier Aggregation Level";
+		}
+
+		leaf nMode{
+			type nMode;
+			mandatory false;
+			description "This contains nMode param for Cl cell coonfig";
+		}
+
+		leaf nDlCarrierK0 {
+			type uint8 {
+				range "0..2" {
+					error-message "Value Should be in between 0 to 2";
+				}
+			}
+			mandatory false;
+			description "This contains Carrier aggregation level";
+		}
+
+		leaf nUlCarrierK0 {
+			type uint8 {
+				range "0..2" {
+					error-message "Value Should be in between 0 to 2";
+				}
+			}
+			mandatory false;
+			description "This contains Downlink carrier K0";
+		}
+
+		container prachCfg {
+			uses l1PrachCfgInfo;
+			description "This contains rach configuration0";
+		}
+
+		container mibParams {
+			uses mibParams;  //TODO:p2 verify the mib filling in appl and remove the calculated params
+			description "Master information block configuration";
+		}
+
+		container sib1Params {
+			uses sib1Params;
+			description "System information block configuration";
+		}
+	}
+
+	grouping prbAvailablePerSlot {
+		leaf startPrb {
+			type uint16 {
+				range "0..274" {
+					error-message "Value should be in between 0 to 274";
+				}
+			}
+			description "This shows the start prb";
+		}
+	}
+
+	typedef dmrsConfType {
+		type enumeration {
+			enum type1;
+			enum type2;
+		}
+	}
+
+	typedef dmrsAddPos {
+		type enumeration {
+			enum pos0;
+			enum pos1;
+			enum pos2;
+			enum pos3;
+		}
+	}
+
+	typedef maxLen {
+		type enumeration {
+			enum len1;
+			enum len2;
+		}
+	}
+
+	typedef seqGroupHopping {
+		type enumeration {
+			enum disabled;
+			enum enabled;
+		}
+	}
+
+	typedef seqHopping {
+		type enumeration {
+			enum disabled;
+			enum enabled;
+		}
+	}
+
+	grouping transformPrecodingDisabled {
+		leaf istransformPrecodingDisabled {
+			type boolean;
+			mandatory false;
+			description "This shows transform precoding disabled is present or not";
+		}
+
+		leaf scramblingID0 {
+			type uint16 {
+				range "0..65535" {
+					error-message "scramblingID0 should be between 0 and 65535";
+				}
+			}
+			description "This contains scramblingID0 value";
+			mandatory false;
+		}
+
+		leaf scramblingID1 {
+			type uint16 {
+				range "0..65535" {
+					error-message "scramblingID1 should be between 0 and 65535";
+				}
+			}
+			description "This contains scramblingID1 value";
+			mandatory false;
+		}
+	}
+
+	grouping transformPrecodingEnabled {
+		leaf istransformPrecodingEnabled {
+			type boolean;
+			mandatory false;
+			description "This shows transform precoding enabled is present or not";
+		}
+		leaf nPUSCHIdentity {
+			type uint16 {
+				range "0..1007" {
+					error-message "nPUSCHIdentity should be between 0 and 1007";
+				}
+			}
+			description "This contains nPUSCHIdentity value";
+			mandatory false;
+		}
+
+		leaf sequenceGroupHopping {
+			type seqGroupHopping;
+			description "This contains Sequence Group Hopping";
+			mandatory false;
+		}
+
+		leaf sequenceHopping {
+			type seqHopping;
+			description "This contains Sequence Hopping";
+			mandatory false;
+		}
+	}
+
+	grouping dmrsDownlinkConfig {
+
+		leaf dmrsTypeDl {
+			type dmrsConfType;
+			description "This contains DMRS configuration type";
+			mandatory false;
+		}
+
+		leaf dmrsAdditionalPositionDl {
+			type dmrsAddPos;
+			description "This contains DMRS Additional Position";
+			mandatory false;
+		}
+
+		leaf maxLengthDl {
+			type maxLen;
+			description "This contains max length";
+			mandatory false;
+		}
+
+		leaf scramblingID0Dl {
+			type uint16 {
+				range "0..65535" {
+					error-message "scramblingID0 should be between 0 and 65535";
+				}
+			}
+			description "This contains scramblingID0 value";
+			mandatory false;
+		}
+
+		leaf scramblingID1Dl {
+			type uint16 {
+				range "0..65535" {
+					error-message "scramblingID1 should be between 0 and 65535";
+				}
+			}
+			description "This contains scramblingID1 value";
+			mandatory false;
+		}
+	}
+
+	grouping dmrsUplinkConfig {
+
+		leaf dmrsTypeUl {
+			type dmrsConfType;
+			description "This contains DMRS configuration type";
+			mandatory false;
+		}
+
+		leaf dmrsAdditionalPositionUl {
+			type dmrsAddPos;
+			description "This contains DMRS Additional Position";
+			mandatory false;
+		}
+
+		leaf maxLengthUl {
+			type maxLen;
+			description "This contains max length";
+			mandatory false;
+		}
+
+		container transformPrecodingDisabledUl {
+			uses transformPrecodingDisabled;
+		}
+
+		container transformPrecodingEnabledUl {
+			uses transformPrecodingEnabled;
+		}
+	}
+
+	grouping ltenrCoTraficPatternType {
+
+		leaf cellId {
+			type uint16 {
+				range "1..12" {
+					error-message "cellId value should be in range [1,12]";
+				}
+			}
+			description "This contains cell id";
+			mandatory false;
+		}
+
+		leaf activateSfn {
+			type uint16 {
+				range 0..1023 {
+					error-message "Value should be in the range of [0,1023]";
+				}
+			}
+			description "This shows Which SFN onwards the inused PRBs/Slots need to be blcoked";
+			mandatory false;
+		}
+
+		leaf isSulFreqMute {
+			type boolean;
+			description "This show the mute paatern is for SUL Frequency or Normal UL Ferquenc";
+			mandatory false;
+		}
+
+		list prbAvailablePerSlot {
+			key "startPrb";
+			uses prbAvailablePerSlot;
+			max-elements 21;
+		}
+
+		leaf numPrb {
+			type uint16 {
+				range "24..276" {
+					error-message "Value should be in between 24 to 276";
+				}
+			}
+			mandatory false;
+			description "This contains number of prbs";
+		}
+
+	}
+
+	grouping nsAddInfo {
+		leaf nsiId {
+			type uint32 {
+				range "1..31" {
+					error-message "nsiId value should be in range [1,31]";
+				}
+			}
+		}
+		uses nsiCellCfg;
+	}
+
+	grouping nsAddCfg {
+		description "This contains network slicing Addtion config";
+		list nsAddInfo {
+			key "nsiId";
+			uses nsAddInfo;
+			max-elements 21;
+		}
+	}
+
+	grouping nsModInfo { 
+		leaf nsiId {
+			type uint32 {
+				range "1..31" {
+					error-message "nsiId value should be in range [1,31]";
+				}
+			}
+		}
+		uses nsiCellCfg;
+	}
+
+	grouping nsModCfg {
+		description "This contains network slice modification config";
+		list nsModInfo {
+			key "nsiId";
+			uses nsModInfo;
+			max-elements 21;
+		}
+	}
+
+
+	grouping nsDelCfg {
+		description "This contains network slice delete config";
+		leaf-list nsIdToDel {
+			type uint32 {
+				range "1..31" {
+					error-message "nsIdToDel value should be in range [1,31]";
+				}
+			}
+			max-elements 21;
+		}
+	}
+	grouping nsActivateCfg {
+		description "This contains network slice Activate config";
+		leaf-list nsIdToAct {
+			type uint32 {
+				range "1..31" {
+					error-message "nsIdToAct value should be in range [1,31]";
+				}
+			}
+			max-elements 21;
+		}
+	}
+
+	grouping nsDeactivateCfg{
+		description "This contains network slice Deactivate config";
+		leaf-list nsIdToDeAct {
+			type uint32 {
+				range "1..31" {
+					error-message "nsIdToDeAct value should be in range [1,31]";
+				}
+			}
+			max-elements 21;
+		}
+	}
+
+
+	grouping reslAddInfo {
+		leaf nsResId {
+			type uint16 {
+				range "1..10" {
+					error-message "nsResId value should be in range [1,10]";
+				}
+			}
+		}
+		uses nsiResourceCfg;
+	}
+
+	grouping nsSharedResourceAddCfg {
+		description "This contains number of prbs";
+		list reslAddInfo {
+			key "nsResId";
+			uses reslAddInfo;
+			max-elements 21;
+		}
+	}
+
+	grouping resourceModInfo {
+		leaf nsResId {
+			type uint16 {
+				range "1..10" {
+					error-message "nsResId value should be in range [1,10]";
+				}
+			}
+		}
+		uses nsiResourceCfg;
+	}
+
+	grouping nsSharedResourceModCfg {
+		description "This contains number of prbs";
+		list resourceModInfo {
+			key "nsResId";
+			uses resourceModInfo;
+			max-elements 21;
+		}
+	}
+
+	typedef resType {
+		type enumeration {
+			enum "NS_RES_ISOLATED";
+			enum "NS_RES_SHARED";
+		}
+	}
+
+	grouping nsiCellCfg {
+		leaf resType {
+			type resType;
+			mandatory false;
+		}
+		leaf nsResId {
+			type uint8 {
+				range "1..10" {
+					error-message "nsResId value should be in range [1,10]";
+				}
+			}
+			mandatory false;
+		}
+		container nsiCellResCfg {
+			uses nsiResourceCfg;
+		}
+		leaf dlSlaTargetRate {
+			type uint64 {
+				range "1000000..10000000000" {
+					error-message "dlSlaTargetRate value should be in range [1000000 ,10000000000]";
+				}
+			}
+			mandatory false;
+		}
+		leaf ulSlaTargetRate {
+			type uint64 {
+				range "1000000..10000000000" {
+					error-message "dlSlaTargetRate value should be in range [1000000 ,10000000000]";
+				}
+			}
+			mandatory false;
+		}
+		leaf numDlUePerTti {
+			type uint16 {
+				range "1..8" {
+					error-message "value should be in between 1 to 8";
+				}
+			}
+			mandatory false;
+		}
+		leaf numUlUePerTti {
+			type uint16 {
+				range "1..8" {
+					error-message " numUlUePerTti value should be in between 1 to 8";
+				}
+			}
+			mandatory false;
+
+		}
+	}
+
+	grouping nsiResourceCfg {
+		leaf numDlPrb {
+			type uint16 {
+				range "1..273" {
+					error-message "numDlPrb value should be in between 1 to 273";
+				}
+			}
+			mandatory false;
+		}
+		leaf numUlPrb {
+			type uint16 {
+				range "1..273" {
+					error-message "numUlPrb value should be in between 1 to 273";
+				}
+			}
+			mandatory false;
+		}
+	}
+
+	grouping nsKpiCfg {
+
+		leaf reportType {
+			type uint8 {
+				range 0..1 {
+					error-message "Value should be in the range of [0,1]";
+				}
+			}
+			description "This contains report type of KPI configuration";
+			mandatory false;
+		}
+
+		leaf period {
+			type uint8 {
+				range 1..255 {
+					error-message "Value should be in the range of [1,255]";
+				}
+			}
+			description "This contains periodicity of KPI configuration";
+			mandatory false;
+		}
+
+	}
+
+
+	grouping nsCfgInfo {
+		uses nsAddCfg;
+		uses nsModCfg;
+		uses nsDelCfg;
+		uses nsActivateCfg;
+		uses nsDeactivateCfg;
+		uses nsSharedResourceAddCfg;
+		uses nsSharedResourceModCfg;
+		uses nsKpiCfg;
+	}
+
+	typedef monitorType {
+		type enumeration {
+			enum "firstPDCCH_Monitoring_sCS15KHZoneT";
+			enum "firstPDCCH_Monitoring_sCS30KHZoneT_SCS15KHZhalfT";
+			enum "firstPDCCH_Monitoring_sCS60KHZoneT_SCS30KHZhalfT_SCS15KHZquarterT";
+			enum "firstPDCCH_Monitoring_sCS120KHZoneT_SCS60KHZhalfT_SCS30KHZquarterT_SCS15KHZoneEighthT";
+			enum "firstPDCCH_Monitoring_sCS120KHZhalfT_SCS60KHZquarterT_SCS30KHZoneEighthT_SCS15KHZoneSixteenthT";
+			enum "firstPDCCH_Monitoring_sCS120KHZquarterT_SCS60KHZoneEighthT_SCS30KHZoneSixteenthT";
+			enum "firstPDCCH_Monitoring_sCS120KHZoneEighthT_SCS60KHZoneSixteenthT";
+			enum "firstPDCCH_Monitoring_sCS120KHZoneSixteenthT";
+		}
+	}
+
+	grouping firstPdcchMonitoringInfo {
+		leaf monitorType {
+			type monitorType;
+			mandatory false;
+			description "This contains the PDCCH monitoring type";
+		}
+		leaf numOfPoPerPf {
+			type uint8;
+			mandatory false;
+		}
+		leaf-list occasionOfPo {
+			type uint32;
+			max-elements 21;
+		}
+	}
+
+	typedef defaultPagCycle {
+		type enumeration {
+			enum "defaultPagCycle_rf32";
+			enum "defaultPagCycle_rf64";
+			enum "defaultPagCycle_rf128";
+			enum "defaultPagCycle_rf256";
+		}
+	}
+
+	typedef pagingValue {
+		type enumeration {
+			enum PAGING_DURATION_ONE_T;
+			enum PAGING_DURATION_HALF_T;
+			enum PAGING_DURATION_QUARTER_T;
+			enum PAGING_DURATION_ONE_EIGHTH_T;
+			enum PAGING_DURATION_ONE_SIXTEENTH_T;
+		}
+	}
+
+	typedef ns {
+		type enumeration {
+			enum "ns_four";
+			enum "ns_two";
+			enum "ns_one";
+		}
+	}
+
+	grouping pCCHcfgInfo {
+
+		leaf defautPagCycle {
+			type defaultPagCycle;
+			mandatory false;
+			description "Common channel configuration ";
+		}
+		leaf n { 
+			type pagingValue;
+			mandatory false;
+			description "It contains pagging value";
+		}
+
+		leaf ns {
+			type ns;
+			mandatory false;
+			description "It contains ns value";
+		}
+
+		uses firstPdcchMonitoringInfo;
+
+
+	}
+	typedef isDrxOnDurationTmrType {
+		type enumeration {
+			enum drx-onDurationTimerSubMilliSeconds;
+			enum drx-onDurationTimerMilliSeconds;
+		}
+	}
+	typedef nMode{
+		type enumeration{
+			enum "NON_XRAN_FDD"
+			{
+				value 3;
+			}
+			enum "NON_XRAN_TDD"
+			{
+				value 0;
+			}
+			enum "XRAN"
+			{
+				value 4;
+			}
+			enum "TIMER"
+			{
+				value 1;
+			}
+		}
+	}
+
+	typedef inactivityTmrInMS {
+		type enumeration {
+			enum DRX_TMR_PRD_0MS;
+			enum DRX_TMR_PRD_1MS;
+			enum DRX_TMR_PRD_2MS;
+			enum DRX_TMR_PRD_3MS;
+			enum DRX_TMR_PRD_4MS;
+			enum DRX_TMR_PRD_5MS;
+			enum DRX_TMR_PRD_6MS;
+			enum DRX_TMR_PRD_8MS;
+			enum DRX_TMR_PRD_10MS;
+			enum DRX_TMR_PRD_20MS;
+			enum DRX_TMR_PRD_30MS;
+			enum DRX_TMR_PRD_40MS;
+			enum DRX_TMR_PRD_50MS;
+			enum DRX_TMR_PRD_60MS;
+			enum DRX_TMR_PRD_80MS;
+			enum DRX_TMR_PRD_100MS;
+			enum DRX_TMR_PRD_200MS;
+			enum DRX_TMR_PRD_300MS;
+			enum DRX_TMR_PRD_500MS;
+			enum DRX_TMR_PRD_750MS;
+			enum DRX_TMR_PRD_1280MS;
+			enum DRX_TMR_PRD_1920MS;
+			enum DRX_TMR_PRD_2560MS;
+		}
+	}
+
+	typedef drxOnDurationTmrInMS {
+		type enumeration {
+			enum DRX_ON_DURATION_TMR_PRD_1MS;
+			enum DRX_ON_DURATION_TMR_PRD_2MS;
+			enum DRX_ON_DURATION_TMR_PRD_3MS;
+			enum DRX_ON_DURATION_TMR_PRD_4MS;
+			enum DRX_ON_DURATION_TMR_PRD_5MS;
+			enum DRX_ON_DURATION_TMR_PRD_6MS;
+			enum DRX_ON_DURATION_TMR_PRD_8MS;
+			enum DRX_ON_DURATION_TMR_PRD_10MS;
+			enum DRX_ON_DURATION_TMR_PRD_20MS;
+			enum DRX_ON_DURATION_TMR_PRD_30MS;
+			enum DRX_ON_DURATION_TMR_PRD_40MS;
+			enum DRX_ON_DURATION_TMR_PRD_50MS;
+			enum DRX_ON_DURATION_TMR_PRD_60MS;
+			enum DRX_ON_DURATION_TMR_PRD_80MS;
+			enum DRX_ON_DURATION_TMR_PRD_100MS;
+			enum DRX_ON_DURATION_TMR_PRD_200MS;
+			enum DRX_ON_DURATION_TMR_PRD_300MS;
+			enum DRX_ON_DURATION_TMR_PRD_400MS;
+			enum DRX_ON_DURATION_TMR_PRD_500MS;
+			enum DRX_ON_DURATION_TMR_PRD_600MS;
+			enum DRX_ON_DURATION_TMR_PRD_800MS;
+			enum DRX_ON_DURATION_TMR_PRD_1000MS;
+			enum DRX_ON_DURATION_TMR_PRD_1200MS;
+			enum DRX_ON_DURATION_TMR_PRD_1600MS;
+		}
+	}
+
+	typedef drxRetxTmrInSlot {
+		type enumeration {
+			enum SLOT_DRX_TMR_PRD_0Slot;
+			enum SLOT_DRX_TMR_PRD_1Slot;
+			enum SLOT_DRX_TMR_PRD_2Slot;
+			enum SLOT_DRX_TMR_PRD_4Slot;
+			enum SLOT_DRX_TMR_PRD_6Slot;
+			enum SLOT_DRX_TMR_PRD_8Slot;
+			enum SLOT_DRX_TMR_PRD_16Slot;
+			enum SLOT_DRX_TMR_PRD_24Slot;
+			enum SLOT_DRX_TMR_PRD_33Slot;
+			enum SLOT_DRX_TMR_PRD_40Slot;
+			enum SLOT_DRX_TMR_PRD_64Slot;
+			enum SLOT_DRX_TMR_PRD_80Slot;
+			enum SLOT_DRX_TMR_PRD_96Slot;
+			enum SLOT_DRX_TMR_PRD_112Slot;
+			enum SLOT_DRX_TMR_PRD_128Slot;
+			enum SLOT_DRX_TMR_PRD_160Slot;
+			enum SLOT_DRX_TMR_PRD_320Slot; 
+		}
+	}
+	typedef DrxLongCycle {
+		type enumeration {
+			enum DRX_CYCL_PRD_10MS;
+			enum DRX_CYCL_PRD_20MS;
+			enum DRX_CYCL_PRD_32MS;
+			enum DRX_CYCL_PRD_40MS;
+			enum DRX_CYCL_PRD_60MS;
+			enum DRX_CYCL_PRD_64MS;
+			enum DRX_CYCL_PRD_70MS;
+			enum DRX_CYCL_PRD_80MS;
+			enum DRX_CYCL_PRD_128MS;
+			enum DRX_CYCL_PRD_160MS;
+			enum DRX_CYCL_PRD_256MS;
+			enum DRX_CYCL_PRD_320MS;
+			enum DRX_CYCL_PRD_512MS;
+			enum DRX_CYCL_PRD_640MS;
+			enum DRX_CYCL_PRD_1024MS;
+			enum DRX_CYCL_PRD_1280MS;
+			enum DRX_CYCL_PRD_2048MS;
+			enum DRX_CYCL_PRD_2560MS;
+			enum DRX_CYCL_PRD_5120MS;
+			enum DRX_CYCL_PRD_10240MS;  
+		}
+	}
+	typedef DrxShortCycle {
+		type enumeration {
+			enum DRX_SHORT_CYCL_PRD_2MS;
+			enum DRX_SHORT_CYCL_PRD_3MS;
+			enum DRX_SHORT_CYCL_PRD_4MS;
+			enum DRX_SHORT_CYCL_PRD_5MS;
+			enum DRX_SHORT_CYCL_PRD_6MS;
+			enum DRX_SHORT_CYCL_PRD_7MS;
+			enum DRX_SHORT_CYCL_PRD_8MS;
+			enum DRX_SHORT_CYCL_PRD_10MS;
+			enum DRX_SHORT_CYCL_PRD_14MS;
+			enum DRX_SHORT_CYCL_PRD_16MS;
+			enum DRX_SHORT_CYCL_PRD_20MS;
+			enum DRX_SHORT_CYCL_PRD_30MS;
+			enum DRX_SHORT_CYCL_PRD_32MS;
+			enum DRX_SHORT_CYCL_PRD_35MS;
+			enum DRX_SHORT_CYCL_PRD_40MS;
+			enum DRX_SHORT_CYCL_PRD_64MS;
+			enum DRX_SHORT_CYCL_PRD_80MS;
+			enum DRX_SHORT_CYCL_PRD_128MS;
+			enum DRX_SHORT_CYCL_PRD_160MS;
+			enum DRX_SHORT_CYCL_PRD_256MS;  
+			enum DRX_SHORT_CYCL_PRD_320MS;  
+			enum DRX_SHORT_CYCL_PRD_512MS;  
+			enum DRX_SHORT_CYCL_PRD_640MS;  
+		}
+	}
+	grouping DrxInfo {
+
+		leaf isDrxOnDurationTmrType {
+			type isDrxOnDurationTmrType;
+			mandatory false;
+			description "DRX on duration timer type is presence";
+		}
+
+		leaf drxInactivityTmrInMS {
+			type inactivityTmrInMS;
+			mandatory false;
+			description "This conatins DRX inactivity timer";
+		}
+
+		leaf drxOnDurationTmrInMS {
+			type drxOnDurationTmrInMS;
+			mandatory false;
+			description "This contains DRX on duration timer";
+		}
+
+		leaf drxRttTmrDl {   //TODO:p4 rename it as drx-HQ-RTT-TmrDL
+			type uint8 {
+				range "0..56" {
+					error-message "DRX RTT timer for DL should be between 0 to 56";
+				}
+			}
+			mandatory false;
+			description "This conatins DRX RTT timer for DL";
+		}
+
+		leaf drxRttTmrUl{
+			type uint8 {
+				range "0..56" {
+					error-message "DRX RTT timer for UL should be between 0 to 56";
+				}
+			}
+			mandatory false;
+			description "This conatins DRX RTT timer for UL";
+		}
+
+		leaf drxRetxTmrDl {
+			type drxRetxTmrInSlot;
+			mandatory false;
+			description "DRX re-transmission timer for DL";
+		}
+
+		leaf drxRetxTmrUl{
+			type drxRetxTmrInSlot;
+			mandatory false;
+			description "DRX re-transmission timer for UL";
+		}
+
+		leaf drxLongCycle {
+			type DrxLongCycle;
+			mandatory false;
+			description "This contains DRX long cycle time";
+		}
+
+		leaf drxCycleStartOffset {
+			type uint32 {
+				range "0..10239" {
+					error-message "DRX cycle start offset should be between 0 to 10239";
+				}
+			}
+			mandatory false;
+			description "DRX cycle start offset";
+		}
+
+		leaf drxShortCycle {
+			type DrxShortCycle;
+			mandatory false;
+			description "This contains DRX short cycle time";
+		}
+
+		leaf drxShortCycleTmr {
+			type uint32 {
+				range 1..16 {
+					error-message "Value should be in range [1,16]";
+				}
+			}
+			mandatory "false";
+			description "This contains DRX short cycle timer";
+		}
+
+		leaf drxSlotOffset{
+			type uint8 {
+				range 0..31 {
+					error-message "Value Should be in range[0,31]";
+				}
+			}
+			mandatory false;
+			description "This contains DRX slot offset";
+		}
+
+	}
+	grouping cellPfsCfgInfo {
+		//TODO:p1 Check with santosh kula for range and default values
+		leaf nr5qiCoeff {
+			type uint16 {
+				range 0..100 {
+					error-message "Value should be in the range of [0,100]";
+				}
+			}
+			mandatory false;
+			description "This contains cell pfs config Info";
+		}
+		leaf gbrServedRateCoeff {
+			type uint16 {
+				range 0..100 {
+					error-message "Value should be in the range of [0,100]";
+				}
+			}
+			mandatory false;
+			description "This contains gbr served rate coeff";
+		}
+		leaf uePfsCoeff { 
+			type uint16 {
+				range 0..100 {
+					error-message "Value should be in the range of [0,100]";
+				}
+			}
+			mandatory false;
+			description "This contains UE PFS Coefficient";
+		}
+		leaf totalSlicePrioLevels {
+			type uint16;
+			must ". = '10'" {
+				error-message "totalSlicePrioLevels Must be 10";
+			}
+			mandatory false;
+			description "This contains total Slice Priority Levels";
+		}
+		leaf totalUePfsPrioLevels {
+			type uint16;
+			must ". = '100'" {
+				error-message "totalUeServedRatePrioLevels Must be 100";
+			}
+			mandatory false;
+			description "This contains total pfs priority level";
+		}
+		leaf totalGbrServedRatePrioLevels {
+			type uint16;
+			must ". = '100'" {
+				error-message "totalGbrServedRatePrioLevels Must be 100";
+			}
+			mandatory false;
+			description "This contains total Gbr served Rate Priority levels";
+		}
+		leaf throughputCoeff {
+			type uint32 {
+				range "0..5" {
+					error-message "throughputCoeff value should be in range [0,5";
+				}
+			}
+			mandatory false;
+			description "This contains throughput coefficient";
+		}
+		leaf fairnessCoeff {
+			type uint32 {
+				range "0..5" {
+					error-message "fairnessCoeff value should be in range [0,5]";
+				}
+			}
+			mandatory false;
+			description "This contains fairness coefficient";
+		}
+
+	}
+
+	grouping rlcConfig {
+		description "It contains the rlc params used at du level, ue level and common for both for 4g or 5g";
+		list eutraQosGroup {
+			key "qci";
+			min-elements 1;
+			max-elements 32;
+			uses eutraQosGroup; 
+		}
+		list nrQfiGroup {
+			key "fiveqi";
+			min-elements 1;
+			max-elements 32;
+			uses nrQfiGroup; 
+		}
+	}
+	grouping gnbCellDuVsConfig {
+		description "";
+		leaf id {
+			config "true";
+			description "";
+			type nrmtype3gpp:t_dn;
+		}
+		uses cellUeLimit;
+		uses cellGenConfigInfo;
+		leaf nTimingAdvanceOffset {
+			type nTimingAdvanceValue;
+			description "This contains Timing Advance Offset";
+			mandatory false;
+		}
+
+		leaf tciInDci {
+			type tciInDciValue;
+			description "This indicates if TCI in DCI is present";
+			mandatory false;
+		}
+		leaf pdcchDmrsScramblingID {
+         type uint16 {
+            range "0..65535" {
+               error-message "pdcchDmrsScramblingID should be between 0 and 65535";
+            }
+         }
+         description "This contains PDCCH DMRS scrambling initialization value";
+         mandatory false;
+      }
+      leaf pdschDataScramblingID {
+         type uint16 {
+            range "0..1023" {
+               error-message "pdschDataScramblingID should be between 0 to 1023";
+            }
+         }
+         description "This contains PDSCH scrambling initialization value";
+         mandatory false;
+      }
+      leaf puschDataScramblingID {
+         type uint16 {
+            range "0..1023" {
+               error-message "puschDataScramblingID should be between 0 to 1023";
+            }
+         }
+         description "This contains PUSCH scrambling initialization value";
+         mandatory false;
+      }
+      leaf featureSetBitMap {
+         type uint32 {
+             range "0..1023" {
+               error-message "featureSetBitMap should be between 0 to 1023";
+            }
+         }
+         description "This contains Feature Set Bit Map value";
+         mandatory false;
+      }
+		leaf deploymentMode {
+			type deploymentModeValue;
+			description "This indicates the cell deployment mode SA NSA os both";
+			mandatory false;
+		}
+		container macConfigCommon {
+			uses macConfigCommon;
+		}
+		container ConfigurationCommon {
+			uses ConfigurationCommon;
+		}
+		container DownlinkConfigCommon {
+			uses DownlinkConfigCommon;
+		}
+		container UplinkConfigCommon {
+			uses UplinkConfigCommon;
+		}
+		container supplementaryUplinkConfigCommon {
+			uses supplementaryUplinkConfigCommon;
+		}
+		container si-SchedulingInfo {
+			uses si-SchedulingInfo;
+		}
+		container l1-CfgInfo {
+			uses l1-CfgInfo;
+		}
+		container dmrsDownlinkConfig {
+			uses dmrsDownlinkConfig;
+		}
+		container dmrsUplinkConfig {
+			uses dmrsUplinkConfig;
+		}
+		container ltenrCoTraficPatternType {
+			uses ltenrCoTraficPatternType;
+		}
+		container nsCfgInfo {
+			uses nsCfgInfo;
+		}
+		container pCCHcfgInfo {
+			uses pCCHcfgInfo;
+		}
+		container DrxInfo {
+			uses DrxInfo;
+		}
+		container cellPfsCfgInfo {
+			uses cellPfsCfgInfo;
+		}
+		leaf enableRateMatchingSsbPbch {
+			type boolean;
+			mandatory false;
+			description "This contains value of pdsch rate matching around SS PBCH";
+		}
+		leaf enablePdschRateMatchingCoreset {
+			type boolean;
+			mandatory false;
+			description "This contains value of pdsch rate matching around coreset";
+		}
+		leaf numPucchCellGroup{
+			type uint8 {
+				range 0..1 {
+					error-message "Value Should be in range[0,1]";
+				}
+			}
+			mandatory false;
+			description "This contains number of PUCCH cell groups";
+		}
+
+		container rlcConfig {
+			uses rlcConfig;
+		}
+
+      leaf nSsbPwr {
+         type int8 {
+            range "-60..50" {
+               error-message "Value Should be in between -60 to 50";
+            }
+         }
+         mandatory false;
+         description "This contains ssb power";
+      }
+	} //gnbCellDuVsConfig
+
+} //module

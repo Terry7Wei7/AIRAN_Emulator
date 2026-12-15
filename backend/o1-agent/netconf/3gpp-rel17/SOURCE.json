@@ -1,0 +1,24 @@
+{
+  "source": "https://forge.3gpp.org/rep/sa5/MnS",
+  "branch": "Rel-17",
+  "commit": "791248a77a5819ef51123341d149e3bd5acbbcdc",
+  "sha256": {
+    "_3gpp-5g-common-yang-types.yang": "9fff7a0110609c812995efb10d3211712b5824a1d8eceeb24000a6971189e82d",
+    "_3gpp-5gc-nrm-configurable5qiset.yang": "0b5adf8b699d32ec8d5d95a8338a74dfa8ec535a2a35751beeef94bb50b80fa1",
+    "_3gpp-5gc-nrm-ecmconnectioninfo.yang": "57205614b35810df1c44bfa2f5b4707730d173141904664dab34b1c2d8690584",
+    "_3gpp-common-files.yang": "62a94c67784c4b4345d37ef28c7c5f9d1af9951e4e30850a23e1765162a9f5da",
+    "_3gpp-common-fm.yang": "4623a7bb6bc6c166c3f704bb5d0d90e381e32ef151195daec303e385472a28ab",
+    "_3gpp-common-managed-element.yang": "96a50baa2a39e486e5011b167487387db6b65a48ad54b7a464106f0ed1e5c481",
+    "_3gpp-common-managed-function.yang": "80f9135ae1c1dac8165e8562eaf68254267edbba11cb60b8f4e8e8fc9dd4e9c2",
+    "_3gpp-common-measurements.yang": "73b463cf4388b166d2d79b135264cd7031566de75a05d3c17c3a4dfd6726c168",
+    "_3gpp-common-subscription-control.yang": "79bc6ce0d1dfa77e45182354bde802610f2a251756f1094090947a4479f29907",
+    "_3gpp-common-top.yang": "fb1a7ece80e00b31c96b3a46e1c1338df55a342528228d5926da6f54a132940e",
+    "_3gpp-common-trace.yang": "8bb135f34e7b1ff73c759edf624822f227d6ed91596f7828c2b1b85e935eda26",
+    "_3gpp-common-yang-extensions.yang": "4af2caea9fb105a42ea76650228a70e57ff4090c08440a3fc519b94a49da3cf8",
+    "_3gpp-common-yang-types.yang": "cf2fda1d6acd158b0637c03d1e118c74ba7b6d09c41d7c6f279baab2f808e6a3",
+    "_3gpp-nr-nrm-gnbdufunction.yang": "ac272d2e2ee898ab15c1e90c282dd24d689df3bf1eda8078ccde3298885c52c4",
+    "_3gpp-nr-nrm-nrcelldu.yang": "8c8c533039edba078b9958d858fb84a8bcf896a1651bf8e2f9111620ffafb65a",
+    "ietf-inet-types.yang": "c1613a6d8b004ee5d0f0ae95b2ea8b33759801cbaf38f980fbc92bd399a09e6a",
+    "ietf-yang-types.yang": "25516798613f862ad20831e59ba02b75ecdc9c6f5547ed5d90bda76143bf0112"
+  }
+}

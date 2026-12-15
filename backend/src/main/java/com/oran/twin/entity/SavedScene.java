@@ -22,8 +22,17 @@ public class SavedScene {
     @Column(columnDefinition = "TEXT")
     private String rusJson;        // rus 陣列
 
-    @Column(columnDefinition = "TEXT")
+    // UE measurements and runtime PM fields can exceed MySQL TEXT's 64 KiB limit.
+    @Column(columnDefinition = "LONGTEXT")
     private String uesJson;        // ues 陣列
+
+    @Column(columnDefinition = "TEXT")
+    private String wallsJson;
+
+    @Column(columnDefinition = "TEXT")
+    private String radioControlJson;
+
+    private Long projectId;
 
     private LocalDateTime savedAt;
 

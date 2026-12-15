@@ -1,0 +1,749 @@
+module gnb_cell_cu_vs_config {
+	yang-version 1.1;
+
+	namespace "urn:rdns:com:radisys:nr:gnb_cell_cu";
+	prefix "cellCuVsConfig";
+
+	include gnb_cell_cu_meas_vs_config;
+
+	import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+	organization "Radisys India Private Limited
+		Copyright TODO";
+
+	contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+
+
+	description "Vendor Specific CellCU parameters ";
+
+	revision 2019-12-31 {
+		description "Initial revision";
+	}
+
+	typedef t_nRPCI {
+		type uint32;
+	}
+
+	typedef encryption-Algo {
+		type enumeration {
+			enum NEA0;
+			enum NEA1;
+			enum NEA2;
+			enum NEA3;
+		}
+	}
+
+	typedef integrity-Algo {
+		type enumeration {
+			enum NIA0;
+			enum NIA1;
+			enum NIA2;
+			enum NIA3;
+		}
+	}
+
+	typedef rlcMode {
+		type enumeration {
+			enum RLC_AM;
+			enum RLC_UM;
+			enum RLC_TM;
+		}
+	}
+
+	typedef rlcUMDir {
+		type enumeration {
+			enum RLC_UM_DIR_TX_ONLY;
+			enum RLC_UM_DIR_RX_ONLY;
+			enum RLC_UM_DIR_BIDIRECTIONAL;
+		}
+	}
+
+	typedef sibType {
+		type enumeration {
+			enum SIB2;
+			enum SIB3;
+		}
+	}
+
+	typedef ueInActivity{
+		type enumeration {
+			enum s1;
+			enum s2;
+			enum s3;
+			enum s4;
+			enum s5;
+			enum s7;
+			enum s10;
+			enum s15;
+			enum s20;
+			enum s25;
+			enum s30;
+			enum s40;
+			enum s50;
+			enum min1;
+			enum min1s20;
+			enum min1s40;
+			enum min2;
+			enum min2s30;
+			enum min3;
+			enum min3s30;
+			enum min4;
+			enum min5;
+			enum min6;
+			enum min7;
+			enum min8;
+			enum min9;
+			enum min10;
+			enum min12;
+			enum min14;
+			enum min17;
+			enum min20;
+			enum min24;
+			enum min28;
+			enum min33;
+			enum min38;
+			enum min44;
+			enum min50;
+			enum hr1;
+			enum hr1min30;
+			enum hr2;
+			enum hr2min30;
+			enum hr3;
+			enum hr3min30;
+			enum hr4;
+			enum hr5;
+			enum hr6;
+			enum hr8;
+			enum hr10;
+			enum hr13;
+			enum hr16;
+			enum hr20;
+			enum day1;
+			enum day1hr12;
+			enum day2;
+			enum day2hr12;
+			enum day3;
+			enum day4;
+			enum day5;
+			enum day7;
+			enum day10;
+			enum day14;
+			enum day19;
+			enum day24;
+			enum day30;
+			enum dayMoreThan30;
+		}
+	}
+
+	typedef qOffsetCellValue{
+		type enumeration {
+			enum dB_24;
+			enum dB_22;
+			enum dB_20;
+			enum dB_18;
+			enum dB_16;
+			enum dB_14;
+			enum dB_12;
+			enum dB_10;
+			enum dB_8;
+			enum dB_6;
+			enum dB_5;
+			enum dB_4;
+			enum dB_3;
+			enum dB_2;
+			enum dB_1;
+			enum dB0;
+			enum dB1;
+			enum dB2;
+			enum dB3;
+			enum dB4;
+			enum dB5;
+			enum dB6;
+			enum dB8;
+			enum dB10;
+			enum dB12;
+			enum dB14;
+			enum dB16;
+			enum dB18;
+			enum dB20;
+			enum dB22;
+			enum dB24;
+		}
+	}
+
+	grouping numFreqBands{
+		description "contains list of Frequency band";
+		leaf nrFreqBandInd {
+			description "Indicates the value of NR frequency Index";
+			type uint8;
+		}
+		leaf-list sulFreqBands {
+			type uint8;      
+			max-elements 21;
+		}
+	}
+
+	grouping NRFreqInfo{
+		description "Contains information about new radio frequency";
+		leaf nrArfcn {
+			description "Indicates the value of NR absolute radio frequency channel number";
+			type uint32 {
+				range "0..3279165" {
+					error-message "value Should be in between 0 to 3279165";
+				}
+			}
+			mandatory false;
+			config true;
+		}
+		list numFreqBands {
+			key "nrFreqBandInd";
+			uses numFreqBands;
+			max-elements 21;
+		}
+	} 
+
+	grouping nrTxBandwidth {
+		description "Contains information about OAM NR transmission bandwidth";
+		leaf subCarrierSpacingInKhz {
+			description "Indicates the spacing between sub carriers in Khz";
+			type nrmtype3gpp:t_subcarrierSpacing;
+			mandatory false;
+			config true;
+		}
+
+		leaf nrNumRb {
+			description "Indicates the number of RB";
+			type uint16 {
+				range "1..275";
+			}
+			must ". = '11' or "+". = '18' or "+". = '24' or "+". = '25' or "+". = '31' or "+". = '32' or "+". = '38' or "+". = '51' or "+". = '52' or "+". = '65' or "+". = '66' or "+". = '78' or "+". = '79' or "+". = '93' or "+". = '106' or "+". = '107' or "+". = '121' or "+". = '132' or "+". = '133' or "+". = '135' or "+". = '160' or "+". = '162' or "+". = '189' or "+". = '216' or "+". = '217' or "+". = '245' or "+". = '264' or "+". = '270' or "+". = '273' " {
+				error-message "nrNumRB value should be one of the value [11,18,24,25,31,32,38,51,52,65,66,78,79,93,106,107,121,132,133,135,160,162,189,216,217,245,264,270,273]";
+			} 
+			mandatory false;
+			config true;
+		}
+	}
+
+	grouping intraFreqBlackCells {
+		description "Contains the information about intra frequenct black cell";
+		leaf start { 
+			description "Indicates the start index of the intra frequency black cell";
+			type uint16 {
+				range "0..1007" {
+					error-message "intraFreqBlackCell value should be in range [0,1007]";
+				}
+			}
+		}
+		leaf range{
+			description "Indicates the range of intra frequency black cells";
+			type uint16;
+			must " . = 4 or " + " . = 8 or " +" . = 12 or " +" . = 16 or " +" . = 24 or " +" . = 32 or " +" . = 48 or " +" . = 64 or " +" . = 84 or " +" . = 96 or " +" . = 128 or " +" . = 168 or " + " . = 252 or " +" . = 504 or " +" . = 1008" {
+				error-message "range should be one value among the given set [4,8,12,16,24,32,48,64,84,96,128,168,252,504,1008]";
+			}
+			mandatory false;
+			config true;
+		}         
+	}
+
+	grouping intraFreqNeighCells {
+		description "Contains the information about intra frequency neighbouring cell";
+		leaf nRpCI {
+			description "This holds the Physical Cell Identity of the NR cell";
+			type uint16 {
+				range "0..1007" {
+					error-message "nRpCI value should be in between 0 to 1007";
+				}
+			}
+		}
+		leaf offsetCell{
+			description "Indicates the value of q offset for cell";
+			type qOffsetCellValue;
+			mandatory false;
+		}         
+		leaf rxLevMinOffsetCell{
+			description "Indicates the minimum rx level offset of cell";
+			type uint8 {
+				range "1..8" {
+					error-message "rxLevelMinOffsetCell value should be in range [1,8]";
+				}
+			}
+			mandatory false;
+		}         
+		leaf rxLevMinOffsetCellSul{
+			description "Indicates the minimum rx level offset of cell Sul";
+			type uint8 {
+				range "1..8" {
+					error-message "rxLevelMinOffsetCell value should be in range [1,8]";
+				}
+			}
+			mandatory false;
+		}         
+		leaf qualMinOffsetCell{
+			description "Indicates qual minimum offset of cell";
+			type uint8 {
+				range "1..8" {
+					error-message "qualMinOffsetCell value should be in range [1,8]";
+				}
+			}
+			mandatory false;
+		}         
+	}
+
+	grouping intraFreqCellReselectionInfo {
+		description "Contains the information about Intra Frequency Cell Reselection";
+		leaf qRxLevMin{
+			description "Threshold for Serving Low Point in postive range. converted to negative internally";
+			type uint32 {
+				range "22..70" {
+					error-message "qRxLevMin value should be in range [22,70]";
+				}
+			}
+			mandatory false;
+			config true;
+		}         
+		leaf reselectionThreshold{
+			description "intraFreqCellReselectionInfo's reselectionThershold";
+			type uint32 {
+				range "0..31" {
+					error-message "intraFreqCellReselectionInfo's reselectionThershold value should be in range [0,31]";
+				}
+			}
+			mandatory false;
+			config true;
+		}
+		leaf tReselectionNr {
+			description "This specifies the cell reselection timer value for NR";
+			type uint32 {
+				range "0..7" {
+					error-message "t_reselection_nr value should be in range [0,7]";
+				}
+			}
+			mandatory false;
+			config true;
+		}
+		leaf deriveSsbIdxFromCell{
+			description "Indicates the index to derive SSB from cell";
+			type boolean;
+			mandatory false;
+			config true;
+		}
+	}
+	grouping cellReselectionServingFreqInfo {
+		description "Contains the information about Cell Reselection Serving Frequency";
+		leaf reselectionThershold{
+			description "Indicates Reselection Threshold for Serving Low Point";
+			type uint8 {
+				range "0..31" {
+					error-message "cellReselectionServingFreqInfo reselectionThershold value should be in range [0,31]";
+				}
+			}
+			mandatory false;
+			config true;
+		}         
+		leaf reselectionPriority{
+			description "Indicates the Reselection Priority";
+			type uint8 {
+				range "0..7" {
+					error-message "reselectionPriority shuold be in range[0,7]";
+				}
+			}
+			mandatory false;
+			config true;
+		}         
+	}
+	grouping cellReselectionInfo {
+		description "Contains the information about OAM Cell reselection";
+		leaf qHyst{
+			description "Indicates the value of q Hysteries";
+			type uint8;
+			must " . = 0 or " + " . = 1 or " + " . = 2 or " + " . = 3 or " + " . = 4 or " + " . = 5 or " + " . = 6 or " + " . = 8 or " + " . = 10 or " + " . = 12 or " + " . = 14 or " + " . = 16 or " + " . = 18 or " + " . = 20 or " + " . = 22 or " + " . = 24 " {
+				error-message "qHyst value should be one among the given set [0,1,2,3,4,5,6,8,10,12,14,16,18,20,22,24]";
+			}
+			mandatory false;
+			config true;
+		}         
+
+		uses cellReselectionServingFreqInfo;
+
+		uses intraFreqCellReselectionInfo;
+	}
+
+	typedef dataSplitThreshold {
+		type enumeration {
+			enum "b0";
+			enum "b100";
+			enum "b200";
+			enum "b400";
+			enum "b800";
+			enum "b1600";
+			enum "b3200";
+			enum "b6400";
+			enum "b12800";
+			enum "b25600";
+			enum "b51200";
+			enum "b102400";
+			enum "b204800";
+			enum "b409600";
+			enum "b819200";
+			enum "b1228800";
+			enum "b1638400";
+			enum "b2457600";
+			enum "b3276800";
+			enum "b4096000";
+			enum "b4915200";
+			enum "b5734400";
+			enum "b6553600";
+			enum "infinity";
+		}
+	}
+
+    grouping pdcpConfig {
+		description "Contains information about PDCP configuration";
+		leaf snSizeDL{
+			description "defines PDCP DL SN size";
+			type uint8;
+			must " . = 12 or " + " . = 18 " {
+				error-message "snSizeDl value should be 12 or 18";
+			}
+			mandatory false;
+			config true;
+		}
+		leaf snSizeUL{
+			description "defines PDCP UL SN size";
+			type uint8;
+			must " . = 12 or " + " . = 18 " {
+				error-message "snSizeDl value should be 12 or 18";
+			}
+			mandatory false;
+			config true;
+		}
+
+		leaf ulDataSplitThresholdInBytes {
+			description "Indicates the UL data split threshold in bytes";
+			type dataSplitThreshold;
+			mandatory false;
+			config true;
+		}
+
+		leaf enableUlOutOfOrderDelivery {
+			description "Indicates if there is out of order delivery of UL PDCP packets";
+			type boolean;
+			mandatory false;
+			config true;
+		}
+
+		leaf rlcMode {
+			description "RLC mode";
+			type rlcMode;
+			mandatory false;
+			config true;
+		}
+
+		leaf rlcUmDir {
+			description "RLC UM direction";
+			type rlcUMDir;
+			mandatory false;
+			config true;
+		}
+
+		leaf reorderingTimerMs {
+			description "Reordering timer in milliseconds";
+			type uint32;
+			must ". = 0 or " + ". = 1 or " + ". = 2 or " + ". = 4 or " + ". = 5 or " + ". = 8 or " + ". = 10 or " + ". = 15 or " + ". = 20 or " + ". = 30 or " + ". = 40 or " + ". = 50 or " + ". = 60 or " + ". = 80 or " + ". = 100 or " + ". = 120 or " + ". = 140 or " + ". = 160 or " + ". = 180 or " + ". = 200 or " + ". = 220 or " + ". = 240 or " + ". = 260 or " + ". = 280 or " + ". = 300 or " + ". = 500 or " + ". = 750 or " + ". = 1000 or " + ". = 1250 or " + ". = 1500 or " + ". = 1750 or " + ". = 2000 or " + ". = 2250 or " + ". = 2500 or " + ". = 2750 or " + ". = 3000 " {
+				error-message "reorderingTimerMs value should be among the given set of values ->[0,1,2,4,5,8,10,15,20,30,40,50,60,80,100,120,140,160,180,200,220,240,260,280,300,500,750,1000,1250,1500,1750,2000,2250,2500,2750,3000]";
+			}
+			mandatory false;
+			config true;
+		}
+	}
+
+	grouping eutraQoSConfigInfo {
+		description "Contains the information about eutra quality of services configuration";
+		leaf qci {
+			description "Indicates the value of QoS Identifier";
+			type uint8;
+			mandatory false;
+			config true;
+		}
+		uses pdcpConfig; 
+	}
+
+	grouping qosCfg {
+		leaf fiveQi{
+			description "defines 5qi (5G QoS Identifier)";
+			type uint8 {
+				range "0..255" {
+					error-message "fiveQi value should be in range [0,255]";
+				}
+			}
+		}
+
+		uses pdcpConfig;
+
+		leaf defaultDrb {
+			description "Default Drb";
+			type boolean;
+			mandatory false;
+			config true;
+		}
+
+		leaf sdapHeaderUL {
+			description "Sdap header for uplink direction";
+			type boolean;
+			mandatory false;
+			config true;
+		}
+
+		leaf sdapHeaderDL {
+			description "Sdap header for downlink direction";
+			type boolean;
+			mandatory false;
+			config true;
+		}
+	}
+
+	grouping qosConfigInfo {
+		description "Contains information about quality of service configuration";
+		list qosCfg {
+			key "fiveQi";
+			uses qosCfg;
+			max-elements 21;
+
+		}
+	}
+
+	grouping nrModeFdd
+	{ 
+		container NR-DL{
+			description "Contains information about New Radio downlink";
+			uses NRFreqInfo;
+			uses nrTxBandwidth;
+		}
+		container NR-UL{
+			description "Contains information about New Radio uplink";
+			uses NRFreqInfo;
+			uses nrTxBandwidth;
+		}
+	}
+
+	grouping nrModeTdd
+	{
+		container TDDInfo {
+			description " Contains the information about time division duplex";
+			uses NRFreqInfo;
+			uses nrTxBandwidth;
+		}
+	}
+
+	grouping eutraNeighbourCell {
+		description "Contains list of enodeb neighbour cells";
+
+		leaf eutraCellIdentifier {
+			description "used to store neighbour cell identifier";
+			type uint32;
+		}
+		uses nrmtype3gpp:pLMNId;
+
+		leaf enbIdType {
+			description "used to represent enodeb type";
+			type nrmtype3gpp:eNBID-Type;
+			mandatory false;
+			config true;
+		}         
+		leaf enbId {
+			description "used to store enodeb ID";
+			type uint32 {
+				range "1..268435455" {
+					error-message "eNBID value should be in range [1,268435455]";
+				}
+			}
+			mandatory false;
+			config true;
+		}         
+	}
+
+	grouping eutraQoSConfig{
+		leaf configIndex {
+			description "Indicates the index of eutra quality of service config list";
+			type uint8;
+		}
+		uses eutraQoSConfigInfo;
+	}
+
+	grouping NRNeighbourCell{
+		description "Contains list of NR neighbour cells";
+
+		leaf nrCellIdentifier {
+			description "Indicates the identifier of nr cell";
+			type uint32 {
+				range "1..16338" {
+					error-message "nrCellIdendifier should be in range [1,16338]";
+				}
+			}
+		} 
+		leaf nrPci {
+			description "Indicates the value of NR Physical Cell ID";
+			type nrmtype3gpp:t_nRPCI {
+				range "0..1007" {
+					error-message "NRPCI should be in range [0,1007]";
+				}
+			}   
+			mandatory false;
+			config true;
+		}
+
+		uses nrmtype3gpp:pLMNId;
+
+
+		leaf nrGnbId {
+			description "It identifies a gNB within a PLMN. See gNB Identifier (gNB ID) of subclause 8.2 of 3GPP TS 38.300 [3]). See Global gNB ID in subclause 9.3.1.6 of 3GPP TS 38.413 [5]. ";
+			type uint32 {
+				range "1..4294967295" {
+					error-message "neighbourgNBId sholuld be in range [1,4294967295]";
+				}
+			}
+			mandatory false;
+			config true;
+		}
+
+
+		choice nrModeTyp {
+			case FDD {
+				container nrModeFdd {
+					uses nrModeFdd;
+				}
+			}
+			case TDD {
+				container nrModeTdd {
+					uses nrModeTdd;
+				}
+			}
+		}
+
+		leaf nrArfcn {
+			description "It identifies a gNB within a PLMN. See gNB Identifier (gNB ID) of subclause 8.2 of 3GPP TS 38.300 [3]). See Global gNB ID in subclause 9.3.1.6 of 3GPP TS 38.413 [5]. ";
+			type uint32 {
+				range "0..3279165";
+			}
+			mandatory false;
+			config true;
+		}
+
+		leaf TAC {
+			description "Indicates the Tracking Area Code";
+			type nrmtype3gpp:t_tAC;
+			mandatory false;
+			config true;
+		}
+	}
+
+	grouping gnbCellCuVsConfig{
+		description "Vendor specific Cell CU";
+
+		leaf id {
+			config "true";
+			description "";
+			type nrmtype3gpp:t_dn;
+		}
+
+		leaf duId {
+			description "Indicates DU ID to which this cell belong to in CU";
+			type uint64 {
+				range "1..68719476735";
+			}
+			mandatory false;
+			config true;
+		}
+
+		leaf nRpCI {
+			description "This holds the Physical Cell Identity (PCI) of the NR cell";
+			type uint16 {
+				range "0..1007";
+			}
+			mandatory false;
+			config true;
+		}
+
+        leaf isCellDesignatedPrimary{
+            description "It represents whether cell is designated primary or not. Applicable for NSA";
+            config "true";
+            mandatory "false";
+            type boolean;
+            default "false";
+        }
+
+		leaf-list encAlgo {
+			description "defines encryption algorithm";
+			type encryption-Algo;
+			max-elements 8;
+		}         
+
+		leaf-list intAlgo {
+			description "defines integrity algorithm";
+			type integrity-Algo;
+			max-elements 8;
+		}
+
+		leaf ueInactivityTimerSec{
+			description "UE Inactivity Timer in Seconds";
+			type ueInActivity;
+			mandatory false;
+			config true;
+		}         
+		container eutraConfig {
+			description "Contains information about eutra configuration";
+			list eutraNeighbourCell {
+				key "eutraCellIdentifier";
+				uses eutraNeighbourCell;
+				max-elements 16;
+			}
+
+			list eutraQoSConfig {
+				key configIndex; 
+				uses eutraQoSConfig;
+				max-elements 16;
+			}
+
+		}
+		container nrConfig {
+			description "Contains the configuration of new radio";
+			list NRNeighbourCell {
+				key "nrCellIdentifier";
+				uses NRNeighbourCell;
+				max-elements 16;
+			}
+
+			uses qosConfigInfo;
+
+			leaf-list siConfig {
+				type sibType;
+				max-elements 8;
+			} 
+
+			uses cellReselectionInfo;
+
+			list intraFreqNeighCells{
+				key "nRpCI";
+				max-elements 16;
+				uses intraFreqNeighCells;
+			}
+
+			list intraFreqBlackCells{
+				key "start";
+				max-elements 16;
+				uses intraFreqBlackCells;
+			}
+
+			uses gnbCellCuMeasVsConfig;
+		}
+
+        leaf ueCapabilityTriggerAfterSMCProc {
+            description "It represents whether to perform the ue capability procedure before of after AS security. Not applicable for NSA";
+            config "true";
+            mandatory "false";
+            type boolean;
+            default "true";
+        }
+	} //gnbCellCuVsConfig
+
+} //module

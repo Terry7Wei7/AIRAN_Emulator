@@ -1,0 +1,474 @@
+module reign-altran-o1-cm-multiran {
+  yang-version 1.1;
+  namespace "urn:reign-altran-o1-cm-multiran:1.0";
+  prefix reign-altran-o1-cm-multiran;
+
+  description
+    "O1 CM proprietary";
+
+  // ---- typedefs ----
+  typedef percentage {
+    type union {
+      type uint32 {
+        range "0..100";
+      }
+      type string {
+        pattern 'None';
+      }
+    }
+    description "Percentage in [0,100] or 'None' if not available.";
+  }
+
+  typedef hex2 {
+    type union {
+      type string {
+        pattern '[0-9A-Fa-f]{2}';
+      }
+      type string {
+        pattern 'None';
+      }
+    }
+    description "Exactly 2 hexadecimal digits (8-bit), or 'None' if not available.";
+  }
+
+  typedef hex6 {
+    type union {
+      type string {
+        pattern '[0-9A-Fa-f]{6}';
+      }
+      type string {
+        pattern 'None';
+      }
+    }
+    description "Exactly 6 hexadecimal digits (24-bit), or 'None' if not available.";
+  }
+
+  list multiran-cm {
+      key "ran-id";
+      leaf ran-id {
+        type string {
+          pattern 'ran[1-9][0-9]*';
+        }
+        description
+          "Indicates RAN id. Must be 'ran' followed by a positive integer (e.g., ran1, ran2, ..., or ran4).";
+      }
+
+      container ranParameters {
+        container SNSSAI {
+          leaf numberOfEntries {
+            type union {
+              type uint32 {
+                range "1..4";
+              }
+              type string {
+                pattern 'None';
+              }
+            }
+            description "Number of SNSSAI entries that are active (1..4).";
+          }
+
+          list SNSSAIEntry {
+            key "id";
+            max-elements 4;
+
+            leaf id {
+              type uint32 {
+                range "1..4";
+              }
+            }
+
+            leaf sliceSST {
+              type reign-altran-o1-cm-multiran:hex2;
+              description "8-bit value shown as 2-digit hex (e.g., '01').";
+            }
+
+            leaf sliceSD {
+              type reign-altran-o1-cm-multiran:hex6;
+              description "24-bit value shown as 6-digit hex (e.g., '000111').";
+            }
+
+            leaf percentageOfRBsShareInDl {
+              type reign-altran-o1-cm-multiran:percentage;
+              description "Percentage of RBs share in DL for each slice. Sum of all slices must equal 100";
+            }
+            leaf percentageOfRBsShareMaxInDl {
+              type reign-altran-o1-cm-multiran:percentage;
+              description "Maximum percentage of RBs share in DL for each slice. Must be >= PercentageofRBsShareInDl and <= 100";
+            }
+            leaf percentageOfRBsShareInUl {
+              type reign-altran-o1-cm-multiran:percentage;
+              description "Percentage of RBs share in UL for each slice. Sum of all slices must equal 100";
+            }
+            leaf percentageOfRBsShareMaxInUl {
+              type reign-altran-o1-cm-multiran:percentage;
+              description "Maximum percentage of RBs share in UL for each slice. Must be >= PercentageofRBsShareInUl and <= 100";
+            }
+          }
+        }
+        container cellParameters {
+          leaf numberOfCells {
+            type union {
+              type uint32 {
+                range "1..3";
+              }
+              type string {
+                pattern 'None';
+              }
+            }
+            description "Number of Cells that are avtive (1..3).";
+          }
+          list cell {
+            key "id";
+            max-elements 3;
+
+            leaf id {
+              type uint32 {
+                range "1..3";
+              }
+            }
+          }
+        }
+      }
+
+      container gNodeB_CU_Configuration {
+      }
+
+      container gNB_DU_Configuration {
+      }
+
+      container Proprietary_gNodeB_CU_Data_Model {
+        container gNodeBParams {
+          container stack_config {
+            container L3Params {
+              container F1AP {
+                container du_CommInfo {
+                  list NR-CGI {
+                    key id;
+                    leaf id {
+                        type string;
+                    }
+                    leaf CellIdentity {
+                      type string;
+                    }
+                    leaf PLMNID {
+                      type string;
+                    }
+                  }
+                }
+              }
+            }
+            container L2params {
+              container F1UParams {
+                list NRCGI {
+                  key id;
+                  leaf id {
+                      type string;
+                  }
+                  leaf Cell_Identity {
+                    type string;
+                  }
+                  leaf PLMN_ID {
+                    type string;
+                  }
+                }
+              }
+              container EGTPUParams {
+                list NRCGI {
+                  key id;
+                  leaf id {
+                      type string;
+                  }
+                  leaf Cell_Identity {
+                    type string;
+                  }
+                  leaf PLMN_ID {
+                    type string;
+                  }
+                }
+              }
+              container PDCPParams {
+                list NRCGI {
+                  key id;
+                  leaf id {
+                      type string;
+                  }
+                  leaf Cell_Identity {
+                    type string;
+                  }
+                  leaf PLMN_ID {
+                    type string;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      container Proprietary_gNodeB_DU_Data_Model {
+        container gNBDUParams {
+          container CbsdProvisioningParams {
+            leaf cbsdEnabled {
+              type string;
+              description
+                "1: enable, 0: disalbe";
+            }
+            leaf sasUrl {
+              type string;
+            }
+          }
+        }
+      }
+
+      container UserDefined_TR196_gNodeB_CU_Data_Model {
+        container InternetGatewayDevice {
+            container Services {
+              leaf FAPServiceNumberOfEntries {
+                type string;
+              }
+              list FAPService {
+                key id;
+                leaf id {
+                    type string;
+                }
+                container CellConfig {
+                  container LTE {
+                    container RAN {
+                      container Common {
+                        container PLMNListItem {
+                          leaf PLMNID {
+                            type string;
+                          }
+                        }
+                        leaf PLMNID {
+                          type string;
+                        }
+                        leaf CellIdentity {
+                          type string;
+                        }
+                      }
+                      container NeighborList {
+                        leaf maxCellingNB {
+                          type string;
+                        }
+                        list NR_Cell_info {
+                          key id;
+                          leaf id {
+                            type string;
+                          }
+                          leaf PLMNID {
+                            type string;
+                          }
+                          leaf NRPCI {
+                            type string;
+                          }
+                          leaf NRCellIdentity {
+                            type string;
+                          }
+                          leaf NR5GSTAC {
+                            type string;
+                          }
+                          leaf ConfiguredTAC {
+                            type string;
+                          }
+                          container MTC {
+                            container MeasTimingItem {
+                              leaf SSBFrequency {
+                                type string;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+        }
+      }
+
+      container UserDefined_TR196_gNodeB_DU_Data_Model {
+        container InternetGatewayDevice {
+          container Services {
+            leaf FAPServiceNumberOfEntries {
+              type string;
+            }
+            list FAPService {
+              key id;
+              leaf id {
+                  type string;
+              }
+              leaf FrequencySetting {
+                type enumeration {
+                  enum N79_48;
+                  enum N78_34;
+                  enum N78_37;
+                  enum N79_48_2;
+                  enum N78_34_2;
+                  enum N48_358;
+                  enum N48_363;
+                  enum N48_368;
+                  enum N77_38;
+                  enum N79_46;
+                  enum unknown;
+                }
+              }
+              container CBSDConfig {
+                container RegistrationParams {
+                  leaf UserId {
+                    type string;
+                  }
+                  leaf FccId {
+                    type string;
+                  }
+                  leaf CbsdSerialNumber {
+                    type string;
+                  }
+                }
+              }
+              container CellConfig {
+                container FIVEGNR {
+                  container RAN {
+                    container CommonInfo {
+                      container PLMNList {
+                        leaf PLMNID {
+                          type string;
+                        }
+                        container SNSSAIList {
+                          leaf Slice_SST {
+                            type string;
+                          }
+                          leaf Slice_SD {
+                            type string;
+                          }
+                        }
+                      }
+                      leaf CellIdentity {
+                        type string;
+                      }
+                      leaf NRPCI {
+                        type string;
+                      }
+                      leaf FIVEGSTAC {
+                        type string;
+                      }
+                      container NRModeInfo {
+                        leaf NRFreqBandDL {
+                          type string;
+                        }
+                        leaf NRTransmissionBwDL {
+                          type string;
+                        }
+                      }
+                    }
+                    container PhyParams {
+                      container PhyVendorSpecificParams {
+                        leaf SsbAbsoluteFreq {
+                          type string;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      container cbsd_configurations {
+        container cbsdConfigurationParams {
+          leaf cbsd_cpi_protectedHeader {
+            type string;
+          }
+          leaf cbsd_cpi_encodedCpiSignedData {
+            type string;
+          }
+          leaf cbsd_cpi_digitalSignatur {
+            type string;
+          }
+          leaf num_slave {
+            type string;
+          }
+          leaf System_Max_num_slave {
+            type string;
+          }
+          list cbsd_slave {
+              key CbsdSlaveId;
+              leaf CbsdSlaveId {
+                type string;
+              }
+              leaf CbsdSerialNumber {
+                type string;
+              }
+              leaf cbsd_slave_cpi_protectedHeader {
+                type string;
+              }
+              leaf cbsd_slave_cpi_encodedCpiSignedData {
+                type string;
+              }
+              leaf cbsd_slave_cpi_digitalSignatur {
+                type string;
+              }
+          }
+        }
+      }
+
+      container state_data {
+        config false;
+        container IP_info {
+            leaf BBU_IP {
+              type string;
+            }
+            leaf BBU_NETMASK {
+              type string;
+            }
+            leaf BBU_Gateway_IP {
+              type string;
+            }
+            leaf CU_CP_IP {
+              type string;
+            }
+            leaf CU_UP_IP {
+              type string;
+            }
+            leaf DU_IP {
+              type string;
+            }
+            leaf AMF_IP {
+              type string;
+            }
+        }
+        list cell_param {
+          key id;
+          leaf id {
+              type string;
+          }
+          container NCI {
+              leaf gNB_ID {
+                type string;
+              }
+              leaf cell_ID {
+                type string;
+              }
+          }
+          leaf nr_band {
+            type string;
+          }
+          leaf nr_mode {
+            type string;
+          }
+          leaf ul_arfcn {
+            type string;
+          }
+          leaf dl_arfcn {
+            type string;
+          }
+          leaf scs {
+            type string;
+          }
+        }
+      }
+  }
+}

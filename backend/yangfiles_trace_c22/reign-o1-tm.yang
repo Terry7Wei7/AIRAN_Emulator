@@ -1,0 +1,22 @@
+module reign-o1-tm {
+  yang-version 1.1;
+  namespace "urn:reign-o1-tm:1.0";
+  prefix reign-o1-tm;
+
+  import _3gpp-common-trace {
+    prefix trace3gpp;
+  }
+
+  description
+    "Reign O1 trace management";
+
+  list reign-tm {
+    key "ran-id";
+    leaf ran-id {
+      type string;
+      description
+        "indicate ran id";
+    }
+    uses trace3gpp:TraceSubtree;
+  }
+}

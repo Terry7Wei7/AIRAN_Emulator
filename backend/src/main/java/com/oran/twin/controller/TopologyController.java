@@ -3,6 +3,10 @@ package com.oran.twin.controller;
 import com.oran.twin.dto.*;
 import com.oran.twin.service.StrategyService;
 import com.oran.twin.service.TelemetryService;
+import com.oran.twin.service.GnbProvisioningEngineService;
+import com.oran.twin.service.SceneService;
+
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -13,9 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.oran.twin.dto.Topology;
 import com.oran.twin.service.SimulatorService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 
 import java.util.List;
 import java.util.Map;
@@ -182,23 +183,129 @@ class StrategyController {
     }
 }
 
-
 // ─────────────────────────────────────────────────────────────
-// 5. 拓樸設定&信號干擾
+// 拓樸設定、信號模擬與 vGNB 生態系部署 Controller
 // ─────────────────────────────────────────────────────────────
 
 @RestController
 @RequestMapping("/api/topology")
-@CrossOrigin(origins = "http://localhost:3000") // 允許前端 React 跨域呼叫
+@CrossOrigin(originPatterns = "*", allowCredentials = "true") // 允許前端跨域請求
 @RequiredArgsConstructor
 public class TopologyController {
-    private final SimulatorService simulatorService;
-    //@Autowired
-    //private SimulatorService simulatorService;
 
+    private final SimulatorService simulatorService;
+    private final com.oran.twin.service.PropagationSimulationService propagationSimulationService;
+    private final com.oran.twin.service.SionnaClient sionnaClient;
+
+    @GetMapping("/propagation/health")
+    public ResponseEntity<?> propagationHealth() { return ResponseEntity.ok(sionnaClient.health()); }
+    public record CoverageRequest(Topology topology,
+            @com.fasterxml.jackson.annotation.JsonProperty("cell_size_m") Double cellSize,
+            @com.fasterxml.jackson.annotation.JsonProperty("sample_height_m") Double height) {}
+
+    @PostMapping("/propagation/coverage")
+    public ResponseEntity<?> coverage(@RequestBody CoverageRequest request) {
+        double cellSize = request.cellSize() == null ? 2 : request.cellSize();
+        double height = request.height() == null ? 1.5 : request.height();
+        if (request.topology() == null || request.topology().getMeta() == null || request.topology().getMeta().getCarrier() == null
+                || !Double.isFinite(cellSize) || cellSize < .5 || cellSize > 20 || !Double.isFinite(height) || height < .1 || height > 100)
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid coverage parameters");
+        return ResponseEntity.ok(sionnaClient.coverage(request.topology(), cellSize, height, simulatorService.coverageRadioConfig(request.topology())));
+    }
+
+    public record InspectionRequest(Topology topology,
+            @com.fasterxml.jackson.annotation.JsonProperty("ue_id") String ueId) {}
+
+    @PostMapping("/propagation/inspect")
+    public ResponseEntity<?> inspect(@RequestBody InspectionRequest request) {
+        if (request.topology() == null || request.topology().getMeta() == null || request.topology().getMeta().getCarrier() == null
+            || request.ueId() == null || request.topology().getUeList() == null
+            || request.topology().getUeList().stream().noneMatch(ue -> request.ueId().equals(ue.getUeId()) && !Boolean.FALSE.equals(ue.getActive())))
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid selected UE");
+        return ResponseEntity.ok(sionnaClient.inspect(request.topology(), request.ueId(), simulatorService.coverageRadioConfig(request.topology())));
+    }
+
+    private final GnbProvisioningEngineService provisioningService;
+
+    /**
+     * 1. 觸發拓樸與信號干擾模擬
+     * API Endpoint: POST /api/v1/topology/simulate
+     */
     @PostMapping("/simulate")
-    public ResponseEntity<Topology> triggerSimulation(@RequestBody Topology currentTopology) {
-        Topology result = simulatorService.runSimulation(currentTopology);
+    public ResponseEntity<Topology> triggerSimulation(
+            //@RequestParam Long sceneId,
+            @RequestBody Topology currentTopology) {
+       // System.out.println("[Simulation] 開始執行 Scene ID=" + (sceneId));
+        Topology result = propagationSimulationService.simulate(currentTopology);
+        // 2. 從 saved_scenes DB 讀取該場景
+        // 3. 根據 rusJson 自動建立 / 更新 E2 Agent
+        //provisioningService.deployE2AgentsFromScene(sceneId);
+        //System.out.println(
+            //"[Simulation] Scene ID=" + sceneId
+            //+ " 模擬 + E2 Agent 部署完成"
+        //);
         return ResponseEntity.ok(result);
     }
+
+    /**
+     * 2. 部署 vGNB 生態系 (同步進行 DB 寫入與 K8s 資源建置)
+     * API Endpoint: POST /api/v1/topology/deploy
+     */
+    @PostMapping("/deploy")
+    public ResponseEntity<String> deployTopology(@RequestBody Topology topology) {
+        // 呼叫 Service：完成 DB 寫入與 K8s 部署
+        provisioningService.deployTopology(topology);
+        return ResponseEntity.ok("vGNB 生態系部署與拓撲資料持久化完成！");
+    }
+
 }
+
+// ─────────────────────────────────────────────────────────────
+// 6. O1 Agent / IRM 模組 (PM FTP 設定)
+// ─────────────────────────────────────────────────────────────
+@RestController
+@RequestMapping("/irm")
+@RequiredArgsConstructor
+class IrmController {
+
+    private final com.oran.twin.service.IrmService irmService;
+
+    /**
+     * POST /irm/updatePmFtpInfoByComp
+     * 設定與啟動 PM FTP 資料採集任務
+     */
+    @PostMapping("/updatePmFtpInfoByComp")
+    public ResponseEntity<Map<String, Object>> updatePmFtpInfoByComp(@RequestBody Map<String, Object> req) {
+        System.out.println(">>> 收到 O1 Agent PM FTP 設定: " + req);
+
+        // 1. 呼叫 IrmService 寫入 DB 並啟動背景任務
+        var savedConfig = irmService.saveOrUpdateFtpConfig(req);
+
+        // 2. 回傳成功狀態與持久化後的 DB 資料
+        return ResponseEntity.ok(Map.of(
+            "status", "success",
+            "message", "PM FTP Info updated and saved successfully",
+            "configId", savedConfig.getId(),
+            "data", req
+        ));
+    }
+}
+
+
+@RestController
+@RequestMapping("/api/test")
+class TestController {
+
+    private final GnbProvisioningEngineService provisioningService;
+
+    public TestController(GnbProvisioningEngineService provisioningService) {
+        this.provisioningService = provisioningService;
+    }
+
+    @PostMapping("/deploy")
+    public ResponseEntity<String> deploy(@RequestBody String topologyJson) {
+        provisioningService.deployTopologyFromJson(topologyJson);
+        return ResponseEntity.ok("Topology deployed");
+    }
+}
+

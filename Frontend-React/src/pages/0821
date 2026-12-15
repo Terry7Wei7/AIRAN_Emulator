@@ -1,0 +1,334 @@
+      {/* Main Layout */}
+      <div style={{ display: "flex", gap: 14 }}>
+
+        {/* Left: Scene Config */}
+        <div style={{ width: 300, flexShrink: 0 }}>
+          <div style={{ background: COLORS.card, borderRadius: 10, border: `1px solid ${COLORS.border}`, padding: 14 }}>
+            <Section title="場景管理">
+                <input 
+                  type="text" 
+                  placeholder="新增場景" 
+                  //value={sceneName}
+                  value={sceneName || ''} 
+                  onChange={(e) => setSceneName(e.target.value)}
+                  style={{
+                    flex: 1,
+                    background: COLORS.bg,
+                    border: `1px solid ${COLORS.border}`,
+                    borderRadius: 6,
+                    color: COLORS.text,
+                    padding: "8px 12px",
+                    fontSize: 13
+                  }}
+                />
+                <button 
+                  onClick={saveCurrentScene}
+                  disabled={!sceneName.trim()}
+                  style={{
+                    ...btnBase,
+                    background: COLORS.accent3,
+                    color: COLORS.bg,
+                    padding: "8px 16px",
+                    whiteSpace: "nowrap"
+                  }}
+                >
+                  💾 儲存
+                </button>
+                <button onClick={handleCreateScene}>
+
+                    ➕ 新增
+
+                </button>
+                <button
+                  disabled={!selectedSceneId}
+                  onClick={deleteScene}
+                >
+                  🗑 刪除
+                </button>
+              {/* value={scene.env}   value={selectedSceneName}*/}
+              <Field label="已儲存場景" value={selectedSceneId || ""}
+              
+                //onChange={v => {
+                  //setSelectedSceneName(v);
+                  // 檢查是不是使用者自己從後端/本地儲存的場景
+                  //console.log("savedScene =", savedScenes);
+                  //console.log("scene =", savedScenes.scene);
+                  //console.log("rus =", savedScenes.rus);
+                  //console.log("ues =", savedScenes.ues);
+                  //const found = savedScenes.find(s => s.name === v);
+                  //if (found) {
+                    //loadScene(found);
+                  //} else {
+                    //setScene(p => ({ ...p, env: v }));
+                  //}
+                //}}
+                //options={[
+                  //...savedScenes.map(s => ({ value: s.id   , label: `📁 ${s.name}` }))
+                //]} 
+                onChange={(id)=>{
+                  const target =
+                      savedScenes.find(
+                          s => String(s.id) === String(id)
+                      );
+
+                  if(target){
+                      loadScene(target);
+                  }
+                }}
+                options={[
+                    {
+                        value:"",
+                        label:"請選擇場景"
+                    },
+
+                    ...savedScenes.map(scene=>({
+                        value:scene.id,
+                        label:scene.name
+                    }))
+                ]}
+              />
+
+              <Field label="場域寬度(m)" type="number" value={scene.area_w}
+                onChange={v => setScene(p => ({ ...p, area_w: v }))}   />
+              <Field label="場域長度(m)" type="number" value={scene.area_h}
+                onChange={v => setScene(p => ({ ...p, area_h: v }))}   />
+
+              <hr style={{margin: "12px 0", borderColor: COLORS.border}} />
+              <div style={{color: COLORS.muted, fontSize:12, marginBottom:8}}>載波預設值</div>
+              {/* 1. 頻率與 SCS 下拉選單 */}
+              <Field 
+                label="頻率範圍 與 子載波間距 (SCS)" 
+                value={scene.freq_scs_config}
+                onChange={v => {
+                  // 當切換 FR / SCS 時，自動將頻寬重置為該配置下的第一個合法頻寬，避免破壞結構
+                  const firstLegalBw = THREEGPP_BW_MAP[v][0].value;
+                  setScene(p => ({ ...p, freq_scs_config: v, bandwidth: firstLegalBw }));
+                }}
+                options={freqScsOptions} 
+              />
+              {/* 2. 動態聯動的 3GPP 38.104 頻寬選單 (BW) */}
+              <Field 
+                label="通道頻寬 BW(j) - Bandwidth (3GPP 38.104)" 
+                value={scene.bandwidth}
+                onChange={v => setScene(p => ({ ...p, bandwidth: v }))}
+                options={THREEGPP_BW_MAP[scene.freq_scs_config] || []} 
+              />  
+              {/* 
+              <Field label="SCS 子載波間距" value={scene.scs_khz || 30}
+                onChange={v => setScene(p => ({ ...p, scs_khz: parseInt(v) }))}
+                options={[
+                  { value: 15, label: "15 kHz" },
+                  { value: 30, label: "30 kHz" },
+                  { value: 60, label: "60 kHz" },
+                ]} />
+              */}
+              <Field label="TDD Pattern" value={scene.tdd_pattern}
+                onChange={v => setScene(p => ({ ...p, tdd_pattern: v }))}
+                options={[
+                  { value: "DDDSU", label: "DDDSU" },
+                  { value: "DSUUU", label: "DSUUU" },
+                  { value: "DDDSUDDSUU", label: "DDDSUDDSUU" },
+                ]} />
+
+              <div style={{ display: "flex", gap: 8 }}>
+                <div style={{ flex: 1 }}>
+                  <Field label="DL MIMO 層數" value={scene.mimo_dl || 4}
+                    onChange={v => setScene(p => ({ ...p, mimo_dl: parseInt(v) }))}
+                    options={[
+                      { value: 2, label: "2x2" },
+                      { value: 4, label: "4x4" },
+                      { value: 8, label: "8x8" },
+                    ]} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <Field label="UL MIMO 層數" value={scene.mimo_ul || 2}
+                    onChange={v => setScene(p => ({ ...p, mimo_ul: parseInt(v) }))}
+                    options={[
+                      { value: 1, label: "1x1" },
+                      { value: 2, label: "2x2" },
+                      { value: 4, label: "4x4" },
+                    ]} />
+                </div>
+              </div>
+
+              <Field label="發射功率" type="number" value={scene.tx_power}
+                onChange={v => setScene(p => ({ ...p, tx_power: v }))} unit="dBm" min={0} max={50} />
+              {/* 🚀 新增：調變技術 下拉選單 */}
+              <Field label="調變技術 (Modulation)" value={scene.modulation}
+                onChange={v => setScene(p => ({ ...p, modulation: v }))}
+                options={modulationOptions} />
+              {/* 🚀 新增：動態連動顯示的 MCS Index 唯讀欄位 */}
+              <Field 
+                label="連動 MCS Index (3GPP TS 38.214)" 
+                value={peakRates.mcs} 
+                readOnly={true} 
+              />
+              {/* 🚀 新增：載波聚合數量 (J) 下拉選單 */}
+              <Field label="載波聚合數量 (Carrier Aggregation)" value={scene.ca_count}
+                onChange={v => setScene(p => ({ ...p, ca_count: parseInt(v) }))}
+                options={caOptions} />
+
+              {/* 🚀 新增：縮放因子 Scaling Factor (f) 下拉選單 */}
+              <Field label="縮放因子 (Scaling Factor f)" value={scene.scaling_factor}
+                onChange={v => setScene(p => ({ ...p, scaling_factor: parseFloat(v) }))}
+                options={scalingFactorOptions} />
+
+              {/* 🚀 新增：工作頻率 下拉選單 */}
+              <Field label="工作頻率 (Frequency)" value={scene.freq}
+                onChange={v => setScene(p => ({ ...p, freq: v }))}
+                options={freqOptions} />
+
+              {/* ⚡ 即時理論峰值速率看板（同步顯示 MCS 的實時影響） */}
+              <div style={{ marginTop: 14, padding: 12, background: COLORS.bg, border: `1px solid ${COLORS.accent}44`, borderRadius: 8 }}>
+                <div style={{ color: COLORS.accent, fontSize: 11, fontWeight: 600, marginBottom: 8, letterSpacing: "0.04em" }}>
+                  ⚡ 3GPP 理論峰值速率 (物理層極限)
+                </div>
+                <div style={{ fontSize: 10, color: COLORS.muted, marginBottom: 8, display: "flex", flexDirection: "column", gap: 3 }}>
+                  <div>當前資源分配: <span style={{ color: COLORS.text }}>{peakRates.currentPrb} PRB</span></div>
+                  {/* 🚀 看板新增 MCS 與光譜效率顯示 */}
+                  <div>當前鏈路策略: <span style={{ color: COLORS.warn }}>MCS Index {peakRates.mcs.split(" ")[0]}</span></div>
+                  <div>光譜傳輸效率: <span style={{ color: "#10b981" }}>{peakRates.efficiency} bits/symbol</span></div>
+                </div>
+                <hr style={{ borderColor: COLORS.border, margin: "6px 0" }} /> 
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                  <div style={{ fontSize: 12, color: COLORS.muted }}>Downlink (DL)</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{peakRates.dl} <span style={{ fontSize: 10, color: COLORS.muted }}>Mbps</span></div>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ fontSize: 12, color: COLORS.muted }}>Uplink (UL)</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{peakRates.ul} <span style={{ fontSize: 10, color: COLORS.muted }}>Mbps</span></div>
+                </div>
+              </div>
+            </Section>
+            <hr style={{ border: `1px solid ${COLORS.border}`, margin: "16px 0" }} />
+            <Section title="Scenario Management">
+              {/* 加入這個 Grid 容器來實現並排 */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 8px" }}>
+                <Field
+                  label="模擬時間"
+                  type="number"
+                  value={simulationTime}
+                  onChange={setSimulationTime}
+                  unit="sec"
+                />
+
+                <Field
+                  label="UE移動速度"
+                  type="number"
+                  value={mobilitySpeed}
+                  onChange={setMobilitySpeed}
+                  unit="m/s"
+                />
+
+                <Field
+                  label="A3 Offset"
+                  type="number"
+                  value={a3Offset}
+                  onChange={setA3Offset}
+                  unit="dB"
+                />
+
+                <Field
+                  label="TTT"
+                  type="number"
+                  value={timeToTrigger}
+                  onChange={setTimeToTrigger}
+                  unit="ms"
+                />
+              </div>
+            </Section>        
+            <Section title="UE Population Curve">
+
+              {ueTimeline.map((p, idx) => (
+
+                <div key={idx} style={{marginBottom:10}}>
+
+                  <div style={{
+                    color:COLORS.muted,
+                    fontSize:11
+                  }}>
+                    t={p.t}s
+                  </div>
+
+                  <input
+                    type="range"
+                    min="0"
+                    max="200"
+                    value={p.count}
+                    onChange={(e) => {
+
+                      const value = parseInt(e.target.value);
+
+                      setUeTimeline(prev =>
+                        prev.map((item, i) =>
+                          i === idx
+                            ? { ...item, count: value }
+                            : item
+                        )
+                      );
+
+                    }}
+                  />
+
+                  <span>
+                    {p.count} UE
+                  </span>
+
+                </div>
+
+              ))}
+
+            </Section>
+            <LineChart
+              width={260}
+              height={180}
+              data={ueTimeline}
+            >
+              <CartesianGrid strokeDasharray="3 3" />
+
+              <XAxis dataKey="t"/>
+
+              <YAxis/>
+
+              <Tooltip/>
+
+              <Line
+                type="monotone"
+                dataKey="count"
+              />
+            </LineChart>
+            {/* Add Buttons */}
+            <div style={{ display: "flex", gap: 6 }}>
+              <button onClick={() => setAddMode(addMode === "ru" ? null : "ru")} style={{
+                ...btnBase, flex: 1,
+                background: addMode === "ru" ? COLORS.ru : COLORS.card,
+                color: addMode === "ru" ? COLORS.bg : COLORS.ru,
+                border: `1px solid ${COLORS.ru}`,
+              }}>+ RU</button>
+              <button onClick={() => setAddMode(addMode === "ue" ? null : "ue")} style={{
+                ...btnBase, flex: 1,
+                background: addMode === "ue" ? COLORS.ue : COLORS.card,
+                color: addMode === "ue" ? COLORS.bg : COLORS.ue,
+                border: `1px solid ${COLORS.ue}`,
+              }}>+ UE</button>
+              <button onClick={() => setAddMode(addMode === "wall" ? null : "wall")} style={{
+                ...btnBase,
+                background: addMode === "wall" ? "#94a3b8" : COLORS.card,
+                color: addMode === "wall" ? COLORS.bg : "#94a3b8",
+                border: `1px solid #94a3b8`,
+              }}>✏️ 畫牆壁</button>
+              <button onClick={() => setWalls([])} style={{
+                ...btnBase,
+                background: COLORS.card,
+                color: "#ef4444",
+                border: `1px solid #ef4444`,
+              }}>🗑 清除牆壁</button>
+            </div>
+            {addMode && (
+              <div style={{ marginTop: 8, padding: 8, background: (addMode === "ru" ? COLORS.ru : addMode === "ue" ? COLORS.ue : "#94a3b8") + "15",
+                borderRadius: 6, fontSize: 11, color: addMode === "ru" ? COLORS.ru : addMode === "ue" ? COLORS.ue : "#94a3b8", textAlign: "center" }}>
+                {addMode === "wall" ? "拖曳滑鼠來繪製牆壁" : `點擊地圖放置 ${addMode === "ru" ? "RU" : "UE"}`}
+              </div>
+            )}
+          </div>
+        </div>

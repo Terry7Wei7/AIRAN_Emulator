@@ -67,9 +67,12 @@ public class TelemetryService {
     // ── 取得最新快照 KPI ──────────────────────────────────────
     @Transactional(readOnly = true)
     public KpiSummary getLatest() {
-        TelemetrySnapshot snap = repo.findTopByOrderBySnapshotTimeDesc()
-                .orElseThrow(() -> new RuntimeException("尚無資料，請先上傳 JSON"));
-        return parser.parse(snap.getRawJson());
+        //TelemetrySnapshot snap = repo.findTopByOrderBySnapshotTimeDesc()
+                //.orElseThrow(() -> new RuntimeException("尚無資料，請先上傳 JSON"));
+        //return parser.parse(snap.getRawJson());
+        return repo.findTopByOrderBySnapshotTimeDesc()
+                .map(snap -> parser.parse(snap.getRawJson()))
+                .orElse(null);
     }
 
     // ── 取得指定快照 KPI ──────────────────────────────────────

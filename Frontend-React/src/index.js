@@ -1,9 +1,12 @@
+import { installSessionFetch } from './auth/session';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-//import './index.css';
+import './index.css';
 import './App.js';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+
+installSessionFetch();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

@@ -1,0 +1,13 @@
+[Unit]
+Description=AIRAN O1 host port gateway
+
+[Service]
+Type=simple
+WorkingDirectory=/home/k200/terry/AIRAN_Emulator
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /home/k200/terry/AIRAN_Emulator/backend/o1-agent/expose.py --address 140.96.102.38
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

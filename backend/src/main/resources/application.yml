@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: "optional:file:${AIRAN_PRIVATE_CONFIG:${user.home}/terry/.airan-private/openai.properties}"
   application:
     name: oran-digital-twin
 
@@ -11,15 +13,19 @@ spring:
     # driver-class-name: org.postgresql.Driver
 
     # 開發：H2 in-memory
-    url: jdbc:h2:mem:orandb;MODE=PostgreSQL
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    #url: jdbc:h2:mem:orandb;MODE=PostgreSQL
+    #driver-class-name: org.h2.Driver
+    #username: sa
+    #password:
+    ##mysql:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/oran_twin_shared?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci
+    username: ${DB_USER:oran}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  #h2:
+    #console:
+      #enabled: true
+      #path: /h2-console
 
   jpa:
     hibernate:
@@ -28,7 +34,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.H2Dialect
+        dialect: org.hibernate.dialect.MySQLDialect
         # 生產改: org.hibernate.dialect.PostgreSQLDialect
 
   # ── File Upload ────────────────────────────────────────
@@ -41,17 +47,57 @@ spring:
 # ── App Config ─────────────────────────────────────────
 app:
   cors:
-    allowed-origins: http://localhost:3000   # React dev server
+    #allowed-origins: http://localhost:3000   # React dev server
+    allowed-origins: http://localhost:3000, http://192.168.122.75:3000, https://*.ngrok-free.app
+
   upload:
     max-history-days: 90
 
 # ── Server ─────────────────────────────────────────────
 server:
+  address: 0.0.0.0
   port: 8080
   servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
     context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 
 logging:
   level:
     com.oran.twin: DEBUG
     org.springframework.web.socket: INFO
+
+freemarker:
+    template-loader-path: classpath:/templates/
+    suffix: .ftl
+    charset: UTF-8
+    check-template-location: true
+# Radio Control: secrets are supplied by the backend environment only.
+radio-control:
+  host: ${RADIO_CONTROL_HOST:140.96.102.193}
+  port: ${RADIO_CONTROL_PORT:22}
+  username: ${RADIO_CONTROL_USERNAME:k200}
+  password: ${RADIO_CONTROL_PASSWORD:}
+  sudo-password: ${RADIO_CONTROL_SUDO_PASSWORD:}
+  known-hosts: ${RADIO_CONTROL_KNOWN_HOSTS:${user.home}/.ssh/known_hosts}
+  timeout-seconds: ${RADIO_CONTROL_TIMEOUT_SECONDS:30}
+
+  cell-id-field: ${RADIO_CONTROL_CELL_ID_FIELD:pci}
+
+# MQTT ingestion is independent of browser sessions. Credentials stay on the backend.
+# Default topic carries cell snapshots, not positions.
+digital-twin:
+  mqtt:
+    enabled: ${DT_MQTT_ENABLED:true}
+    uri: ${DT_MQTT_URI:tcp://140.96.104.130:1883}
+    topic: ${DT_MQTT_TOPIC:gnb/pm/cell}
+    username: ${DT_MQTT_USERNAME:}
+    password: ${DT_MQTT_PASSWORD:}
+    stale-seconds: ${DT_MQTT_STALE_SECONDS:40}

@@ -1,0 +1,213 @@
+﻿role,p,name,status,source,unit,note,indexOrigin
+cu,10001,RRC.ConnEstabAtt.sum,simulated,RRC.ConnEstabAtt.sum,count,,vendor sample
+cu,70001,RRC.ConnMean,simulated,RRC.ConnMean,count,,vendor sample
+cu,70002,RRC.ConnMax,simulated,RRC.ConnMax,count,,vendor sample
+cu,530002,OR.UESA.MaxRrcConnectedUes,simulated,RRC.ConnMax,count,,vendor sample
+cu,1000000,DRB.PdcpReordDelayUl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+cu,290010,DRB.PdcpSduVolumeDL_5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+cu,300010,DRB.PdcpSduVolumeUl_5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+cu,290522,gnb.DRB.SdapSduVolumeDL.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+cu,300522,gnb.DRB.SdapSduVolumeUl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+cu,2075172,CU_availability,simulated,Sys.CellAvail (device aggregate),percent (RU_availability: NCI to percent JSON),,vendor sample
+cu,10023,RRC.ConnEstabSucc.sum,simulated,RRC.ConnEstabSucc.sum,count,,vendor sample
+cu,9000000,RRC.ConnEstabAtt,simulated,RRC.ConnEstabAtt.sum,count,,AIRAN extension (not vendor-confirmed)
+cu,9000001,RRC.ConnEstabSucc,simulated,RRC.ConnEstabSucc.sum,count,,AIRAN extension (not vendor-confirmed)
+cu,9000002,DRB.EstabAtt.sum,simulated,DRB.EstabAtt.sum,count,,AIRAN extension (not vendor-confirmed)
+cu,9000003,DRB.EstabSucc.sum,simulated,DRB.EstabSucc.sum,count,,AIRAN extension (not vendor-confirmed)
+cu,180010,DRB.EstabAtt.5QI9,simulated,DRB.EstabAtt.9,count,Default traffic class is 5QI 9.,vendor sample
+cu,180267,DRB.EstabSucc.5QI9,simulated,DRB.EstabSucc.9,count,Default traffic class is 5QI 9.,vendor sample
+cu,180257,DRB.EstabAtt.5QI.sum,simulated,DRB.EstabAtt.sum,count,Default traffic class is 5QI 9.,vendor sample
+cu,180514,DRB.EstabSucc.5QI.sum,simulated,DRB.EstabSucc.sum,count,Default traffic class is 5QI 9.,vendor sample
+cu,9000004,PDCP.UEThpDl,simulated,PDCP.UEThpDl,kbps,,AIRAN extension (not vendor-confirmed)
+cu,9000005,PDCP.UEThpUl,simulated,PDCP.UEThpUl,kbps,,AIRAN extension (not vendor-confirmed)
+cu,110001,SM.PDUSessionSetupReq,unsupported,zero-filled: No PDU-session / S-NSSAI lifecycle model.,unverified,No PDU-session / S-NSSAI lifecycle model.,vendor sample
+cu,110002,SM.PDUSessionSetupSucc,unsupported,zero-filled: No PDU-session / S-NSSAI lifecycle model.,unverified,No PDU-session / S-NSSAI lifecycle model.,vendor sample
+cu,9000006,SM.PDUSessionSetupReq.01000111,unsupported,zero-filled: No PDU-session / S-NSSAI lifecycle model.,unverified,No PDU-session / S-NSSAI lifecycle model.,AIRAN extension (not vendor-confirmed)
+cu,9000007,SM.PDUSessionSetupSucc.01000111,unsupported,zero-filled: No PDU-session / S-NSSAI lifecycle model.,unverified,No PDU-session / S-NSSAI lifecycle model.,AIRAN extension (not vendor-confirmed)
+cu,11000001,SM.PDUSessionSetupReq.SNSSAI01000111,unsupported,zero-filled: No PDU-session / S-NSSAI lifecycle model.,unverified,No PDU-session / S-NSSAI lifecycle model.,AIRAN extension (not vendor-confirmed)
+cu,11032769,SM.PDUSessionSetupSucc.SNSSAI01000111,unsupported,zero-filled: No PDU-session / S-NSSAI lifecycle model.,unverified,No PDU-session / S-NSSAI lifecycle model.,AIRAN extension (not vendor-confirmed)
+cu,9000008,DRB.PacketLossRateUl,simulated,DRB.PacketLossRateUl,integer ppm,,AIRAN extension (not vendor-confirmed)
+cu,9000009,DRB.PacketLossRateUl.01000111,unsupported,zero-filled: No independent S-NSSAI packet statistics.,unverified,No independent S-NSSAI packet statistics.,AIRAN extension (not vendor-confirmed)
+cu,9000010,DRB.PdcpPacketDropRateDl,simulation-proxy,AIRAN.PacketLossDlPct,integer ppm,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,AIRAN extension (not vendor-confirmed)
+cu,9000011,DRB.PdcpPacketDropRateDl.01000111,unsupported,zero-filled: No independent S-NSSAI packet statistics.,unverified,No independent S-NSSAI packet statistics.,AIRAN extension (not vendor-confirmed)
+cu,310010,DRB.PdcpPacketLossRateUl.5QI9,simulation-proxy,DRB.PacketLossRateUl,integer ppm,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,vendor sample
+cu,310266,DRB.PdcpPacketDropRateDl.5QI9,simulation-proxy,AIRAN.PacketLossDlPct,integer ppm,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,vendor sample
+cu,20001,RRC.ReEstabAtt,simulated,RRC.ReEstabAtt,count,,vendor sample
+cu,9000012,RRC.ReEstabSuccWithUeContext,simulated,RRC.ReEstabSuccWithUeContext,count,,AIRAN extension (not vendor-confirmed)
+cu,9000013,RRC.ReEstabSuccWithoutUeContext,simulated,RRC.ReEstabSuccWithoutUeContext,count,,AIRAN extension (not vendor-confirmed)
+cu,20013,RRC.ReEstabSuccWithUeContext.sum,simulated,RRC.ReEstabSuccWithUeContext,count,,vendor sample
+cu,20017,RRC.ReEstabSuccWithoutUeContext.sum,simulated,RRC.ReEstabSuccWithoutUeContext.sum,count,,vendor sample
+cu,20016,RRC.ReEstabSuccWithUeContext.otherFailure,unsupported,zero-filled: No re-establishment cause classification.,unverified,No re-establishment cause classification.,vendor sample
+cu,9000014,Availability.Att,unsupported,zero-filled: No availability attempt/success procedure.,unverified,No availability attempt/success procedure.,AIRAN extension (not vendor-confirmed)
+cu,9000015,Availability.Succ,unsupported,zero-filled: No availability attempt/success procedure.,unverified,No availability attempt/success procedure.,AIRAN extension (not vendor-confirmed)
+cu,9000016,RRC.ConnEstabAtt.0,simulated,RRC.ConnEstabAtt.0,count,,AIRAN extension (not vendor-confirmed)
+cu,9000017,RRC.ConnEstabAtt.1,simulated,RRC.ConnEstabAtt.1,count,,AIRAN extension (not vendor-confirmed)
+cu,9000018,RRC.ConnEstabAtt.2,simulated,RRC.ConnEstabAtt.2,count,,AIRAN extension (not vendor-confirmed)
+cu,9000019,RRC.ConnEstabAtt.3,simulated,RRC.ConnEstabAtt.3,count,,AIRAN extension (not vendor-confirmed)
+cu,9000020,RRC.ConnEstabAtt.4,simulated,RRC.ConnEstabAtt.4,count,,AIRAN extension (not vendor-confirmed)
+cu,9000021,RRC.ConnEstabAtt.5,simulated,RRC.ConnEstabAtt.5,count,,AIRAN extension (not vendor-confirmed)
+cu,9000022,RRC.ConnEstabAtt.6,simulated,RRC.ConnEstabAtt.6,count,,AIRAN extension (not vendor-confirmed)
+cu,9000023,RRC.ConnEstabAtt.7,simulated,RRC.ConnEstabAtt.7,count,,AIRAN extension (not vendor-confirmed)
+cu,9000024,RRC.ConnEstabAtt.8,simulated,RRC.ConnEstabAtt.8,count,,AIRAN extension (not vendor-confirmed)
+cu,9000025,RRC.ConnEstabAtt.9,simulated,RRC.ConnEstabAtt.9,count,,AIRAN extension (not vendor-confirmed)
+cu,9000026,RRC.ConnEstabAtt.10,simulated,RRC.ConnEstabAtt.10,count,,AIRAN extension (not vendor-confirmed)
+cu,9000027,RRC.ConnEstabAtt.11,simulated,RRC.ConnEstabAtt.11,count,,AIRAN extension (not vendor-confirmed)
+cu,9000028,RRC.ConnEstabAtt.12,simulated,RRC.ConnEstabAtt.12,count,,AIRAN extension (not vendor-confirmed)
+cu,9000029,RRC.ConnEstabAtt.13,simulated,RRC.ConnEstabAtt.13,count,,AIRAN extension (not vendor-confirmed)
+cu,9000030,RRC.ConnEstabAtt.14,simulated,RRC.ConnEstabAtt.14,count,,AIRAN extension (not vendor-confirmed)
+cu,9000031,RRC.ConnEstabAtt.15,simulated,RRC.ConnEstabAtt.15,count,,AIRAN extension (not vendor-confirmed)
+cu,9000032,RRC.ConnEstabSucc.0,simulated,RRC.ConnEstabSucc.0,count,,AIRAN extension (not vendor-confirmed)
+cu,9000033,RRC.ConnEstabSucc.1,simulated,RRC.ConnEstabSucc.1,count,,AIRAN extension (not vendor-confirmed)
+cu,9000034,RRC.ConnEstabSucc.2,simulated,RRC.ConnEstabSucc.2,count,,AIRAN extension (not vendor-confirmed)
+cu,9000035,RRC.ConnEstabSucc.3,simulated,RRC.ConnEstabSucc.3,count,,AIRAN extension (not vendor-confirmed)
+cu,9000036,RRC.ConnEstabSucc.4,simulated,RRC.ConnEstabSucc.4,count,,AIRAN extension (not vendor-confirmed)
+cu,9000037,RRC.ConnEstabSucc.5,simulated,RRC.ConnEstabSucc.5,count,,AIRAN extension (not vendor-confirmed)
+cu,9000038,RRC.ConnEstabSucc.6,simulated,RRC.ConnEstabSucc.6,count,,AIRAN extension (not vendor-confirmed)
+cu,9000039,RRC.ConnEstabSucc.7,simulated,RRC.ConnEstabSucc.7,count,,AIRAN extension (not vendor-confirmed)
+cu,9000040,RRC.ConnEstabSucc.8,simulated,RRC.ConnEstabSucc.8,count,,AIRAN extension (not vendor-confirmed)
+cu,9000041,RRC.ConnEstabSucc.9,simulated,RRC.ConnEstabSucc.9,count,,AIRAN extension (not vendor-confirmed)
+cu,9000042,RRC.ConnEstabSucc.10,simulated,RRC.ConnEstabSucc.10,count,,AIRAN extension (not vendor-confirmed)
+cu,9000043,RRC.ConnEstabSucc.11,simulated,RRC.ConnEstabSucc.11,count,,AIRAN extension (not vendor-confirmed)
+cu,9000044,RRC.ConnEstabSucc.12,simulated,RRC.ConnEstabSucc.12,count,,AIRAN extension (not vendor-confirmed)
+cu,9000045,RRC.ConnEstabSucc.13,simulated,RRC.ConnEstabSucc.13,count,,AIRAN extension (not vendor-confirmed)
+cu,9000046,RRC.ConnEstabSucc.14,simulated,RRC.ConnEstabSucc.14,count,,AIRAN extension (not vendor-confirmed)
+cu,9000047,RRC.ConnEstabSucc.15,simulated,RRC.ConnEstabSucc.15,count,,AIRAN extension (not vendor-confirmed)
+cu,9000048,DRB.EstabAtt.1,simulated,DRB.EstabAtt.1,count,,AIRAN extension (not vendor-confirmed)
+cu,9000049,DRB.EstabAtt.2,simulated,DRB.EstabAtt.2,count,,AIRAN extension (not vendor-confirmed)
+cu,9000050,DRB.EstabAtt.3,simulated,DRB.EstabAtt.3,count,,AIRAN extension (not vendor-confirmed)
+cu,9000051,DRB.EstabAtt.4,simulated,DRB.EstabAtt.4,count,,AIRAN extension (not vendor-confirmed)
+cu,9000052,DRB.EstabAtt.5,simulated,DRB.EstabAtt.5,count,,AIRAN extension (not vendor-confirmed)
+cu,9000053,DRB.EstabAtt.6,simulated,DRB.EstabAtt.6,count,,AIRAN extension (not vendor-confirmed)
+cu,9000054,DRB.EstabAtt.7,simulated,DRB.EstabAtt.7,count,,AIRAN extension (not vendor-confirmed)
+cu,9000055,DRB.EstabAtt.8,simulated,DRB.EstabAtt.8,count,,AIRAN extension (not vendor-confirmed)
+cu,9000056,DRB.EstabAtt.9,simulated,DRB.EstabAtt.9,count,,AIRAN extension (not vendor-confirmed)
+cu,9000057,DRB.EstabSucc.1,simulated,DRB.EstabSucc.1,count,,AIRAN extension (not vendor-confirmed)
+cu,9000058,DRB.EstabSucc.2,simulated,DRB.EstabSucc.2,count,,AIRAN extension (not vendor-confirmed)
+cu,9000059,DRB.EstabSucc.3,simulated,DRB.EstabSucc.3,count,,AIRAN extension (not vendor-confirmed)
+cu,9000060,DRB.EstabSucc.4,simulated,DRB.EstabSucc.4,count,,AIRAN extension (not vendor-confirmed)
+cu,9000061,DRB.EstabSucc.5,simulated,DRB.EstabSucc.5,count,,AIRAN extension (not vendor-confirmed)
+cu,9000062,DRB.EstabSucc.6,simulated,DRB.EstabSucc.6,count,,AIRAN extension (not vendor-confirmed)
+cu,9000063,DRB.EstabSucc.7,simulated,DRB.EstabSucc.7,count,,AIRAN extension (not vendor-confirmed)
+cu,9000064,DRB.EstabSucc.8,simulated,DRB.EstabSucc.8,count,,AIRAN extension (not vendor-confirmed)
+cu,9000065,DRB.EstabSucc.9,simulated,DRB.EstabSucc.9,count,,AIRAN extension (not vendor-confirmed)
+cu,500001,MM.HoExeIntraReq,simulated,MM.HoExeIntraReq,count,,vendor sample
+cu,500002,MM.HoExeIntraSucc,simulated,MM.HoExeIntraSucc,count,,vendor sample
+cu,9000066,MM.HoExeInterReq,simulated,MM.HoExeInterReq,count,,AIRAN extension (not vendor-confirmed)
+cu,9000067,MM.HoExeInterSucc,simulated,MM.HoExeInterSucc,count,,AIRAN extension (not vendor-confirmed)
+cu,9000068,HO.PrepAtt,unsupported,zero-filled: No handover preparation / resource-allocation procedure model.,unverified,No handover preparation / resource-allocation procedure model.,AIRAN extension (not vendor-confirmed)
+cu,9000069,HO.PrepSucc,unsupported,zero-filled: No handover preparation / resource-allocation procedure model.,unverified,No handover preparation / resource-allocation procedure model.,AIRAN extension (not vendor-confirmed)
+cu,9000070,HoPrepInterAtt,unsupported,zero-filled: No handover preparation / resource-allocation procedure model.,unverified,No handover preparation / resource-allocation procedure model.,AIRAN extension (not vendor-confirmed)
+cu,9000071,HoPrepInterSucc,unsupported,zero-filled: No handover preparation / resource-allocation procedure model.,unverified,No handover preparation / resource-allocation procedure model.,AIRAN extension (not vendor-confirmed)
+cu,9000072,HoResAlloInterAtt,unsupported,zero-filled: No handover preparation / resource-allocation procedure model.,unverified,No handover preparation / resource-allocation procedure model.,AIRAN extension (not vendor-confirmed)
+cu,9000073,HoResAlloInterSucc,unsupported,zero-filled: No handover preparation / resource-allocation procedure model.,unverified,No handover preparation / resource-allocation procedure model.,AIRAN extension (not vendor-confirmed)
+cu,9000074,DRB.F1uPdcpSduVolumeDl,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000075,DRB.F1uPdcpSduVolumeDl.1,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000076,DRB.F1uPdcpSduVolumeDl.2,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000077,DRB.F1uPdcpSduVolumeDl.3,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000078,DRB.F1uPdcpSduVolumeDl.4,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000079,DRB.F1uPdcpSduVolumeDl.5,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000080,DRB.F1uPdcpSduVolumeDl.6,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000081,DRB.F1uPdcpSduVolumeDl.7,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000082,DRB.F1uPdcpSduVolumeDl.8,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000083,DRB.F1uPdcpSduVolumeDl.9,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000084,DRB.F1uPdcpSduVolumeUl,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000085,DRB.F1uPdcpSduVolumeUl.1,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000086,DRB.F1uPdcpSduVolumeUl.2,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000087,DRB.F1uPdcpSduVolumeUl.3,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000088,DRB.F1uPdcpSduVolumeUl.4,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000089,DRB.F1uPdcpSduVolumeUl.5,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000090,DRB.F1uPdcpSduVolumeUl.6,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000091,DRB.F1uPdcpSduVolumeUl.7,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000092,DRB.F1uPdcpSduVolumeUl.8,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+cu,9000093,DRB.F1uPdcpSduVolumeUl.9,unsupported,zero-filled: No F1-U interface / bearer volume model.,unverified,No F1-U interface / bearer volume model.,AIRAN extension (not vendor-confirmed)
+du,3140002,RRU.PrbTotUlDist.Bin0,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3240900,DRB.UEThpUlDist5QI9.Bin1,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3240901,DRB.UEThpUlDist5QI9.Bin2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3200041,DRB.RlcSduLatencyDlDist.5QI9.Bin0,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3200042,DRB.RlcSduLatencyDlDist.5QI9.Bin1,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3130002,RRU.PrbTotDlDist.Bin0,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3210001,DRB.AirIfDelayDistDl.5QI1.Bin0,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3020028,CARR.WBCQIDist.BinCQI11.BinTable2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3020029,CARR.WBCQIDist.BinCQI12.BinTable2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3230900,DRB.UEThpDlDist5QI9.Bin1,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3230901,DRB.UEThpDlDist5QI9.Bin2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3230514,DRB.UEThpDl.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3230522,DRB.UEThpDl.5QI9,simulated,DRB.UEThpDl,kbps,Default traffic class is 5QI 9.,vendor sample
+du,3240514,DRB.UEThpUl.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3240522,DRB.UEThpUl.5QI9,simulated,DRB.UEThpUl,kbps,Default traffic class is 5QI 9.,vendor sample
+du,3130001,RRU.PrbTotDl,simulated,RRU.PrbTotDl,percent,,vendor sample
+du,3130012,RRU.PrbUsedDl,simulated,RRU.PrbUsedDl,PRB,,vendor sample
+du,3130013,RRU.PrbAvailDl,simulated,RRU.PrbAvailDl,PRB,,vendor sample
+du,3140001,RRU.PrbTotUl,simulated,RRU.PrbTotUl,percent,,vendor sample
+du,3140012,RRU.PrbUsedUl,simulated,RRU.PrbUsedUl,PRB,,vendor sample
+du,3140013,RRU.PrbAvailUl,simulated,RRU.PrbAvailUl,PRB,,vendor sample
+du,3090001,TB.TotNbrDlInitial,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090003,TB.TotNbrDlInitial.16Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090006,TB.IntialErrNbrDl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090008,TB.IntialErrNbrDl.16Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090009,TB.IntialErrNbrDl.64Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090010,TB.IntialErrNbrDl.256Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090011,TB.TotNbrDl.Tot,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090012,TB.TotNbrDl.1,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090013,TB.TotNbrDl.2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090016,TB.ErrTotalNbrDl.Tot,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3090018,TB.ErrTotalNbrDl.2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110001,TB.TotNbrUlInit,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110004,TB.TotNbrUlInit.64Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110006,TB.ErrNbrUlInitial,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110008,TB.ErrNbrUlInitial.16Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110009,TB.ErrNbrUlInitial.64Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110010,TB.ErrNbrUlInitial.256Qam,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110011,TB.TotNbrUl.Tot,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110013,TB.TotNbrUl.2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110016,TB.ErrTotalNbrUl.Tot,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3110018,TB.ErrTotalNbrUl.2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3230009,DRB.ThpVolDl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3230265,DRB.ThpTimeDl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3240009,DRB.ThpVolUl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3240265,DRB.ThpTimeUl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3020050,wbCqiDist.AvgTable2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3020053,wbCqiDist.MaxTable2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3020056,wbCqiDist.MinTable2,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3250001,gnb.DRB.MeanActiveUeDl.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3250009,gnb.DRB.MeanActiveUeDl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3260001,gnb.DRB.MeanActiveUeUl.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3260009,gnb.DRB.MeanActiveUeUl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3250033,gnb.DRB.MaxActiveUeDl.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3250041,gnb.DRB.MaxActiveUeDl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3260033,gnb.DRB.MaxActiveUeUl.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3260041,gnb.DRB.MaxActiveUeUl.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3230780,DRB.UEUnresVolDl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3240780,DRB.UEUnresVolUl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3200189,DRB.RlcSduLatencyDlAvg.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3210181,DRB.AirIfDelayDlAvg.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3210189,DRB.AirIfDelayDlAvg.5QI9,simulation-proxy,AIRAN.DelayDlMs,ms,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,vendor sample
+du,3210949,DRB.AirIfDelayUlAvg.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3210957,DRB.AirIfDelayUlAvg.5QI9,simulation-proxy,AIRAN.DelayUlMs,ms,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,vendor sample
+du,3370001,DRB.ThpVolDl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3370002,DRB.ThpVolUl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3235001,DRB.UEThpDlMax.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3235009,DRB.UEThpDlMax.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3245001,DRB.UEThpUlMax.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3245009,DRB.UEThpUlMax.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3135001,RRU.MaxPrbUsedDl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3145001,RRU.MaxPrbUsedUl,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3275001,gnb.UlSinr.Avg,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3275002,gnb.UlSinr.Min,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3275003,gnb.UlSinr.Max,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,2075001,gnb.PEE.CellAvailPer,simulated,Sys.CellAvail,percent,,vendor sample
+du,3205301,DRB.RlcDelayUlAvg.5QI1,unsupported,zero-filled: No independently simulated 5QI 1 traffic.,unverified,No independently simulated 5QI 1 traffic.,vendor sample
+du,3205309,DRB.RlcDelayUlAvg.5QI9,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3055137,CARR.PDSCHMCSDist.BinRank1.BinTable2.BinMCS8,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3055233,CARR.PDSCHMCSDist.BinRank2.BinTable2.BinMCS8,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,3065220,CARR.PUSCHMCSDist.BinRank2.BinTable1.BinMCS27,unsupported,zero-filled: Unsupported or unit-unverified metric.,unverified,Unsupported or unit-unverified metric.,vendor sample
+du,2075173,DU_availability,simulated,Sys.CellAvail (device aggregate),percent (RU_availability: NCI to percent JSON),,vendor sample
+du,2075174,RU_availability,simulated,Sys.CellAvail (device aggregate),percent (RU_availability: NCI to percent JSON),,vendor sample
+du,2075166,PEE.AvgPower,unsupported,zero-filled: No hardware power / temperature model.,unverified,No hardware power / temperature model.,vendor sample
+du,2075167,PEE.MinPower,unsupported,zero-filled: No hardware power / temperature model.,unverified,No hardware power / temperature model.,vendor sample
+du,2075168,PEE.MaxPower,unsupported,zero-filled: No hardware power / temperature model.,unverified,No hardware power / temperature model.,vendor sample
+du,2075169,PEE.AvgTemperature,unsupported,zero-filled: No hardware power / temperature model.,unverified,No hardware power / temperature model.,vendor sample
+du,2075170,PEE.MinTemperature,unsupported,zero-filled: No hardware power / temperature model.,unverified,No hardware power / temperature model.,vendor sample
+du,2075171,PEE.MaxTemperature,unsupported,zero-filled: No hardware power / temperature model.,unverified,No hardware power / temperature model.,vendor sample
+du,9000094,DRB.AirIfDelayDl,simulation-proxy,AIRAN.DelayDlMs,ms,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,AIRAN extension (not vendor-confirmed)
+du,9000095,DRB.AirIfDelayUl,simulation-proxy,AIRAN.DelayUlMs,ms,FIFO end-to-end delay / total queue loss proxy; no separate air-interface or PDCP layer.,AIRAN extension (not vendor-confirmed)

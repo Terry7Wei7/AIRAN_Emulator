@@ -1,0 +1,12 @@
+FROM airan-o1-agent:v11-sftp-push AS native
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev libpcre2-dev && rm -rf /var/lib/apt/lists/*
+COPY netconf/oper_provider.c /tmp/oper_provider.c
+RUN cc -Wall -Wextra -Werror -O2 /tmp/oper_provider.c -o /usr/local/bin/airan-oper-provider -I/usr/local/include -L/usr/local/lib -lsysrepo -lyang
+FROM airan-o1-agent:v11-sftp-push
+COPY --from=native /usr/local/bin/airan-oper-provider /usr/local/bin/airan-oper-provider
+COPY oran_pm.py pm.py sftp_delivery.py /app/
+COPY netconf/launcher.py netconf/airan-oran-pm.yang /app/netconf/
+COPY netconf/oran-pm/ /app/netconf/oran-pm/
+RUN yanglint -p /app/netconf/oran-pm /app/netconf/oran-pm/o-ran-performance-management.yang /app/netconf/airan-oran-pm.yang
+
+COPY pegatron.py pegatron-counters.json /app/

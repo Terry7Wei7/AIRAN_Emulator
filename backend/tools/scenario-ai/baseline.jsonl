@@ -1,0 +1,8 @@
+{"id":"peak","prompt":"模擬 5 分鐘。開始 10 個自動 UE，第 1 分鐘增至 30 個；在 RU 區域隨機步行，時速 3 公里，每個 UE 下行 25、上行 5 Mbps。","expected":{"duration":300,"mode":"random","speed":3,"dlDemand":25,"ulDemand":5,"timeline":[{"t":0,"count":10},{"t":60,"count":30}]}}
+{"id":"increment","prompt":"模擬 3 分鐘，起始有 35 個自動 UE，到第 2 分鐘再增加 20 個，其餘時間維持當時人數。","expected":{"duration":180,"timeline":[{"t":0,"count":35},{"t":120,"count":55}]}}
+{"id":"set-count","prompt":"模擬 4 分鐘。初始 5 個 UE，2 分鐘時增加到 20 個，第 3 分鐘清空所有自動 UE。","expected":{"duration":240,"timeline":[{"t":0,"count":5},{"t":120,"count":20},{"t":180,"count":0}]}}
+{"id":"handover","prompt":"模擬 90 秒，12 個固定位置的 UE。A3 設 5.5 dB，TTT 設為 0.32 秒。","expected":{"duration":90,"mode":"static","a3Offset":5.5,"timeToTrigger":320,"timeline":[{"t":0,"count":12}]}}
+{"id":"empty-start","prompt":"一開始沒有自動 UE，30 秒時進入 24 個，第 45 秒再進入 12 個，到 1 分鐘結束。","expected":{"duration":60,"timeline":[{"t":0,"count":0},{"t":30,"count":24},{"t":45,"count":36}]}}
+{"id":"route","prompt":"模擬 100 秒，從開始就有 3 個 UE，時速 6 km/h，沿名為東向的路線移動。路線依序經過正規化座標 (0.1, 0.5) 和 (0.9, 0.5)，只有這一條路線。","expected":{"duration":100,"mode":"route","speed":6,"timeline":[{"t":0,"count":3}],"routes":[{"name":"東向","points":[{"x":0.1,"y":0.5},{"x":0.9,"y":0.5}]}]}}
+{"id":"traffic-units","prompt":"跑 120 秒，共 20 個自動 UE。每個 UE 下行 1500 kbps，上行 250 kbps。這裡 1000 kbps 算作 1 Mbps。","expected":{"duration":120,"dlDemand":1.5,"ulDemand":0.25,"timeline":[{"t":0,"count":20}]}}
+{"id":"per-ue","prompt":"跑兩分鐘，共 10 個自動 UE，總下行 200 Mbps、總上行 50 Mbps，平均分配給每個 UE。","expected":{"duration":120,"dlDemand":20,"ulDemand":5,"timeline":[{"t":0,"count":10}]}}

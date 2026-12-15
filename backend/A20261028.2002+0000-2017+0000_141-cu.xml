@@ -1,0 +1,46 @@
+<measDataFile xmlns="www.radisys.com/5G/CUmeasData">
+	<fileHeader fileformatversion="3GPP 28.532 V16.3.0 (2020-03)" vendorName="" dnPrefix="0">
+		<fileSender senderName="RSYS" senderType="NF performance data reporting service producer"></fileSender>
+		<measData beginTime="2026-10-28T20:02:30+00:00"></measData>
+	</fileHeader>
+	<measData>
+		<measuredEntity userLabel="" localDn="0" swVersion=""></measuredEntity>
+		<measInfo>
+			<job>0</job>
+			<granPeriod duration="PT900S" endTime="2026-10-28T20:17:30+00:00"></granPeriod>
+			<repPeriod duration=""></repPeriod>
+			<measType p="10001">RRC.ConnEstabAtt.sum</measType>
+			<measType p="70001">RRC.ConnMean</measType>
+			<measType p="70002">RRC.ConnMax</measType>
+			<measType p="530002">OR.UESA.MaxRrcConnectedUes</measType>
+			<measType p="1000000">DRB.PdcpReordDelayUl</measType>
+			<measType p="290010">DRB.PdcpSduVolumeDL_5QI9</measType>
+			<measType p="300010">DRB.PdcpSduVolumeUl_5QI9</measType>
+			<measType p="290522">gnb.DRB.SdapSduVolumeDL.5QI9</measType>
+			<measType p="300522">gnb.DRB.SdapSduVolumeUl.5QI9</measType>
+			<measType p="2075172">CU_availability</measType>
+			<measValue measObjLdn="ManagedElement=Pegatron, NRCellCU=999F6600002310145">
+				<r p="10001">0</r>
+				<r p="70001">1</r>
+				<r p="70002">1</r>
+				<r p="530002">1</r>
+				<r p="1000000">5</r>
+			</measValue>
+			<measValue measObjLdn="ManagedElement=Pegatron, NRCellCU=999F6600002310146">
+				<r p="10001">0</r>
+			</measValue>
+			<measValue measObjLdn="ManagedElement=Pegatron, GNBCUUPFunction=141">
+				<r p="290010">152</r>
+				<r p="290522">152</r>
+				<r p="300010">154</r>
+				<r p="300522">154</r>
+			</measValue>
+			<measValue measObjLdn="du">
+				<measType p="2075172">100</measType>
+			</measValue>
+		</measInfo>
+	</measData>
+	<fileFooter>
+		<measData endTime="2026-10-28T20:17:30+00:00"></measData>
+	</fileFooter>
+</measDataFile>

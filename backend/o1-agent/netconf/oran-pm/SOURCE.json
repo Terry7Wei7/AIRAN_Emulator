@@ -1,0 +1,20 @@
+{
+  "source": "backend/yangfiles_trace_c22",
+  "module": "o-ran-performance-management",
+  "revision": "2020-04-17",
+  "sha256": {
+    "o-ran-performance-management.yang": "93a0ac6c50cc9ca37c24776c714b02a4e02519d8419125a5b9001ecc6773b067",
+    "iana-hardware.yang": "790ea3489e7c099c30a06efbef806dfa8483d61db1b8b41489f8cba355cdf897",
+    "o-ran-file-management.yang": "086542ea680d26c47b7d6d7dd7be0c99904f95a600abb39df0df330d6a74fe62",
+    "ietf-crypto-types.yang": "a254a1ed0ec8ee37217dfe7c7f4e017fdb80029fc3f7d4fcac6431630bded25e",
+    "ietf-netconf-acm.yang": "81ad943ef9170b93a0dbbbe95ebf11307814a93101acebdc363f440b79eac98b",
+    "ietf-yang-types.yang": "5e11d109ab38e2a68f51163e4eb4c501e5453b00811a0dbce6404bbe4c890785",
+    "o-ran-processing-element.yang": "3038272208c62631ec825c411c20614005c0d4653901177fd60e2706ba8198c8",
+    "o-ran-interfaces.yang": "acec09c06f87998bdfb3f2be6cb2780b74b90015482e9fcd7d60d0e471800ffb",
+    "ietf-hardware.yang": "3c27f4f153ad5e0f5554fb2dc937cff2fa24f203b732bdfb8dba0c6995f7c37a",
+    "ietf-inet-types.yang": "f1e19fd14eb0345757afce850b5b91c2923a1560b9baec89f5cd1847e3e449b3",
+    "ietf-ip.yang": "91546e6a54d0cce9dcc7fb3291bab5d13e2a587c6c100c63a5264602422eaaa5",
+    "ietf-interfaces.yang": "65e58e79b98dc76d82eea482bbe0de791e3fe97d96bb539fae0d9e466268966f",
+    "iana-if-type.yang": "32512ea1480f4c3f6b815c2b8354a206f70ad4dbdfd35658cb17c8f142c74fbb"
+  }
+}

@@ -1,0 +1,57 @@
+submodule _3gpp_nr_nrm_nrbwp {
+		yang-version 1.1;
+
+		belongs-to _3gpp_nr_nrm { prefix ngnrm; }
+
+		import _3gpp_common_managed_function { prefix mf3gpp; }
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO ";
+
+                contact
+                      " Author: Balaji Shankaran
+                      <mailto:balaji.shankaran@radisys.com>";
+
+		description "BWP";
+
+		revision 2022-03-11 {
+				description "ITRI special revision";
+		}
+
+		revision 2018-09-28 {
+				description "Initial revision";
+		}
+
+		grouping BWP {
+				description "";
+				uses mf3gpp:ManagedFunction;
+
+				leaf bwpContext {
+						config "true";
+						type nrmtype3gpp:bwpContext;
+				}
+				leaf isInitialBwp {
+						//config "false";
+						config "true";
+						description "";
+						type nrmtype3gpp:isInitialBwp;
+				}
+				leaf subCarrierSpacing {
+						config "true";
+						type uint32;
+				}
+				leaf cyclicPrefix {
+						config "true";
+						type nrmtype3gpp:t_cyclicPrefix;
+				}
+				leaf startRB {
+						config "true";
+						type uint32;
+				}
+				leaf numberOfRBs {
+						config "true";
+						type uint32;
+				}
+		}    
+}

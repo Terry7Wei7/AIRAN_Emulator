@@ -21,20 +21,23 @@ import java.util.concurrent.Executor;
 @EnableAsync
 public class AppConfig implements WebMvcConfigurer {
 
-    @Value("${app.cors.allowed-origins:http://localhost:3000}")
-    private String allowedOrigins;
+    //@Value("${app.cors.allowed-origins:http://localhost:3000}")
+    //private String allowedOrigins;
 
     // ── CORS（開發用，讓 React :3000 打 Spring :8080）─────────
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/api/**")
-                .allowedOrigins(allowedOrigins.split(","))
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        //registry.addMapping("/api/**")
+        registry.addMapping("/**")
+                .allowedOriginPatterns("*") // 改用 allowedOriginPatterns，可相容 ngrok 且支援 allowCredentials(true)
+                //.allowedOrigins(allowedOrigins.split(","))
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);
 
         registry.addMapping("/ws/**")
-                .allowedOrigins(allowedOrigins.split(","))
+                .allowedOriginPatterns("*")
+                //.allowedOrigins(allowedOrigins.split(","))
                 .allowedMethods("GET", "POST");
     }
 

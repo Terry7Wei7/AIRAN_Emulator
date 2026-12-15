@@ -1,0 +1,6 @@
+# Fast upgrade for a cluster that already has the working NETCONF/Rel-17 image.
+# Fresh installations should build netconf/Dockerfile instead.
+FROM airan-o1-agent:v6-pm-login
+COPY agent.py pm.py pm_phase_one.py pm_phase_two.py pm_jobs.py validate_jobs.py pmcounter.csv /app/
+COPY netconf/launcher.py /app/netconf/launcher.py
+RUN PYTHONPATH=/app python /app/netconf/validate_pm.py

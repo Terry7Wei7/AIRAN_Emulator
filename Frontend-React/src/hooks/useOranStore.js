@@ -11,7 +11,12 @@ const useOranStore = create((set) => ({
   deployRecordId: null,
   simAfter: null,
   simScore: null,
+  sceneId: null,
+  runtime: null,
+  setSceneId: (sceneId) => set({ sceneId }),
 
+  setRuntime: (runtime) => set({ runtime }),
+  
   setKpi: (kpi) => set({ kpi }),
 
   setSnapshotId: (id) => set({ snapshotId: id }),

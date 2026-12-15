@@ -1,20 +1,8 @@
 // src/hooks/useWebSocket.js
-//
-// 使用 STOMP over SockJS 連接 Spring Boot WebSocket
-//
-// 安裝依賴：
-//   npm install @stomp/stompjs sockjs-client
-//
-// Spring Boot 後端設定對應：
-//   endpoint  : /ws          (WebSocketConfig.registerStompEndpoints)
-//   subscribe : /topic/kpi   → onKpiUpdate
-//              /topic/alert  → onAlert
-//              /topic/deploy → onDeployLog / onDeployDone
-//              /topic/ru-update → onRuUpdate
 
 import { useEffect, useRef } from 'react';
 import { Client } from '@stomp/stompjs';
-import SockJS from 'sockjs-client';
+import { createBackendSocket } from '../api/socket';
 
 export function useWebSocket({
   onKpiUpdate,
@@ -26,106 +14,228 @@ export function useWebSocket({
   const clientRef = useRef(null);
 
   useEffect(() => {
-    // ── 建立 STOMP Client ───────────────────────────────────
+
+    // ======================================================
+    // WebSocket URL
+    //
+    // Local:
+    //   REACT_APP_API_URL=http://localhost:8080
+    //   → http://localhost:8080/ws
+    //
+    // ngrok / production:
+    //   → https://xxxxx.ngrok-free.app/ws
+    // ======================================================
+
+    const apiUrl =
+      process.env.REACT_APP_API_URL?.replace(/\/$/, '');
+
+    const wsUrl = apiUrl
+      ? `${apiUrl}/ws`
+      : `${window.location.origin}/ws`;
+
+    console.log('🔌 SockJS URL:', wsUrl);
+
+    // ======================================================
+    // STOMP Client
+    // ======================================================
+
     const client = new Client({
 
-      // SockJS 作為 WebSocket 的 fallback transport
-      // 對應後端 .withSockJS()
-      webSocketFactory: () =>
-        new SockJS(
-          `${process.env.REACT_APP_API_URL || 'http://localhost:8080'}/ws`
-        ),
+      webSocketFactory: () => {
+        return createBackendSocket();
+      },
 
-      // 重連設定
+      // 3 秒後自動重連
       reconnectDelay: 3000,
 
-      // 連線成功後訂閱各頻道
+      // ====================================================
+      // Connection success
+      // ====================================================
+
       onConnect: () => {
         console.log('✅ STOMP 已連接');
 
-        // /topic/kpi → KPI_UPDATE
+        // KPI_UPDATE
         client.subscribe('/topic/kpi', (frame) => {
           try {
             const msg = JSON.parse(frame.body);
+
             console.log('📡 KPI 更新:', msg);
-            onKpiUpdate?.(msg.payload ?? msg);
+
+            onKpiUpdate?.(
+              msg.payload ?? msg
+            );
+
           } catch (e) {
-            console.warn('kpi parse error', e);
+            console.warn(
+              'kpi parse error',
+              e
+            );
           }
         });
 
-        // /topic/alert → ALERT
+        // ALERT
         client.subscribe('/topic/alert', (frame) => {
           try {
             const msg = JSON.parse(frame.body);
+
             console.log('⚠️ Alert:', msg);
-            onAlert?.(msg.payload ?? msg);
+
+            onAlert?.(
+              msg.payload ?? msg
+            );
+
           } catch (e) {
-            console.warn('alert parse error', e);
+            console.warn(
+              'alert parse error',
+              e
+            );
           }
         });
 
-        // /topic/deploy → DEPLOY_LOG / DEPLOY_DONE
+        // DEPLOY_LOG / DEPLOY_DONE
         client.subscribe('/topic/deploy', (frame) => {
           try {
             const msg = JSON.parse(frame.body);
+
             console.log('🔵 Deploy:', msg);
+
             if (msg.type === 'DEPLOY_DONE') {
-              onDeployDone?.(msg.payload ?? msg);
+
+              onDeployDone?.(
+                msg.payload ?? msg
+              );
+
             } else {
-              onDeployLog?.(msg.payload ?? msg);
+
+              onDeployLog?.(
+                msg.payload ?? msg
+              );
             }
+
           } catch (e) {
-            console.warn('deploy parse error', e);
+            console.warn(
+              'deploy parse error',
+              e
+            );
           }
         });
 
-        // /topic/ru-update → RU_UPDATE
-        client.subscribe('/topic/ru-update', (frame) => {
-          try {
-            const msg = JSON.parse(frame.body);
-            console.log('📡 RU 更新:', msg);
-            onRuUpdate?.(msg.payload ?? msg);
-          } catch (e) {
-            console.warn('ru-update parse error', e);
+        // RU_UPDATE
+        client.subscribe(
+          '/topic/ru-update',
+          (frame) => {
+            try {
+              const msg =
+                JSON.parse(frame.body);
+
+              console.log(
+                "📡 Cell 更新:",
+                msg
+              );
+
+              onRuUpdate?.(
+                msg.payload ?? msg
+              );
+
+            } catch (e) {
+              console.warn(
+                'ru-update parse error',
+                e
+              );
+            }
           }
-        });
+        );
       },
 
-      // 錯誤處理
+      // ====================================================
+      // STOMP Error
+      // ====================================================
+
       onStompError: (frame) => {
-        console.error('❌ STOMP 錯誤:', frame.headers['message']);
+        console.error(
+          '❌ STOMP 錯誤:',
+          frame.headers['message']
+        );
+
+        console.error(
+          'STOMP body:',
+          frame.body
+        );
       },
+
+      // ====================================================
+      // WebSocket Error
+      // ====================================================
 
       onWebSocketError: (event) => {
-        console.error('❌ WebSocket 錯誤:', event);
+        console.error(
+          '❌ WebSocket 錯誤:',
+          event
+        );
       },
 
+      // ====================================================
+      // Disconnect
+      // ====================================================
+
       onDisconnect: () => {
-        console.log('🔌 STOMP 已斷線');
+        console.log(
+          '🔌 STOMP 已斷線'
+        );
       },
     });
 
+    // 啟動連線
     client.activate();
+
     clientRef.current = client;
 
-    // 清理
+    // ======================================================
+    // Cleanup
+    // ======================================================
+
     return () => {
-      console.log('🔌 關閉 STOMP 連線');
+
+      console.log(
+        '🔌 關閉 STOMP 連線'
+      );
+
       client.deactivate();
+
+      clientRef.current = null;
     };
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 提供手動傳送訊息的方法（若需要前端→後端，目前不需要可忽略）
-  const send = (destination, body) => {
-    if (clientRef.current?.connected) {
+  // ========================================================
+  // Frontend → Backend
+  // ========================================================
+
+  const send = (
+    destination,
+    body
+  ) => {
+
+    if (
+      clientRef.current?.connected
+    ) {
+
       clientRef.current.publish({
         destination,
         body: JSON.stringify(body),
       });
+
+    } else {
+
+      console.warn(
+        '⚠️ STOMP 尚未連線'
+      );
     }
   };
 
-  return { send };
+  return {
+    send,
+  };
 }

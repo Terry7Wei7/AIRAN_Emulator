@@ -1,0 +1,93 @@
+submodule _3gpp_nr_nrm_gnbcufunction {
+	yang-version 1.1;
+
+	belongs-to _3gpp_nr_nrm { prefix ngnrm; }
+
+	import _3gpp_common_ep_rp { prefix eprp3gpp; }
+	import _3gpp_common_managed_function { prefix mf3gpp; }
+	import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+	include _3gpp_nr_nrm_nrcellcu;
+
+	organization "Radisys India Private Limited
+		Copyright TODO";
+
+	contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+
+
+	description "GNBCUFunction derived from basic ManagedFunction";
+
+	revision 2018-08-02 {
+		description "15.0.2";
+	}
+
+	typedef  gNBTypeValue{
+		type enumeration {
+			enum SA;
+			enum NSA;
+			enum SA_NSA;
+		}
+	}
+
+	grouping GNBCUFunction {
+		uses mf3gpp:ManagedFunction; 
+
+		leaf gNBCUName {
+			description "PrintableString(SIZE(1..150,))";
+			mandatory "false";
+			config "true";
+			type string {
+				length "1..150";
+			}
+		}
+		leaf gNBId {
+			description "It identifies a gNB within a PLMN. See gNB Identifier (gNB ID) of subclause 8.2 of 3GPP TS 38.300 [3]). See Global gNB ID in subclause 9.3.1.6 of 3GPP TS 38.413 [5]. ";
+			mandatory "false";
+			//config "false";
+			config "true";
+			type uint32
+			{
+				range "0..4294967295" {
+					error-message "gnbId should be in between  0..4294967295" ;
+				}
+			}
+		}
+		leaf gNBIdLength {
+			description "It indicates the number of bits for encoding the gNB ID.";
+			mandatory "false";
+			//config "false";
+			config "true";
+			type uint32 {
+				range "22..32";
+			}
+		}
+
+		list pLMNId {
+			min-elements "0";
+			description "a list of PLMN-Id, PLMN-Id= Mobile Country Codes (MCC)|| Mobile Network Codes(MNC) ";
+			config "true";
+			key "MCC MNC";
+			uses nrmtype3gpp:pLMNId;
+			max-elements 6;
+		}    		
+		leaf gNB-type {
+			description "It identifies a gNB type SA or NSA or BOTH";
+			type gNBTypeValue;
+		}
+
+		list EP-NgC { key "id"; uses eprp3gpp:EP_NgC; max-elements 21; }
+		list EP_NgU { key "id"; uses eprp3gpp:EP_NgU; max-elements 21; }
+		list EP-XnC { key "id"; uses eprp3gpp:EP_XnC; max-elements 21; } 
+		list EP_XnU { key "id"; uses eprp3gpp:EP_XnU; max-elements 21; }
+		container X2C-EP { 
+			uses eprp3gpp:EP_X2C; 
+		}
+		list EP_X2U { key "id"; uses eprp3gpp:EP_X2U; max-elements 21; } 
+		list EP_S1U { key "id"; uses eprp3gpp:EP_S1U; max-elements 21; }
+		list EP_F1C { key "id"; uses eprp3gpp:EP_F1C; max-elements 21; }
+		list EP_F1U { key "id"; uses eprp3gpp:EP_F1U; max-elements 21; }
+
+		list NRCellCU { key "id"; uses NRCellCU; max-elements 21; }    		
+	}
+}
+

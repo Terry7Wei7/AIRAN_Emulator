@@ -1,0 +1,42 @@
+module reign-ems {
+  yang-version 1.1;
+  namespace "urn:reign-ems:1.0";
+  prefix reign;
+
+  organization
+    "O-RAN Alliance";
+  contact
+    "www.o-ran.org";
+  description
+    "For EMS integration test.";
+
+  revision 2021-11-24 {
+    description
+      "version 0.1.0
+       1) support Reign ran_service() API.";
+  }
+
+  rpc ran-service {
+    description
+      "Map to Reign ran_service() API.";
+    input {
+      leaf service {
+        type uint8 {
+          range "0..2";
+        }
+        mandatory true;
+      }
+    }
+  }
+
+  notification ran-service-event {
+    leaf name {
+      type string;
+    }
+
+    leaf status {
+      type string;
+    }
+  }
+
+}

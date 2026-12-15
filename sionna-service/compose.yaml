@@ -1,0 +1,16 @@
+services:
+  sionna:
+    build: .
+    ports:
+      - "127.0.0.1:8091:8091"
+    environment:
+      SIONNA_VARIANT: llvm_ad_mono_polarized
+      SIONNA_MAX_DEPTH: "3"
+      SIONNA_SAMPLES: "10000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8091/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    restart: unless-stopped

@@ -1,0 +1,34 @@
+module airan-3gpp-profile {
+ yang-version 1.1;
+ namespace "urn:airan:params:xml:ns:yang:airan-3gpp-profile";
+ prefix profile;
+ import _3gpp-common-managed-element { prefix me; }
+ import _3gpp-nr-nrm-gnbdufunction { prefix du; }
+ import _3gpp-nr-nrm-nrcelldu { prefix cell; }
+ organization "AIRAN Emulator";
+ description "Declared monitoring subset of unmodified 3GPP Release 17 NRM.
+   Unsupported SSB/RIM/NPN/slicing/carrier-reference configuration is not fabricated.
+   PLMN without S-NSSAI is exposed by the vendor extension instead of claiming a slice.";
+ revision 2026-11-02 { description "Initial read-only emulator NRM profile."; }
+ deviation "/me:ManagedElement/me:attributes/me:priorityLabel" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/du:attributes/du:rimRSReportConf" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:pLMNInfoList" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:nPNIdentityList" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringStartTime" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringStopTime" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringWindowDuration" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringWindowStartingOffset" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringWindowPeriodicity" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringOccasionInterval" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:rimRSMonitoringOccasionStartingOffset" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:ssbFrequency" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:ssbPeriodicity" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:ssbSubCarrierSpacing" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:ssbOffset" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:ssbDuration" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:nRSectorCarrierRef" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:victimSetRef" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:aggressorSetRef" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/du:attributes/du:priorityLabel" { deviate not-supported; }
+ deviation "/me:ManagedElement/du:GNBDUFunction/cell:NRCellDU/cell:attributes/cell:priorityLabel" { deviate not-supported; }
+}

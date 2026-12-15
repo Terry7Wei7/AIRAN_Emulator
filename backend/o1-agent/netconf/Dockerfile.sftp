@@ -1,0 +1,10 @@
+FROM airan-o1-agent:v10-ftp-server AS native
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev libpcre2-dev && rm -rf /var/lib/apt/lists/*
+COPY netconf/oper_provider.c /tmp/oper_provider.c
+RUN cc -Wall -Wextra -O2 /tmp/oper_provider.c -o /usr/local/bin/airan-oper-provider -I/usr/local/include -L/usr/local/lib -lsysrepo -lyang
+FROM airan-o1-agent:v10-ftp-server
+RUN pip install --no-cache-dir paramiko==3.5.1
+COPY --from=native /usr/local/bin/airan-oper-provider /usr/local/bin/airan-oper-provider
+COPY sftp_delivery.py pm.py /app/
+COPY netconf/launcher.py netconf/pm_control.py netconf/airan-smo-pm.yang /app/netconf/
+RUN yanglint -p /app/netconf/smo-vendor /app/netconf/smo-vendor/_3gpp_nr_nrm.yang /app/netconf/airan-smo-pm.yang

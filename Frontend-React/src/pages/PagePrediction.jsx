@@ -1,23 +1,11 @@
+import { APP_THEME as C } from '../theme';
 // src/pages/PagePrediction.jsx
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { runPrediction } from '../api/api';
 import useOranStore from '../hooks/useOranStore';
 
-const C = {
-  bg: '#02080f',
-  bg2: '#050e1a',
-  panel: '#071525',
-  p2: '#0a1c2e',
-  border: '#0f2840',
-  cyan: '#22d3ee',
-  green: '#10b981',
-  yellow: '#f59e0b',
-  red: '#ef4444',
-  purple: '#8b5cf6',
-  text: '#cbd5e1',
-  t2: '#4a7090'
-};
+
 
 export default function PagePrediction() {
   const { kpi, snapshotId } = useOranStore();
@@ -31,7 +19,8 @@ export default function PagePrediction() {
 
   const canvasRef = useRef(null);
 
-  const doPredict = async () => {
+  // ✅ 使用 useCallback 包裹，防止每次 render 產生新的函式 reference
+  const doPredict = useCallback(async () => {
     setLoading(true);
     try {
       const r = await runPrediction({
@@ -45,12 +34,12 @@ export default function PagePrediction() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [staff, startH, endH, ratio, snapshotId]);
 
   // 第一次進入頁面時自動預測
   useEffect(() => {
     doPredict();
-  }, []);
+  }, [doPredict]);
 
   // 繪製預測曲線 Canvas
   useEffect(() => {
@@ -150,7 +139,7 @@ export default function PagePrediction() {
     // 格線與標籤
     [0, 25, 50, 75, 100].forEach((v) => {
       const y = pad.t + cH - (v / 100) * cH;
-      ctx.strokeStyle = 'rgba(15,40,64,0.4)';
+      ctx.strokeStyle = C.border;
       ctx.lineWidth = 0.5;
       ctx.beginPath();
       ctx.moveTo(pad.l, y);
@@ -159,7 +148,7 @@ export default function PagePrediction() {
 
       ctx.fillStyle = C.t2;
       ctx.font = '8px IBM Plex Mono';
-      ctx.fillText(String(Math.round(maxUE * v / 100)), 2, y + 3);
+      ctx.fillText(String(Math.round((maxUE * v) / 100)), 2, y + 3);
     });
 
     [0, 6, 12, 18, 24].forEach((h) => {
@@ -199,13 +188,13 @@ export default function PagePrediction() {
                 style={{
                   fontSize: 48,
                   fontWeight: 700,
-                  fontFamily: 'IBM Plex Mono',
+                  fontFamily: 'var(--font-ui)',
                   color: C.green
                 }}
               >
                 {result?.confidencePct ?? '--'}
               </div>
-              <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2 }}>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2 }}>
                 % 模型信心度
               </div>
               <div
@@ -231,7 +220,7 @@ export default function PagePrediction() {
 
           <Panel title="今日實測快照">
             {kpi && (
-              <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2, lineHeight: 2 }}>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2, lineHeight: 2 }}>
                 {kpi.gnbs?.map((g) => (
                   <div key={g.gnbId}>
                     <span style={{ color: C.cyan }}>{g.gnbId}</span>: 
@@ -260,7 +249,7 @@ export default function PagePrediction() {
                 borderBottom: `1px solid ${C.border}`
               }}
             >
-              <span style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2, minWidth: 42 }}>
+              <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2, minWidth: 42 }}>
                 {ev.time}
               </span>
               <div
@@ -274,14 +263,14 @@ export default function PagePrediction() {
                 }}
               />
               <div>
-                <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 3 }}>{ev.title}</div>
-                <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2 }}>
+                <div style={{ fontSize: 'var(--type-detail)', fontWeight: 600, marginBottom: 3 }}>{ev.title}</div>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2 }}>
                   {ev.detail}
                 </div>
                 <span
                   style={{
-                    fontFamily: 'IBM Plex Mono',
-                    fontSize: 9,
+                    fontFamily: 'var(--font-ui)',
+                    fontSize: 'var(--type-detail)',
                     padding: '2px 6px',
                     border: `1px solid ${ev.color}`,
                     color: ev.color,
@@ -301,8 +290,8 @@ export default function PagePrediction() {
             style={{
               width: '100%',
               borderCollapse: 'collapse',
-              fontFamily: 'IBM Plex Mono',
-              fontSize: 10
+              fontFamily: 'var(--font-ui)',
+              fontSize: 'var(--type-detail)'
             }}
           >
             <thead>
@@ -312,7 +301,7 @@ export default function PagePrediction() {
                     key={h}
                     style={{
                       color: C.t2,
-                      fontSize: 9,
+                      fontSize: 'var(--type-detail)',
                       padding: '5px 8px',
                       borderBottom: `1px solid ${C.border}`,
                       textAlign: 'left'
@@ -363,15 +352,16 @@ function Panel({ title, children }) {
     >
       <div
         style={{
-          fontFamily: 'IBM Plex Mono',
-          fontSize: 9,
+          fontFamily: 'var(--font-ui)',
+          fontSize: 'var(--type-detail)',
           letterSpacing: '1.5px',
           color: C.t2,
           textTransform: 'uppercase',
           marginBottom: 12
         }}
       >
-        // {title}
+        {/* ✅ 將雙斜線改為明確的 JSX 字串輸出 */}
+        {"// "}{title}
       </div>
       {children}
     </div>
@@ -381,7 +371,7 @@ function Panel({ title, children }) {
 function SlRow({ label, min, max, val, onChange, step = 1, fmt }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-      <div style={{ width: 90, fontFamily: 'IBM Plex Mono', fontSize: 11, color: C.t2 }}>
+      <div style={{ width: 90, fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2 }}>
         {label}
       </div>
       <input
@@ -393,7 +383,7 @@ function SlRow({ label, min, max, val, onChange, step = 1, fmt }) {
         onChange={(e) => onChange(Number(e.target.value))}
         style={{ flex: 1 }}
       />
-      <div style={{ width: 60, textAlign: 'right', fontFamily: 'IBM Plex Mono', fontSize: 13, color: C.cyan }}>
+      <div style={{ width: 60, textAlign: 'right', fontFamily: 'var(--font-ui)', fontSize: 'var(--type-label)', color: C.cyan }}>
         {fmt ? fmt(val) : val}
       </div>
     </div>
@@ -408,11 +398,11 @@ const btnC = {
   marginTop: 8,
   padding: '10px 16px',
   background: C.cyan,
-  color: '#000',
+  color: C.bg,
   border: 'none',
   borderRadius: 4,
-  fontFamily: 'IBM Plex Mono',
-  fontSize: 13,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 'var(--type-label)',
   fontWeight: 600,
   cursor: 'pointer'
 };

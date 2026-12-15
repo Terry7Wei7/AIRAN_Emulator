@@ -1,0 +1,13 @@
+{
+  "slides": 21,
+  "source_basis_date": "2026-11-05",
+  "format": "Editable PowerPoint shapes, 16:9, speaker notes included",
+  "verification": "ZIP/XML/relationships, PDF rendering and text-line completeness passed; no live RIC/SMO test",
+  "files": {
+    "RAN_Emulator_Agent與場景功能開發簡報_2026-11-05.pptx": "d53deb79ca562cc4d80681c7173ab24d9b76dd7e30783e52048bbe982ae80cb3",
+    "RAN_Emulator_Agent與場景功能開發簡報_2026-11-05.pdf": "77d6a475fa5482b1d228c2109ef7c339703e4cdf2e8a6c15939438bf953a90ce",
+    "RAN_Emulator_Agent與場景功能開發簡報_2026-11-05_講稿與來源.md": "f1de6f08c04a1d2a180acfaf67848fa0ae2f6660948240f842291523290b84b5",
+    "RAN_Emulator_Agent與場景功能開發簡報_2026-11-05_內容索引.json": "9775ed77fa38d30acf280e8aaebff93174571ff4a30629755e8a5e119576d1fd",
+    "RAN_Emulator_Agent與場景功能開發簡報_2026-11-05_投影片總覽.png": "1d351b780416ea84f40134f6f7b1f134554285e0f4f5b64f999123a7fa948b7f"
+  }
+}

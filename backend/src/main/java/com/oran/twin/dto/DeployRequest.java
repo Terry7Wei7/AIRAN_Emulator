@@ -10,8 +10,12 @@ import java.util.Map;
 // ─────────────────────────────────────────────────────────────
 @Data
 public class DeployRequest {
+    private RadioControlConfig radioControl;
     private String strategyKey;
+    private String action; // IM: enable / disable
     private Long snapshotId;
+    private Long sceneId;
+    private String expectedRunId;
     private Integer simScore;
     private String scheduledAt;   // ISO-8601，null = 立即下發
 }

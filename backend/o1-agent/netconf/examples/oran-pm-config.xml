@@ -1,0 +1,13 @@
+<!-- NETCONF edit-config / config subtree. Replace password before use. -->
+<performance-measurement-objects xmlns="urn:o-ran:performance-management:1.0">
+  <enable-SFTP-upload>true</enable-SFTP-upload>
+  <enable-random-file-upload>false</enable-random-file-upload>
+  <file-upload-interval>60</file-upload-interval>
+  <notification-interval>10</notification-interval>
+  <remote-SFTP-uploads>
+    <remote-SFTP-upload-path>sftp://k200@140.96.102.9:22/home/k200/PMemu</remote-SFTP-upload-path>
+    <password><password>REPLACE_WITH_SFTP_PASSWORD</password></password>
+  </remote-SFTP-uploads>
+  <simulation-measurement-active xmlns="urn:airan:oran-pm:1.0">true</simulation-measurement-active>
+  <simulation-measurement-interval xmlns="urn:airan:oran-pm:1.0">10</simulation-measurement-interval>
+</performance-measurement-objects>

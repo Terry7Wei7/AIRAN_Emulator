@@ -1,0 +1,3 @@
+FROM airan-o1-agent:v12-oran-pm
+COPY netconf/integration_oran.py /app/netconf/
+RUN python /app/netconf/integration_oran.py

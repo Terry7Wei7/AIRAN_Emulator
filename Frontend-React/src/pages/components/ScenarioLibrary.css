@@ -1,0 +1,21 @@
+.scenario-library { margin-bottom: 16px; }
+.scenario-library button { border: 1px solid #087e9a; color: var(--accent); background:transparent; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+.scenario-library button:disabled { cursor: default; opacity: .5; }
+.scenario-overlay { position: fixed; inset: 0; z-index: 1500; background: #12304466; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.scenario-dialog { width: min(960px, 100%); max-height: 90vh; overflow: auto; background:var(--overlay-gradient); color: var(--text-primary); border-radius: 12px; padding: 22px; box-sizing: border-box; box-shadow: 0 14px 60px #12304455; font-size: var(--type-label); }
+.scenario-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.scenario-dialog h2 { font-size: var(--type-page); margin: 0; }
+.scenario-dialog h3 { font-size: var(--type-body); }
+.scenario-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; }
+.scenario-dialog label { display: block; margin: 10px 0; }
+.scenario-dialog input, .scenario-dialog textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; border: 1px solid var(--line); background:transparent; color: var(--text-primary); border-radius: 5px; padding: 9px; font: inherit; }
+.scenario-dialog textarea { resize: vertical; }
+.scenario-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.scenario-preview { padding: 12px; margin-top: 16px; background:transparent; border-radius: 8px; overflow-wrap: anywhere; }
+.scenario-preview dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+.scenario-preview dd { margin: 0; }
+.scenario-hint { color: var(--text-secondary); font-size: var(--type-detail); line-height: 1.6; }
+.scenario-list { list-style: none; padding: 0; }
+.scenario-list li { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; padding: 12px; overflow-wrap: anywhere; }
+.scenario-error { color: var(--danger); }
+@media (max-width: 700px) { .scenario-columns { grid-template-columns: minmax(0, 1fr); } .scenario-dialog { padding: 16px; } }

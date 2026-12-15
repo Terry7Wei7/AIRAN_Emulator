@@ -1,0 +1,79 @@
+module gnb_x2c_vs_config{
+		yang-version 1.1;
+
+		namespace "urn:rdns:com:radisys:nr:gnb_x2c";
+		prefix "x2cVsConfig";
+
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+		description "Vendor Specific X2C parameters ";
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+		grouping neighbourCellId {
+				leaf id {
+						description "Indicates the identifier of neighbouring cell";
+						type nrmtype3gpp:t_dn;
+				}
+				uses nrmtype3gpp:pLMNId;
+				leaf eNBIdType {
+						description "Indicates enodeb ID Type";
+						type  nrmtype3gpp:eNBID-Type;
+						mandatory false;
+						config "true";
+				}  
+				leaf eNBID {
+						description "used to store enodeb ID";
+						mandatory false;
+						config "true";
+                  type uint32 {
+                     range "1..268435455" {
+                        error-message "eNBID value should be in range [1,268435455]";
+                     }
+                  }
+				}         
+				leaf eutraCellIdentifier {
+						description "used to stores eutra Cell Identifier";
+						type uint32 {
+								range "1..268435455" {
+										error-message "eutraCellIdentifier value should be in range [1,268435455]";
+								}
+						}
+						mandatory false;
+						config "true";
+				}
+		}         
+
+		grouping gnbX2cVsConfig{
+				description "Vendor specific X2C";
+				leaf x2cSctpAssocType {
+						description "Indicates the type of SCTP association";
+						type  nrmtype3gpp:sctpAssocType;
+						mandatory false;
+						config "true";
+				}
+				leaf x2cTimeToWaitInSec {
+						description "Indicates the DU Interface procedure backoff Time in seconds";
+						type uint32;
+						must " . = '1' or " + " . = '2' or " + " . = '5' or " + " . = '10' or " + " . = '20' or " + " . = '60' "{
+							error-message "x2cTimeToWaitInSec must be one of 1,2,5,10,20,60 according to specification";
+				}          
+						units seconds; 
+						mandatory false;
+						config "true";
+				}
+				list neighbourCellId {
+						key "id";
+						uses neighbourCellId;
+						max-elements 21;
+				}
+		} //gnbX2cVsConfig
+} //module

@@ -1,0 +1,3 @@
+FROM airan-o1-agent:v11-sftp-push
+COPY netconf/integration_smo.py /app/netconf/
+RUN python /app/netconf/integration_smo.py

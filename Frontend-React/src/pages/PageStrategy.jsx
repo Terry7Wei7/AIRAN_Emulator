@@ -1,30 +1,22 @@
+import { cellDisplay } from '../utils/cellDisplay';
+import { APP_THEME as C } from '../theme';
 // src/pages/PageStrategy.jsx
 
 import { useState, useRef, useEffect } from 'react';
 import useOranStore from '../hooks/useOranStore';
-import { deployStrategy } from '../api/api';
+import { deployStrategy, getSavedScenes } from '../api/api';
+import useRadioControlTrend from './hooks/useRadioControlTrend';
+import useImComparison from './hooks/useImComparison';
+import ImComparisonChart from './components/ImComparisonChart';
+import RadioControlThroughputChart from './components/RadioControlThroughputChart';
+import RadioControlEditor from './components/RadioControlEditor';
 
-const C = {
-  bg: '#02080f',
-  bg2: '#050e1a',
-  panel: '#071525',
-  p2: '#0a1c2e',
-  border: '#0f2840',
-  cyan: '#22d3ee',
-  green: '#10b981',
-  yellow: '#f59e0b',
-  red: '#ef4444',
-  purple: '#8b5cf6',
-  text: '#cbd5e1',
-  t2: '#4a7090'
-};
 
-export default function PageStrategy() {
+
+export default function PageStrategy({ target, onBackToOverview }) {
   const { 
-    kpi, 
     snapshotId, 
     simScore, 
-    simAfter,
     deployLogs, 
     deployStatus, 
     addDeployLog,
@@ -33,9 +25,36 @@ export default function PageStrategy() {
     clearDeployLogs 
   } = useOranStore();
 
-  const [selStrat, setSelStrat] = useState('cell-split');
+  const [radioDraft, setRadioDraft] = useState(null);
+  const [selStrat, setSelStrat] = useState('radio-control');
   const [pipeStep, setPipeStep] = useState(1);
+  const deployInFlight = useRef(false);
+  const [deployBusy, setDeployBusy] = useState(false);
+  const [imResult, setImResult] = useState('尚未執行 IM 命令');
   const logRef = useRef(null);
+  const [scenes, setScenes] = useState([]);
+  const [sourceTarget, setSourceTarget] = useState(target);
+  const [sceneId, setSceneId] = useState(() => {
+    if (target?.sceneId) return String(target.sceneId);
+    try { return sessionStorage.getItem('radio-control-selected-scene') || ''; } catch { return ''; }
+  });
+  useEffect(() => {
+    try { sessionStorage.setItem('radio-control-selected-scene', sceneId); } catch { /* Storage may be unavailable. */ }
+  }, [sceneId]);
+  const trend = useRadioControlTrend(sceneId);
+  const imTrend = useImComparison(sceneId, selStrat === 'interference-management');
+  useEffect(() => {
+    let alive = true;
+    getSavedScenes().then(rows => {
+      if (!alive) return;
+      const list = Array.isArray(rows) ? rows : rows.scenes || [];
+      setScenes(list);
+      setSceneId(current => list.some(scene => String(scene.id) === current)
+        ? current : !target && list.length === 1 ? String(list[0].id) : '');
+    }).catch(error => { if (alive) addDeployLog('e', '場景載入失敗：' + error.message); });
+    return () => { alive = false; };
+  }, [addDeployLog, target]);
+
 
   // 自動滾動日誌到底部
   useEffect(() => {
@@ -44,50 +63,69 @@ export default function PageStrategy() {
     }
   }, [deployLogs]);
 
-  const maxPrb = kpi?.gnbs 
-    ? Math.max(...kpi.gnbs.map(g => g.prbDlPct ?? 0)) 
-    : 0;
-
   const strategies = [
-    {
-      key: 'cell-split',
-      name: '⚡ Cell Split + MLB 分流',
-      tag: maxPrb >= 90 ? '🔴 緊急' : '🟡 建議',
-      detail: `啟用備用 cell · 目標 PRB ≤ 60%\n實測 PRB ${maxPrb.toFixed(1)}%`,
-      effects: [['PRB ↓' + Math.round(maxPrb - 55) + '%', '#10b981'], ['干擾 ↓60%', '#22d3ee']]
-    },
-    {
-      key: 'energy-night',
-      name: '🌙 智能節能策略',
-      tag: '🟢 定時',
-      detail: `依時段自動切換節能模式\n深夜 60W · 夜間 120W · 工作 ${Math.round(kpi?.totalPowerW ?? 0)}W`,
-      effects: [['節能 65%', '#8b5cf6'], ['自動切換', '#f59e0b']]
-    },
-    {
-      key: 'downtilt',
-      name: '📡 天線傾角調整',
-      tag: '🟡 中期',
-      detail: `降低 cell 間干擾\n目前 ${kpi?.interferedUeCount ?? 0} UE 受干擾`,
-      effects: [['SINR ↑6dB', '#f59e0b'], ['干擾 ↓80%', '#10b981']]
-    }
+    { key: 'radio-control', name: 'Radio Control', tag: '可下發',
+      detail: '下發無線控制指令，並回報實際執行結果。', effects: [] },
+    { key: 'interference-management', name: 'Interference Management', tag: '可開啟／關閉',
+      detail: '啟動或停止 RIC 主機上的 IM 自動干擾管理。', effects: [] }
   ];
 
   const doDeploy = async () => {
+    if (deployInFlight.current || !sceneId || !radioDraft?.valid || selStrat !== 'radio-control') return;
+    deployInFlight.current = true;
+    setDeployBusy(true);
+    trend.begin();
     setPipeStep(2);
     clearDeployLogs();
     setDeployStatus('deploying');
 
     try {
       const r = await deployStrategy({
+        radioControl: radioDraft.value,
         strategyKey: selStrat,
-        snapshotId: snapshotId ?? undefined,
-        simScore: simScore ?? undefined
+        sceneId: Number(sceneId),
+        ...(sourceTarget ? { expectedRunId: sourceTarget.runId }
+          : { snapshotId: snapshotId ?? undefined, simScore: simScore ?? undefined })
       });
+      trend.finish(r);
       setDeployRecordId(r.recordId);
-      addDeployLog('i', `策略下發已啟動 (id=${r.recordId})`);
+      addDeployLog(r.status === 'DEPLOYED' ? 'ok' : 'e', r.message || `下發結果：${r.status}`);
+      setDeployStatus(r.status === 'DEPLOYED' ? 'done' : 'failed');
     } catch (e) {
+      trend.finish(null);
       addDeployLog('e', '下發失敗：' + (e.message || e));
       setDeployStatus('failed');
+    } finally {
+      deployInFlight.current = false;
+      setDeployBusy(false);
+    }
+  };
+
+  const doIm = async (action) => {
+    if (deployInFlight.current || (action === 'enable' && !sceneId)) return;
+    deployInFlight.current = true;
+    setDeployBusy(true);
+    imTrend.begin();
+    clearDeployLogs();
+    setDeployStatus('deploying');
+    const label = action === 'enable' ? '開啟' : '關閉';
+    setImResult(`${label} IM 執行中…`);
+    try {
+      const result = await deployStrategy({ strategyKey: 'interference-management', action, ...(sceneId ? { sceneId: Number(sceneId) } : {}) });
+      imTrend.finish();
+      setDeployRecordId(result.recordId);
+      const success = result.status === 'DEPLOYED';
+      setImResult(success ? `${label} IM 腳本已成功執行` : `${label} IM 失敗，請查看日誌`);
+      addDeployLog(success ? 'ok' : 'e', result.message || `${label} IM：${result.status}`);
+      setDeployStatus(success ? 'done' : 'failed');
+    } catch (error) {
+      imTrend.finish();
+      setImResult(`${label} IM 未確認成功，請查看日誌`);
+      addDeployLog('e', `${label} IM 失敗：${error.message || error}`);
+      setDeployStatus('failed');
+    } finally {
+      deployInFlight.current = false;
+      setDeployBusy(false);
     }
   };
 
@@ -100,6 +138,12 @@ export default function PageStrategy() {
 
   return (
     <div>
+      <h1 className="app-page-title">策略下發</h1>
+      {onBackToOverview && <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <button type="button" onClick={onBackToOverview} disabled={deployBusy}>返回即時總覽</button>
+        {sourceTarget && String(sourceTarget.sceneId) === sceneId && <span>來源場景：{scenes.find(scene => String(scene.id) === sceneId)?.name || sourceTarget.sceneName || sourceTarget.sceneId}
+          {' · '}gNB {sourceTarget.gnbId} · {cellDisplay(sourceTarget.ruId)}</span>}
+      </div>}
       {/* Pipeline 進度條 */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 16, overflowX: 'auto' }}>
         {PIPE.map((p, i) => (
@@ -118,11 +162,11 @@ export default function PageStrategy() {
                 borderRadius: 6
               }}
             >
-              <span style={{ fontSize: 16 }}>{p.split(' ')[0]}</span>
+              <span style={{ fontSize: 'var(--type-subheading)' }}>{p.split(' ')[0]}</span>
               <span
                 style={{
-                  fontFamily: 'IBM Plex Mono',
-                  fontSize: 8,
+                  fontFamily: 'var(--font-ui)',
+                  fontSize: 'var(--type-detail)',
                   color: i < pipeStep ? C.green : i === pipeStep ? C.cyan : C.t2,
                   textAlign: 'center'
                 }}
@@ -131,23 +175,23 @@ export default function PageStrategy() {
               </span>
             </div>
             {i < PIPE.length - 1 && (
-              <span style={{ color: C.border, fontSize: 16, padding: '0 6px', flexShrink: 0 }}>→</span>
+              <span style={{ color: C.border, fontSize: 'var(--type-subheading)', padding: '0 6px', flexShrink: 0 }}>→</span>
             )}
           </div>
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 14, marginBottom: 14 }}>
         {/* 策略選擇 */}
         <Panel title="策略選擇">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {strategies.map((s) => (
               <div
                 key={s.key}
-                onClick={() => setSelStrat(s.key)}
+                onClick={() => { if (!deployBusy) setSelStrat(s.key); }}
                 style={{
                   border: `1px solid ${selStrat === s.key ? C.cyan : C.border}`,
-                  background: selStrat === s.key ? 'rgba(34,211,238,0.04)' : C.panel,
+                  background: C.panel,
                   padding: 13,
                   cursor: 'pointer',
                   position: 'relative',
@@ -155,14 +199,14 @@ export default function PageStrategy() {
                 }}
               >
                 {selStrat === s.key && (
-                  <span style={{ position: 'absolute', top: 10, right: 12, fontFamily: 'IBM Plex Mono', fontSize: 9, color: C.cyan }}>
+                  <span style={{ position: 'absolute', top: 10, right: 12, fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.cyan }}>
                     ✓ 已選
                   </span>
                 )}
-                <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>
-                  {s.name} <span style={{ fontFamily: 'IBM Plex Mono', fontSize: 9 }}>{s.tag}</span>
+                <div style={{ fontSize: 'var(--type-label)', fontWeight: 600, marginBottom: 4 }}>
+                  {s.name} <span style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)' }}>{s.tag}</span>
                 </div>
-                <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2, lineHeight: 1.8, whiteSpace: 'pre-line' }}>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 'var(--type-detail)', color: C.t2, lineHeight: 1.8, whiteSpace: 'pre-line' }}>
                   {s.detail}
                 </div>
                 <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
@@ -170,8 +214,8 @@ export default function PageStrategy() {
                     <span
                       key={t}
                       style={{
-                        fontFamily: 'IBM Plex Mono',
-                        fontSize: 9,
+                        fontFamily: 'var(--font-ui)',
+                        fontSize: 'var(--type-detail)',
                         padding: '2px 7px',
                         border: `1px solid ${c}30`,
                         color: c,
@@ -185,6 +229,8 @@ export default function PageStrategy() {
               </div>
             ))}
           </div>
+          {selStrat === 'radio-control' && <RadioControlEditor key={sceneId} sceneId={sceneId} initialTarget={sourceTarget}
+            disabled={deployBusy || deployStatus === 'deploying'} onChange={setRadioDraft} />}
         </Panel>
 
         {/* 右側欄位 */}
@@ -196,8 +242,8 @@ export default function PageStrategy() {
                 padding: 10,
                 background: C.p2,
                 borderLeft: `3px solid ${C.cyan}`,
-                fontFamily: 'IBM Plex Mono',
-                fontSize: 10,
+                fontFamily: 'var(--font-ui)',
+                fontSize: 'var(--type-detail)',
                 marginBottom: 10,
                 borderRadius: 4
               }}
@@ -205,31 +251,33 @@ export default function PageStrategy() {
               <div style={{ color: C.cyan, marginBottom: 4 }}>
                 已選：{strategies.find((s) => s.key === selStrat)?.name}
               </div>
-              <div style={{ color: C.t2 }}>
-                影響 gNB：{kpi?.gnbs?.map((g) => g.gnbId).join(', ') || '—'}<br />
-                風險等級：低<br />
-                {simScore && `模擬評分：${simScore}/100`}
-              </div>
             </div>
 
+            <label style={{ display: 'block', fontSize: 'var(--type-detail)', marginBottom: 12 }}>
+              {selStrat === 'interference-management' ? '觀察場景' : '目標場景'}
+              <select aria-label={selStrat === 'interference-management' ? '觀察場景' : '目標場景'} value={sceneId} onChange={e => { setRadioDraft(null); setSourceTarget(null); setSceneId(e.target.value); }}
+                disabled={deployBusy || deployStatus === 'deploying'}
+                style={{ display: 'block', width: '100%', marginTop: 6, padding: 8, color: C.text, background: C.bg, border: `1px solid ${C.border}` }}>
+                <option value="">請選擇場景</option>
+                {scenes.map(scene => <option key={scene.id} value={String(scene.id)}>{scene.name} · ID {scene.id}</option>)}
+              </select>
+            </label>
+            {selStrat === 'radio-control' && <>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button onClick={doDeploy} disabled={deployStatus === 'deploying'} style={btnG}>
+              <button onClick={doDeploy} disabled={deployBusy || deployStatus === 'deploying' || selStrat !== 'radio-control' || !sceneId || !radioDraft?.valid} style={{ ...btnG, opacity: selStrat !== 'radio-control' ? 0.5 : 1 }}>
                 🚀 確認下發
               </button>
-              <button
-                onClick={() => {
-                  const t = new Date();
-                  t.setHours(12, 0, 0, 0);
-                  deployStrategy({
-                    strategyKey: selStrat,
-                    scheduledAt: t.toISOString()
-                  });
-                }}
-                style={btnC}
-              >
-                ⏰ 排程 12:00
-              </button>
+
             </div>
+            </>}
+            {selStrat === 'interference-management' && <>
+              <p style={{ fontSize: 'var(--type-detail)', lineHeight: 1.8 }}>控制 RIC 上的 IM 程式，作用範圍由遠端腳本決定；觀察場景只決定比較名單。開啟前請先開始該場景模擬。關閉會停止 IM；已下發的 RB 規則仍保留至新控制或重新開始模擬。</p>
+              <div role="status" style={{ fontSize: 'var(--type-detail)', marginBottom: 12 }}>{imResult}</div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button onClick={() => doIm('enable')} disabled={deployBusy || deployStatus === 'deploying' || !sceneId} style={{ ...btnG, flex: 1 }}>▶ 開啟 IM</button>
+                <button onClick={() => doIm('disable')} disabled={deployBusy || deployStatus === 'deploying'} style={{ ...btnG, flex: 1, color: C.red, borderColor: C.red }}>■ 關閉 IM</button>
+              </div>
+            </>}
           </Panel>
 
           {/* 執行日誌 */}
@@ -237,13 +285,13 @@ export default function PageStrategy() {
             <div
               ref={logRef}
               style={{
-                background: C.bg,
+                background: C.panel,
                 border: `1px solid ${C.border}`,
                 padding: 10,
                 height: 150,
                 overflowY: 'auto',
-                fontFamily: 'IBM Plex Mono',
-                fontSize: 10,
+                fontFamily: 'var(--font-ui)',
+                fontSize: 'var(--type-detail)',
                 borderRadius: 4
               }}
             >
@@ -267,190 +315,16 @@ export default function PageStrategy() {
         </div>
       </div>
 
-      {/* 效果追蹤與 A/B 驗證 */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14 }}>
-        <Panel title={`效果追蹤 · ${deployStatus === 'done' ? '追蹤中' : '等待下發'}`}>
-          <TrackCanvas 
-            deployed={deployStatus === 'done'} 
-            maxPrb={maxPrb} 
-            afterPrb={simAfter?.prbPct ?? 55} 
-          />
-        </Panel>
-
-        <Panel title="A/B 驗證">
-          {['prbPct', 'interferedUe', 'avgRsrp', 'powerW', 'blerPct'].map((k) => {
-            const labels = {
-              prbPct: 'PRB DL',
-              interferedUe: '干擾UE',
-              avgRsrp: 'Avg RSRP',
-              powerW: '總功耗',
-              blerPct: 'BLER'
-            };
-
-            const bv = kpi
-              ? {
-                  prbPct: maxPrb,
-                  interferedUe: kpi.interferedUeCount,
-                  avgRsrp: kpi.ues?.length 
-                    ? Math.round(kpi.ues.reduce((s, u) => s + u.rsrp, 0) / kpi.ues.length)
-                    : 0,
-                  powerW: Math.round(kpi.totalPowerW ?? 0),
-                  blerPct: Math.max(...(kpi.gnbs?.map((g) => g.blerDlPct ?? 0) || [0]))
-                }
-              : null;
-
-            return (
-              <div
-                key={k}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: 8,
-                  background: C.p2,
-                  marginBottom: 4,
-                  borderRadius: 4
-                }}
-              >
-                <span style={{ fontFamily: 'IBM Plex Mono', fontSize: 10, color: C.t2 }}>
-                  {labels[k]}
-                </span>
-                <div style={{ display: 'flex', gap: 10, fontFamily: 'IBM Plex Mono', fontSize: 11 }}>
-                  <span style={{ color: C.red }}>{bv ? bv[k].toFixed(1) : '—'}</span>
-                  <span style={{ color: C.border }}>→</span>
-                  <span style={{ color: deployStatus === 'done' ? C.green : C.t2 }}>
-                    {deployStatus === 'done' && simAfter
-                      ? (simAfter[k] ?? '—')
-                      : '—'}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-
-          {deployStatus === 'done' && (
-            <div
-              style={{
-                padding: 8,
-                background: C.p2,
-                fontFamily: 'IBM Plex Mono',
-                fontSize: 10,
-                textAlign: 'center',
-                color: C.green,
-                marginTop: 8,
-                borderRadius: 4
-              }}
-            >
-              ✓ 策略效果驗證通過
-            </div>
-          )}
-        </Panel>
-      </div>
+      <Panel title={selStrat === 'interference-management' ? 'IM · UE Throughput Before / After' : 'Radio Control · UE Throughput Before / After'}>
+        {selStrat === 'interference-management'
+          ? <ImComparisonChart comparison={imTrend} sceneId={sceneId} />
+          : <RadioControlThroughputChart model={trend.model} error={trend.error} />}
+      </Panel>
     </div>
   );
 }
 
 // ====================== 子元件 ======================
-
-function TrackCanvas({ deployed, maxPrb, afterPrb }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const c = ref.current;
-    if (!c) return;
-    const ctx = c.getContext('2d');
-    if (!ctx) return;
-
-    const W = c.width;
-    const H = c.height;
-
-    ctx.fillStyle = C.bg2;
-    ctx.fillRect(0, 0, W, H);
-
-    const pad = { l: 35, r: 15, t: 15, b: 25 };
-    const cW = W - pad.l - pad.r;
-    const cH = H - pad.t - pad.b;
-
-    // 格線
-    [0, 25, 50, 75, 100].forEach((v) => {
-      const y = pad.t + cH - (v / 100) * cH;
-      ctx.strokeStyle = 'rgba(15,40,64,0.4)';
-      ctx.lineWidth = 0.5;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, y);
-      ctx.lineTo(pad.l + cW, y);
-      ctx.stroke();
-
-      ctx.fillStyle = C.t2;
-      ctx.font = '8px IBM Plex Mono';
-      ctx.fillText(String(v), 2, y + 3);
-    });
-
-    const pts = 18;
-    const before = Array.from({ length: pts }, (_, i) => maxPrb + (Math.random() - 0.5) * 3);
-
-    // Before 曲線 (紅色)
-    ctx.beginPath();
-    before.forEach((v, i) => {
-      const x = pad.l + (i / (pts - 1)) * cW * 0.46;
-      const y = pad.t + cH - (v / 100) * cH;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    });
-    ctx.strokeStyle = C.red;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    if (deployed) {
-      // After 曲線 (綠色)
-      const after = Array.from({ length: pts }, (_, i) =>
-        i < 3 ? maxPrb - i * ((maxPrb - afterPrb) / 3) : afterPrb + (Math.random() - 0.5) * 3
-      );
-
-      ctx.beginPath();
-      after.forEach((v, i) => {
-        const x = pad.l + (0.46 + (i / (pts - 1)) * 0.54) * cW;
-        const y = pad.t + cH - Math.max(0, v) / 100 * cH;
-        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = C.green;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // 分隔線
-      const dx = pad.l + 0.46 * cW;
-      ctx.strokeStyle = 'rgba(34,211,238,0.5)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(dx, pad.t);
-      ctx.lineTo(dx, pad.t + cH);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // 目標線 (橙色)
-    const ty = pad.t + cH - (60 / 100) * cH;
-    ctx.strokeStyle = 'rgba(245,158,11,0.4)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(pad.l, ty);
-    ctx.lineTo(pad.l + cW, ty);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }, [deployed, maxPrb, afterPrb]);
-
-  return (
-    <canvas
-      ref={ref}
-      width={640}
-      height={180}
-      style={{ width: '100%', display: 'block' }}
-    />
-  );
-}
-
-// ====================== 共用元件 ======================
 
 function Panel({ title, children }) {
   return (
@@ -462,40 +336,18 @@ function Panel({ title, children }) {
         borderRadius: 6
       }}
     >
-      <div
-        style={{
-          fontFamily: 'IBM Plex Mono',
-          fontSize: 9,
-          letterSpacing: '1.5px',
-          color: C.t2,
-          textTransform: 'uppercase',
-          marginBottom: 12
-        }}
-      >
-        // {title}
-      </div>
+      <h2 style={{ margin: '0 0 12px', color: C.text }}>{title}</h2>
       {children}
     </div>
   );
 }
 
-const btnC = {
-  padding: '10px 16px',
-  border: `1px solid ${C.cyan}`,
-  color: C.cyan,
-  fontFamily: 'IBM Plex Mono',
-  fontSize: 13,
-  cursor: 'pointer',
-  background: 'none',
-  borderRadius: 4
-};
-
 const btnG = {
   padding: '10px 16px',
   border: `1px solid ${C.green}`,
   color: C.green,
-  fontFamily: 'IBM Plex Mono',
-  fontSize: 14,
+  fontFamily: 'var(--font-ui)',
+  fontSize: 'var(--type-label)',
   fontWeight: 600,
   cursor: 'pointer',
   background: 'none',

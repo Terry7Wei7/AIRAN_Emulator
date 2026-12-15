@@ -1,0 +1,12 @@
+# Incremental dual-model build for a cluster already holding the v8 PM image.
+FROM airan-o1-agent:v8-pm-phase2 AS schema
+COPY netconf/smo-vendor/ /app/netconf/smo-vendor/
+RUN yanglint -p /app/netconf/smo-vendor -p /app/netconf/3gpp-rel17 /app/netconf/smo-vendor/_3gpp_nr_nrm.yang /app/netconf/3gpp-rel17/_3gpp-common-managed-element.yang /app/netconf/3gpp-rel17/_3gpp-nr-nrm-gnbdufunction.yang /app/netconf/3gpp-rel17/_3gpp-nr-nrm-nrcelldu.yang /app/netconf/airan-3gpp-profile.yang /app/netconf/airan-3gpp-pm.yang
+FROM schema AS native
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev libpcre2-dev && rm -rf /var/lib/apt/lists/*
+COPY netconf/oper_provider.c /tmp/oper_provider.c
+RUN cc -Wall -Wextra -O2 /tmp/oper_provider.c -o /usr/local/bin/airan-oper-provider -I/usr/local/include -L/usr/local/lib -lsysrepo -lyang
+FROM schema
+COPY --from=native /usr/local/bin/airan-oper-provider /usr/local/bin/airan-oper-provider
+COPY netconf/launcher.py netconf/smo_compat.py netconf/validate_smo.py netconf/smoke.py /app/netconf/
+RUN PYTHONPATH=/app:/app/netconf python /app/netconf/validate_smo.py

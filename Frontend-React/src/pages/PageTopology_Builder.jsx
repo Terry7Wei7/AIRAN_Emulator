@@ -1,4 +1,5 @@
-import { useState, useCallback, useRef, useEffect, useMemo } from "react";
+//import { useState, useCallback, useRef, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from 'react';
 import useOranStore from '../hooks/useOranStore';
 import {
   LineChart,
@@ -8,7 +9,6 @@ import {
   Tooltip,
   CartesianGrid
 } from "recharts";
-
 
 const COLORS = {
   bg: "#0a0e1a",
@@ -142,8 +142,8 @@ function Field({ label, value, onChange, type = "text", min, max, step, unit, op
 }
 
 
-function TopoCanvas({ rus, ues, areaW, areaH, onClickCanvas, selectedId, onSelect, tooltip, setTooltip, walls = [], setWalls, addMode }) {
-  const CANVAS_W = 840, CANVAS_H = 520;
+function TopoCanvas({ rus, ues, areaW, areaH,area_w = areaW,area_h = areaH, onClickCanvas, selectedId, onSelect, tooltip, setTooltip, walls = [], setWalls, addMode }) {
+  const CANVAS_W = 1680, CANVAS_H = 1040;
   const px = x => (x / areaW) * CANVAS_W;
   const py = y => (y / areaH) * CANVAS_H;
 
@@ -178,7 +178,20 @@ function TopoCanvas({ rus, ues, areaW, areaH, onClickCanvas, selectedId, onSelec
     });
     return best;
   };
+  // 計算 1 公尺對應多少像素 (假設畫布寬度為 1680px)
+  const pxPerMeter = 1680 / area_w; 
 
+  // 讓網格一格剛好代表 1 公尺 (或乘 2/5 代表 2公尺/5公尺)
+  const gridSizePx = pxPerMeter * 1; // 1公尺一格
+
+  const WALL_TYPES = {
+    GLASS: { name: "玻璃/窗戶", loss: 3, color: "#38bdf8" },
+    WOOD: { name: "木門/輕隔間", loss: 5, color: "#fbbf24" },
+    BRICK: { name: "磚牆", loss: 8, color: "#f97316" },
+    CONCRETE: { name: "鋼筋水泥牆", loss: 12, color: "#ef4444" },
+  };
+  // 牆壁資料範例 (座標轉換為相對公尺 m)
+  // walls: [{ id: 'w1', x1: 5, y1: 5, x2: 20, y2: 5, type: 'CONCRETE', loss: 12 }]
   return (
     <div style={{ 
       position: "relative", 
@@ -229,12 +242,16 @@ function TopoCanvas({ rus, ues, areaW, areaH, onClickCanvas, selectedId, onSelec
         onClickCanvas(x, y);
       }}
       */}
+
       {/* ==================== SVG 畫布 ==================== */}
       <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "auto" }}>
         <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke={COLORS.border} strokeWidth="0.5" opacity="0.4" />
+          <pattern id="grid" width={gridSizePx} height={gridSizePx} patternUnits="userSpaceOnUse">
+            <path d={`M ${gridSizePx} 0 L 0 0 0 ${gridSizePx}`} fill="none" stroke={COLORS.border} strokeWidth="0.5" opacity="0.4" />
           </pattern>
+          {/*<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke={COLORS.border} strokeWidth="0.5" opacity="0.4" />
+          </pattern>*/}
         </defs>
         <rect width="100%" height="100%" fill="url(#grid)" />
 
@@ -364,7 +381,8 @@ function TopoCanvas({ rus, ues, areaW, areaH, onClickCanvas, selectedId, onSelec
       </svg>
 
       {/* ==================== Tooltip (移到這裡！) ==================== */}
-      {tooltip && tooltip.ue && (
+    {/*   {tooltip && tooltip.ue && (*/}
+      {tooltip?.ue && (
         <div style={{
           position: "absolute",
           left: tooltip.x,
@@ -383,16 +401,16 @@ function TopoCanvas({ rus, ues, areaW, areaH, onClickCanvas, selectedId, onSelec
         }}>
           {/* ... Tooltip 內容保持不變 ... */}
           <div style={{ fontWeight: 700, marginBottom: 10, color: COLORS.ue, fontSize: 14 }}>
-            {tooltip.ue.id}
+            {tooltip.ue?.id}
           </div>
 
-          {tooltip.ue.dlThroughput !== undefined ? (
+          {tooltip.ue?.dlThroughput !== undefined ? (
             <>
               <div><b>Serving:</b> {tooltip.ue.servingRuId || '-'}</div>
-              <div><b>DL Throughput:</b> <span style={{color: "#10b981"}}>{tooltip.ue.dlThroughput?.toFixed(1)} Mbps</span></div>
-              <div><b>UL Throughput:</b> <span style={{color: "#10b981"}}>{tooltip.ue.ulThroughput?.toFixed(1)} Mbps</span></div>
-              <div><b>DL RB 利用率:</b> <span style={{color: "#f59e0b"}}>{tooltip.ue.rbUtilDl?.toFixed(1)}%</span> ({tooltip.ue.rbWidth} RB)</div>
-              <div><b>UL RB 利用率:</b> <span style={{color: "#f59e0b"}}>{tooltip.ue.rbUtilUl?.toFixed(1)}%</span></div>
+              <div><b>DL Throughput:</b> <span style={{color: "#10b981"}}>{tooltip.ue?.dlThroughput?.toFixed(1)} Mbps</span></div>
+              <div><b>UL Throughput:</b> <span style={{color: "#10b981"}}>{tooltip.ue?.ulThroughput?.toFixed(1)} Mbps</span></div>
+              <div><b>DL RB 利用率:</b> <span style={{color: "#f59e0b"}}>{tooltip.ue?.rbUtilDl?.toFixed(1)}%</span> ({tooltip.ue?.rbWidth} RB)</div>
+              <div><b>UL RB 利用率:</b> <span style={{color: "#f59e0b"}}>{tooltip.ue?.rbUtilUl?.toFixed(1)}%</span></div>
             </>
           ) : (
             <div style={{color: "#666"}}>尚未取得性能指標</div>
@@ -511,7 +529,7 @@ export default function TopologyBuilder({ wsRuUpdate }) {
     const fy = Math.round(y * 10) / 10;
     if (addMode === "ru") {
       const id = `RU${rus.length + 1}`;
-      setRus(prev => [...prev, { id, x: fx, y: fy, height: 5, azimuth: 0, tilt: 6, ant_gain: 10, ARFCN: 620000, pci: rus.length + 1,plmn: "46692",tx_power: scene.tx_power,bandwidth_mhz: 100,scs_khz: 30,tdd_pattern: scene.tdd_pattern }]);
+      setRus(prev => [...prev, { id, x: fx, y: fy, height: 5, azimuth: 0, tilt: 6, ant_gain: 10, arfcn: 620000, pci: rus.length + 1,plmn: "46692",tx_power: scene.tx_power,bandwidth_mhz: 100,scs_khz: 30,tdd_pattern: scene.tdd_pattern }]);
       setSelectedId(id);
     } else {
       const id = `UE${ues.length + 1}`;
@@ -608,10 +626,14 @@ export default function TopologyBuilder({ wsRuUpdate }) {
     // 從 modulation 轉 mcs_index（與後端 getMcsIndex 對齊）
     const mcsMap = { QPSK: 9, "16QAM": 16, "64QAM": 22, "256QAM": 28 };
     const mcsIndex = mcsMap[scene.modulation] ?? 28;
-
+    // 💡 取得真正的場景名稱 (優先順序: sceneName 狀態 > scene.name > scene.label)
+    const currentSceneName = sceneName || scene.name || scene.label || "default";
     return {
+      // 💡 1. 於最外層帶入場景名稱，方便後端 DTO / Map 直接抓取
+      scene_name: currentSceneName,
       meta: {
         generated_at: new Date().toISOString(),
+        scene_name: currentSceneName, // 💡 2. meta 內也補上 scene_name
         scenario: scene.label,
         environment: scene.env,
         area: { width_m: scene.area_w, height_m: scene.area_h },
@@ -954,17 +976,20 @@ export default function TopologyBuilder({ wsRuUpdate }) {
       ues: ues,
       savedAt: new Date().toISOString()
     };
-    const updatedScenes = [sceneData, ...savedScenes];
-    setSavedScenes(updatedScenes);
-    localStorage.setItem('saved_scenes', JSON.stringify(updatedScenes));
+    //const updatedScenes = [sceneData, ...savedScenes];
+    //setSavedScenes(updatedScenes);
+    //localStorage.setItem('saved_scenes', JSON.stringify(updatedScenes));
 
-    alert(`✅ 場景「${sceneName}」已儲存！`);
-    setSceneName("");
-
+    //alert(`✅ 場景「${sceneName}」已儲存！`);
+    //setSceneName("");
+    const scenessave_apiUrl = '/api/scenes/save';
     try {
-      const response = await fetch('http://localhost:8080/api/scenes/save', {
+      const response = await fetch(scenessave_apiUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true', // 👈 2. 加上這行！防止 ngrok 免費版傳回 HTML 警告頁面導致 JSON 解析失敗
+         },
         body: JSON.stringify(sceneData)
       });
 
@@ -983,12 +1008,31 @@ export default function TopologyBuilder({ wsRuUpdate }) {
 
   // 載入所有已儲存場景
   const loadSavedScenes = async () => {
+    const sceneload_apiUrl = '/api/scenes';
     try {
-      const res = await fetch('http://localhost:8080/api/scenes');
+      const res = await fetch(sceneload_apiUrl, {
+        headers: {
+          'ngrok-skip-browser-warning': 'true'
+        }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP 錯誤: ${res.status}`);
+      }
       const data = await res.json();
-      setSavedScenes(data);
+
+      // 💡 2. 檢查回傳資料是否為陣列，若不是則設為 [] 或從屬性中提取
+      if (Array.isArray(data)) {
+        setSavedScenes(data);
+      } else if (data && Array.isArray(data.scenes)) {
+        // 如果後端回傳的是 { scenes: [...] } 格式
+        setSavedScenes(data.scenes);
+      } else {
+        console.warn("後端回傳的場景資料格式不是陣列:", data);
+        setSavedScenes([]);
+      }
     } catch (err) {
-      console.error("載入場景列表失敗", err);
+      console.error("載入場景列表失敗:", err);
+      setSavedScenes([]); // 出錯時保持為空陣列，防止 React 崩潰
     }
   };
 
@@ -1140,11 +1184,14 @@ export default function TopologyBuilder({ wsRuUpdate }) {
     setIsLoading(true);
     const payload = buildTopologyJson();
 
+    const apiUrl = '/api/topology/simulate';
+
     try {
-      const response = await fetch('http://localhost:8080/api/topology/simulate', {
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true', // 👈 2. 加上這行！防止 ngrok 免費版傳回 HTML 警告頁面導致 JSON 解析失敗
         },
         body: JSON.stringify(payload),
       });
@@ -1160,7 +1207,7 @@ export default function TopologyBuilder({ wsRuUpdate }) {
       // Spring Boot Jackson 預設輸出 camelCase（calculatedRsrp, dlThroughput...）
       // 這裡做一次 mapping 讓兩邊一致
       if (dataWithInterference.ueList || dataWithInterference.ue_list) {
-        const ueListRaw = dataWithInterference.ueList || dataWithInterference.ue_list;
+        const ueListRaw = dataWithInterference?.ueList || dataWithInterference.ue_list;
         setUes(prevUes =>
           prevUes.map(ue => {
             // 同時支援 ue_id（snake）和 ueId（camel）
@@ -1513,38 +1560,40 @@ export default function TopologyBuilder({ wsRuUpdate }) {
             </Section>
             <hr style={{ border: `1px solid ${COLORS.border}`, margin: "16px 0" }} />
             <Section title="Scenario Management">
-              <Field
-                label="模擬時間"
-                type="number"
-                value={simulationTime}
-                onChange={setSimulationTime}
-                unit="sec"
-              />
+              {/* 加入這個 Grid 容器來實現並排 */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 8px" }}>
+                <Field
+                  label="模擬時間"
+                  type="number"
+                  value={simulationTime}
+                  onChange={setSimulationTime}
+                  unit="sec"
+                />
 
-              <Field
-                label="UE移動速度"
-                type="number"
-                value={mobilitySpeed}
-                onChange={setMobilitySpeed}
-                unit="m/s"
-              />
+                <Field
+                  label="UE移動速度"
+                  type="number"
+                  value={mobilitySpeed}
+                  onChange={setMobilitySpeed}
+                  unit="m/s"
+                />
 
-              <Field
-                label="A3 Offset"
-                type="number"
-                value={a3Offset}
-                onChange={setA3Offset}
-                unit="dB"
-              />
+                <Field
+                  label="A3 Offset"
+                  type="number"
+                  value={a3Offset}
+                  onChange={setA3Offset}
+                  unit="dB"
+                />
 
-              <Field
-                label="TTT"
-                type="number"
-                value={timeToTrigger}
-                onChange={setTimeToTrigger}
-                unit="ms"
-              />
-
+                <Field
+                  label="TTT"
+                  type="number"
+                  value={timeToTrigger}
+                  onChange={setTimeToTrigger}
+                  unit="ms"
+                />
+              </div>
             </Section>        
             <Section title="UE Population Curve">
 
@@ -1883,7 +1932,7 @@ export default function TopologyBuilder({ wsRuUpdate }) {
                                 <>
                                   {serving && (
                                     <div style={{marginBottom: 12}}>
-                                      <b>Serving Cell:</b> {tooltip.ue.servingCell} {serving.ru_id} 
+                                      <b>Serving Cell:</b> {selectedUE.servingCell} {serving.ru_id} 
                                       <span style={{color: COLORS.muted}}> (SINR: {serving.sinr_db?.toFixed(1)} dB)</span>
                                     </div>
                                   )}
@@ -1972,12 +2021,12 @@ export default function TopologyBuilder({ wsRuUpdate }) {
                             }}>
                               N Best Neighbor Cells
                             </div>
-                            {tooltip.ue.neighbors?.map(n=>(
+                           {/*  {tooltip.ue.neighbors?.map(n=>(
                               <div key={n.ru}>
                                 {n.ru}
                                 ({n.rsrp.toFixed(1)} dBm)
                               </div>
-                            ))}
+                            ))}*/}
                             {selectedUE.cell_measurements
                               .filter(c => c.neighbor)
                               .sort((a, b) => b.rsrp_dbm - a.rsrp_dbm)

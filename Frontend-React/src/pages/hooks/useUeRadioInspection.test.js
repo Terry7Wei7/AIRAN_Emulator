@@ -1,0 +1,31 @@
+import { renderHook, act } from '@testing-library/react';
+import { useUeRadioInspection } from './useUeRadioInspection';
+import { DEFAULT_SCENE } from '../constants';
+const resultData = { engine: 'sionna-rt', ue_id: 'UE1', paths: [], analysis: { serving_ru_id: 'RU1', ranking: [], sinr_db: 10 } };
+const props = { scene: DEFAULT_SCENE, sceneId: 18, rus: [{ id: 'RU1', x: 2, y: 2, tx_power: 30 }], walls: [], ue: { id: 'UE1', x: 10, y: 20, height: 1.5 }, enabled: true };
+let originalFetch;
+beforeEach(() => { jest.useFakeTimers(); originalFetch = global.fetch; global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => resultData }); });
+afterEach(() => { global.fetch = originalFetch; jest.useRealTimers(); });
+const advance = () => act(async () => { jest.advanceTimersByTime(400); });
+test('captures Before, compares same position and isolates a different UE', async () => {
+  const { result, rerender } = renderHook(p => useUeRadioInspection(p), { initialProps: props });
+  await advance(); expect(result.current.data).toEqual(resultData);
+  act(() => result.current.capture());
+  rerender({ ...props, ue: { ...props.ue, x: 80 }, rus: [{ ...props.rus[0], tx_power: 15 }] });
+  expect(result.current.data).toBeNull();
+  await act(async () => { await result.current.compare(); });
+  const body = JSON.parse(global.fetch.mock.calls.at(-1)[1].body);
+  expect(body.topology.ue_list[0].position.x_m).toBe(10);
+  expect(body.topology.ru_list[0].tx_power_dbm).toBe(15);
+  expect(result.current.after.result).toEqual(resultData);
+  rerender({ ...props, ue: { ...props.ue, id: 'UE2' } });
+  expect(result.current.before).toBeNull(); expect(result.current.after).toBeNull();
+});
+test('discards responses after hiding the view', async () => {
+  let resolve;
+  global.fetch.mockReturnValue(new Promise(done => { resolve = done; }));
+  const { result, rerender } = renderHook(p => useUeRadioInspection(p), { initialProps: props });
+  await advance(); rerender({ ...props, enabled: false });
+  await act(async () => { resolve({ ok: true, json: async () => resultData }); });
+  expect(result.current.data).toBeNull();
+});

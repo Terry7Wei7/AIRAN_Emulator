@@ -1,0 +1,63 @@
+submodule _3gpp_nr_nrm_nrsectorcarrier {
+		yang-version 1.1;
+
+		belongs-to _3gpp_nr_nrm { prefix ngnrm; }
+
+		import _3gpp_common_managed_function { prefix mf3gpp; }
+		import _3gpp_common_nrm_types { prefix nrmtype3gpp; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO ";
+
+                contact
+                      " Author: Balaji Shankaran
+                      <mailto:balaji.shankaran@radisys.com>";
+
+		description "NRSectorCarrier";
+
+		revision 2022-03-11 {
+				description "ITRI special revision";
+		}
+
+		revision 2018-08-02 {
+				description "Initial revision";
+		}
+
+		grouping NRSectorCarrier {
+				description "";
+				uses mf3gpp:ManagedFunction;
+
+				leaf txDirection {
+						config "true";
+						type nrmtype3gpp:txDirection;
+				}
+				leaf configuredMaxTxPower {
+						//config "false";
+						description "";
+						type uint16;
+				}
+				leaf arfcnDL {
+						config "true";
+						type uint32;
+				}
+				leaf arfcnUL {
+						config "true";
+						type uint32;
+				}
+				leaf bSChannelBwDL {
+						config "true";
+						type uint32;
+				}
+				leaf bSChannelBwUL {
+						config "true";
+						type uint32;
+				}
+				leaf sectorEquipmentFunction {
+						config "true";
+						description "fqBand for NR should be defined";
+						reference "23.622";
+						type nrmtype3gpp:t_dn;       	
+				}		
+		}    
+}
+

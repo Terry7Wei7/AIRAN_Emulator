@@ -1,0 +1,1060 @@
+{
+  "document": "RAN_Emulator_功能規格與操作手冊_v1.0_2026-11-05.md",
+  "date": "2026-11-05",
+  "basis": "Working-tree source snapshot; not a deployment or interoperability attestation",
+  "markdown_sha256": "44d4d24c91a0d252934d61957ca871081f7cc379f1087af7767d9e9e8c0811b6",
+  "sources": [
+    {
+      "path": "Frontend-React/package.json",
+      "sha256": "3d05440e812421be023a54bf6a54205776b0a3ae81dfb0c7ddbd5a984521b14c"
+    },
+    {
+      "path": "Frontend-React/src/App.css",
+      "sha256": "c5ac42e56bf8c34eb741d752bc879144f186d7ca0a48fcbb73b967177f7a9240"
+    },
+    {
+      "path": "Frontend-React/src/App.js",
+      "sha256": "a8442a863c6f376d301f5fbb186f2c0ec72b7b77b2154b198b7eb8d66e80378a"
+    },
+    {
+      "path": "Frontend-React/src/App.test.js",
+      "sha256": "8e6a46f26e09bf53900a3e9bfa96b5fda793b9a5eeb4ac8ea6294c9387693160"
+    },
+    {
+      "path": "Frontend-React/src/api/api.js",
+      "sha256": "84ae269eab9c53e8af547634daae022d4c771ebb5c93570cfad3af56c254a8f4"
+    },
+    {
+      "path": "Frontend-React/src/hooks/SimulationEngine.js",
+      "sha256": "f43b3255393e2dbb9f45f67de94aff602c866e981e10620a6b2facf4b3f34fa2"
+    },
+    {
+      "path": "Frontend-React/src/hooks/useOranStore.js",
+      "sha256": "fc7dd57fecf28ddd8b7127fae82012fb41af35a971e79249cdf6814dc1f45cb5"
+    },
+    {
+      "path": "Frontend-React/src/hooks/useWebSocket.js",
+      "sha256": "8647de6787b1a6e7ccd9f8b5e4298fc1c4f6fb9b15d8b928debe5c2f2fab3e02"
+    },
+    {
+      "path": "Frontend-React/src/index.css",
+      "sha256": "a14e3dabc861f4c4ac1a76f0fb62d446b2b98ea00090381bea9eb8150f4741c0"
+    },
+    {
+      "path": "Frontend-React/src/index.js",
+      "sha256": "23635949b17f95ec479c1da3d7bfe8d150899cd3924032adfd8d4ea01dc79f14"
+    },
+    {
+      "path": "Frontend-React/src/pages/PageOverview.css",
+      "sha256": "a94f1bcfce6ba8116289e9287182089d1640faece5a10f17f56ecde5e244f713"
+    },
+    {
+      "path": "Frontend-React/src/pages/PageOverview.jsx",
+      "sha256": "deaebd57a35dfa645d9a119ec6526d63c0e2159b80ba3ad8354784c2fe8a8a38"
+    },
+    {
+      "path": "Frontend-React/src/pages/PagePrediction.jsx",
+      "sha256": "9e18e3c671f4da0c11647a94e42f235bcc9a6905cc3f4f2049678322792b76db"
+    },
+    {
+      "path": "Frontend-React/src/pages/PageSimulation.jsx",
+      "sha256": "d17112006ff55e61dfe5770926789e81a9b19b15ac42c064cf51eb3dbc262ea9"
+    },
+    {
+      "path": "Frontend-React/src/pages/PageStrategy.jsx",
+      "sha256": "0bbce76a27180838cddc91bfb539c7625ce51ce77f5181e76783fd4253b6ca4e"
+    },
+    {
+      "path": "Frontend-React/src/pages/PageStrategy.test.jsx",
+      "sha256": "8d847bc0af32944d1322130f76cf3bd21ae1fc94128be3f130813a3f414e5d74"
+    },
+    {
+      "path": "Frontend-React/src/pages/PageTopology_Builder.jsx",
+      "sha256": "02d296cce2f717a365eb1bca26eb17f19065de704b91e505eaacc96df4b074ad"
+    },
+    {
+      "path": "Frontend-React/src/pages/TopologyBuilder.css",
+      "sha256": "480108fdf1a66908389232ad0b0aa52be0311b9aa47bf8f4ab1cf01aa6e6a341"
+    },
+    {
+      "path": "Frontend-React/src/pages/TopologyBuilder.jsx",
+      "sha256": "3e32bae32ee0993f23ecd5a8f01c45cba80a7edf8320afab1ec9173a4d3d8db2"
+    },
+    {
+      "path": "Frontend-React/src/pages/TopologyBuilder.test.jsx",
+      "sha256": "fd5b3927a070b2696830b647bb0d5cf1bdc4ddad4f41f6b9104f4613bb183987"
+    },
+    {
+      "path": "Frontend-React/src/pages/bacckup3.jsx",
+      "sha256": "90ba5a288a7a108d884a1cc575b9f030439eca603beaca8d17d66e99c79d823b"
+    },
+    {
+      "path": "Frontend-React/src/pages/backup.jsx",
+      "sha256": "bfc82c74eb49d2e62a5e31d57e918ef03e2701a2c58e3d6bfe58a2ffb3026500"
+    },
+    {
+      "path": "Frontend-React/src/pages/backup2.jsx",
+      "sha256": "32753ae7c7af884bbbf61541609e7ff99aa6be527991b1574387fef3cb9d6982"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/CoverageHeatmap.jsx",
+      "sha256": "0ec5d3c24831577ba2b4367568dda2fe4365a5ee685f4a163b8a3ceadc3f6606"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/GnbTimeChart.jsx",
+      "sha256": "543da633d552eb9fd9a30a200840e7a66ec0cf8714aeae3221f31bd5486d80ae"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/LidarLayerControls.jsx",
+      "sha256": "224651ee8e9c145b31fab66b53c29bf7c64a791899a82f80e4a5590c6d5469b3"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/LidarMapLayer.jsx",
+      "sha256": "e11c259ed3da10943ddf834df671baed3217b06e5eb7a283e8608856c5a169ab"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/LidarMapLayer.test.jsx",
+      "sha256": "6e34fed51a652cad4d0c57f178f4644089b55a4b9b6c510b1c97973ff29d7510"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/PropagationPanel.jsx",
+      "sha256": "e432f68a9c3a7aa44d24f3f475d60293be7600474f224ea61cc81a790a8eaed4"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/PropagationPanel.test.jsx",
+      "sha256": "479d7b2d3099f499759b0b12fab0d212abbd4e4cfe4c1f0c47b5f4cf774ec9a8"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/QualityComparisonCharts.jsx",
+      "sha256": "a0eada5afc12f8138649dd734c59c1648c51e5b18e61af5b34a0ea6cba7caab3"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/RadioControlEditor.jsx",
+      "sha256": "be434cb47b25f0f67b15b002782e03b9cf7d138054a4c80dd2b76c407e7d3b1d"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/RadioControlEditor.test.jsx",
+      "sha256": "47bc97f1088050702eea46c0b93c17d14d5c03b73006ffd398d9c9733aba6f3d"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/RadioControlThroughputChart.jsx",
+      "sha256": "63b75a7856f0b465e5357a9f846825597d1d83c6b465b04cc02c6b00c8ae5a67"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/RadioControlThroughputChart.test.jsx",
+      "sha256": "2565771854efcba808702d1ce2893107e9ce6259348cfabcbc0194498d8ced12"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/ScenarioLibrary.css",
+      "sha256": "3ed9d07903133bbf4da6bc33dbc0b12020fcbb440ce6dfc18667ddbc958914b1"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/ScenarioLibrary.jsx",
+      "sha256": "20fab6350f25bf45838bdf1abc6be650341b277d0dc4fd55d5bd8d7bc66303cd"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/ScenarioLibrary.test.jsx",
+      "sha256": "528ad846a0a69e70711dc4032c83c2c3fc98a4cb8dd0974bd40f236b3658d688"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/ServingDistributionChart.jsx",
+      "sha256": "786001f805102e932bec4f79a21deca74a0c69a15ef552918ff8a26d8a86c9c0"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/TopoCanvas.jsx",
+      "sha256": "af31f7733ba761300238e26c2cefdaad72fb84c0b7310017a92c0bb3b0e89404"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/TopoCanvas.test.jsx",
+      "sha256": "0bafed5a24e7e3d79b0cf8b735035bace31991ae4e4d50cced37351fb248cdb6"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/TopoUI.jsx",
+      "sha256": "54e2fec85b13986a1bdd8195a5a487ceafdd912f738e7fa0e351c2958a0f7c16"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/Topology3D.jsx",
+      "sha256": "8e7a66b48ca8fc5f26cf84b2fcef85ecfaaf2821d3a5b88b1c117bafd8f85a74"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeBehaviorControls.jsx",
+      "sha256": "f2c7d600ce26ba7c8cd39c79b077fca0e32ede27c7ac4c94976fc962170f56fb"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeBehaviorControls.test.jsx",
+      "sha256": "7954ea549463685550fafa84b565113aa376e203ab1038a43ef61518ce500b2b"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeDemandButtons.jsx",
+      "sha256": "fda3968ff9de8c9bd55797ab9488b27cd982a1609e1d816445346bc119cd3b7a"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeGroupControls.jsx",
+      "sha256": "6be21c6c6053efb1e7b2e72f7877d2d3b3e0fa97cb6d8f568f97287c94049a34"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeGroupControls.test.jsx",
+      "sha256": "41c75fdaf78dc0a7dcdbf18a0040c48126496ccd5fa3506012ae2037f9717715"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeRadioInspection.jsx",
+      "sha256": "c91e39f9a71c6d2d0d156daee15fb64938287ce68bbb85407213eac0ecc61ef4"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeRadioInspection.test.jsx",
+      "sha256": "81a93a24d32492563e2d53b8e91a992bce79a0f11b4d8cb415dbd1a4828c22ba"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeRouteLibrary.jsx",
+      "sha256": "46fc6132ca96150789ab5451eb99477ce3eba3c6dfc59d4c9ceb01889f9b83a5"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeRouteLibrary.test.jsx",
+      "sha256": "a948162942b582a0e060a17bcaa40b35b08c4c32dfb94cb885a84e1024da315e"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeScheduleControls.jsx",
+      "sha256": "a68cae8bdbc103f086a8e438e8a1215c9a43ad6f14fc476829d121d3eadcca08"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeScheduleControls.test.jsx",
+      "sha256": "13f5b928607502bc3c3cee146550fd9f6f1eadb8811f8d4cd30d6bb6c84617bd"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeZoneControls.jsx",
+      "sha256": "2a46addc761faec60b241507c038fa8a9de9b1eda9e73d7f7f54905d5962a72b"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/UeZoneControls.test.jsx",
+      "sha256": "3146a3137a6551ee58e1721bf269f55c3cc85cd003856f9f57fcc9189f45753b"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/WallMaterialControls.jsx",
+      "sha256": "a063d087d2ecf5be8cdc3ab9c36f83581f4b4e3db6f184dc78943aa3f9a32a13"
+    },
+    {
+      "path": "Frontend-React/src/pages/components/WallMaterialControls.test.jsx",
+      "sha256": "df78b65c5192ef0e03ef6c98995c35be1b28c9e63cf84390cf5d4d3befdf4ba4"
+    },
+    {
+      "path": "Frontend-React/src/pages/constants.js",
+      "sha256": "9cc9ca37ed22ae658a10ec4c8d72944bc0ed476c51db1346ed9bdc1a72fe3bd3"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useLidarLayer.js",
+      "sha256": "7459bc06089ebcf2a9788789e80a8750070fa4d730dcfafb9a61f9f9e5d4b047"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useLidarLayer.test.js",
+      "sha256": "f130cf91e32aefe78f13d51b5884723a43668a1234c0c9253aebcdbacd15a76c"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useRadioControlTrend.js",
+      "sha256": "68f088d8be8830be9722de8d4a19386f6d7a9adcb8a13a414a589b8a1d142e24"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useRadioControlTrend.test.js",
+      "sha256": "fe5ffea76534465baf72f6926933736a1d015b5606e92dfac7f14c18aef3c871"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useSceneManager.js",
+      "sha256": "d5044ae82d62ffb4369dc2ae2cce7e6d0bfdb7ec8c0b77e2f59fe7b8b88be50f"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useSceneManager.test.js",
+      "sha256": "cba46b98eb1068c91ab990da77b25e4e6075a89d4177746ed3f05c2bce488f65"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useSimulation.js",
+      "sha256": "5e38462c42107dd34affc7945e166f9f77566a93ce7d312d2a5eed9669f09176"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useSimulation.test.js",
+      "sha256": "3c8a858057a3811dff4d7d0df4e77ce1ea83d17e31f8a02a1c9834dc49d17755"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useSionnaCoverage.js",
+      "sha256": "44e4c271b205cd24db8a05149fab58f9f9bc804fd636b8b7916de02130615063"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useSionnaCoverage.test.js",
+      "sha256": "2152803e9ffacef1760fa750d3e2d7acefae50f63b91dfba847a8eba717d9777"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useUeRadioInspection.js",
+      "sha256": "81c181e9da3ebff06ed4cce0d5f0ae96a251298df65bae93cbcefad4ffd9437b"
+    },
+    {
+      "path": "Frontend-React/src/pages/hooks/useUeRadioInspection.test.js",
+      "sha256": "2b7f346c9b52d552b901a8ce083165f0fb4f808691b5f0f8442cc1a469e869f3"
+    },
+    {
+      "path": "Frontend-React/src/pages/test.jsx",
+      "sha256": "fd32e386981a040be174c341acc616fbe67a88c89089bfafc014e0cfb9a907b8"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/coverageHeatmap.js",
+      "sha256": "8d4ddf8ddc6ba495029b0ee5e1a6bd0e623a01a59a0b7bd1bb795355c8e8f386"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/coverageHeatmap.test.js",
+      "sha256": "a18bf58d6a752ef506ecabb5c0e5a81a687d666dc6e4fd00bd66eb2b4a602cca"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/gnbHistory.js",
+      "sha256": "5c2c24f5bf988c01b7e275c571b6b6a1e837597b2d4ccf40574291c21e24544a"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/gnbHistory.test.js",
+      "sha256": "e639f3ab91d116ce946e79c881fd84188c103eab60f407511bfee0732c0cb0d4"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/nrCalculator.js",
+      "sha256": "ed4c3ea6a18db1701d7b464630f9adf100f8679819ae96479bd04feb459df579"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/nrCalculator.test.js",
+      "sha256": "50c06246be0b4be8f5c9becdea6775d27c9414b32b29549b6e4bb0fa417a840b"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/qualityDistribution.js",
+      "sha256": "9a424c273cf5042f601cbe20823ffb85a34643d6c8c5aecad55a4b0f5cf9a771"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/qualityDistribution.test.js",
+      "sha256": "f96424ede396e11ead5c1e1bcbf1a5d2f8d0c2c670b58e4153f184fc72a9fc11"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/radioControlConfig.js",
+      "sha256": "c91965d89602b5aa83917105cc9d8e48e19848ea28d87fc35ef5d14c99729d27"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/radioControlConfig.test.js",
+      "sha256": "c830b5b3e0c7c4e88cfe91e0182c01fe27582c6303e44f2347c65b3b87394f2c"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/radioControlTrend.js",
+      "sha256": "8f1008818c1f51d17382428a0a18f7304f32a97cab42cd4c73c3d2710522533e"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/radioControlTrend.test.js",
+      "sha256": "18218e119050366dad454ab20859a0981ad135c0317fb6b41a939c64b63368e5"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ruHistory.js",
+      "sha256": "b82bdd8f98922eefcdb05bd772bebe53cd3f032bdd5f7f09fe6da71a542878e4"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ruHistory.test.js",
+      "sha256": "88bebd12aecc04436c36a0232c382f758656c4a866eb311b37cd8f289cf3c390"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ruIdentity.js",
+      "sha256": "964c582f283103b5af8ffd6b488b8395932233ccc1629e26347aabff2dd16c49"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ruIdentity.test.js",
+      "sha256": "7f39e9fab28611915f20547ef8f69974dd400644eb3098127e89492b394d029b"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ruIds.js",
+      "sha256": "c274ca7129a99986f19c6a6bf195481cd1d14597f5077a5fff191a2e542e5aa5"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ruIds.test.js",
+      "sha256": "e25e7349fd62df05455729fa661d7ba52a733a0dc0deb2d3dbbd0f96be8d497b"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/runtimeKpiAdapter.js",
+      "sha256": "71144e6bd26569bafd9b639ea47c2228eacd3932d9254a1963be951cb57b6b62"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/runtimeService.js",
+      "sha256": "a4fabec0b9a112911d6b27bb2dd950098c84effa7a9f77bd38668b5298dbb0c6"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/scenarioTemplates.js",
+      "sha256": "bfd5ebe8c12ae73322ecfcae51210c8d0d5064b7d27037c6f37fb323e35b5a37"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/scenarioTemplates.test.js",
+      "sha256": "d016cc1022d18b9653ee309b29c7cab1d9afa106d70880d3c8221241c0700d88"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/scene3d.js",
+      "sha256": "a32209e3671688d0e94308109c9c2410c447e1f0604310b4a21c83e83b9aa251"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/scene3d.test.js",
+      "sha256": "888e4fb902105e508a1eacc8a214b31e400e221cee97333e6fa29909ce273402"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/servingDistribution.js",
+      "sha256": "3905ba97c4643da327315b93e0d67655be347c62768f5285d0f742394e87e783"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/servingDistribution.test.js",
+      "sha256": "5bc51ea5da0901a6b5a9e129849f2ae78dd43fd82fed94db778a5bd350ca5aec"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/servingMeasurement.js",
+      "sha256": "e0444c6d3c0270023ee0395eefbb32c461b39ab24839c9d5c966a35068a43b73"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/servingMeasurement.test.js",
+      "sha256": "b615dea1572b5c3dec42c0a03f322ec808f6f34005be783377d46c167506dacf"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/sionnaCoverage.js",
+      "sha256": "5304a43eb2a95911efbae62ca4eca20a7bf7c80337f42c5c2ebd865cf51cf9a4"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/sionnaCoverage.test.js",
+      "sha256": "a7f87122e09b550a3bce05421118435f6c16db58ca5bc0610d2a7640f6811167"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/stcm.js",
+      "sha256": "12d075c349e61845cea07b593c5f2c575d7269e0d8077b108e37f8a91f478634"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/stcm.test.js",
+      "sha256": "0f60622f944839cb45993c9eecee6476dc96500b9d2fba6229b41abf640e5466"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueBehavior.js",
+      "sha256": "e5d308cc573e832c967088cc8b417e0bcb9c0ab48d2aba8b8878d8273db7dfba"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueBehavior.test.js",
+      "sha256": "e68d19f6436d2b89d6cc18de1cefb6ecb54ca88fbfec3044cc895d38f925e4fb"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueFields.js",
+      "sha256": "29896410dc2fd99f1d41b44dbafbd9707918fddc4a807318e545d0af63e8bb38"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueFields.test.js",
+      "sha256": "072bf4065884c178f55a35ff45912e57389e172160d8b5c84be2201eb03c06f6"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueGroups.js",
+      "sha256": "7ace1515ea60b1a17da1875802d65d3e7fcdb213529c599c577401219dbf9cab"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueGroups.test.js",
+      "sha256": "c1f6ea47617fc805a0fbf11e079f7fce67758624b57fa8c20609e1e0be689ce2"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueRadioInspection.js",
+      "sha256": "b78605dbedf8fa0fc8d0f7b9d7742b49f962efbfc932c840688cfa63ec64be8a"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueRadioInspection.test.js",
+      "sha256": "d9df163be8be8c6d55d86593decd5975b635cf72945319f433fd2565c0b37df4"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueRoutes.js",
+      "sha256": "580e5472323f4f00c2bd46c9b1fd3b28cd4cabaea6fca83124216980ea9f501a"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueSchedule.js",
+      "sha256": "f5f25173b16caee1f9d0bbb56778980a8eafbefc6df800df66e37b19afde9792"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueSchedule.test.js",
+      "sha256": "bb916dbbac09a2b056ac2a2400320447a002176d9ddd348a56e5f63677e30090"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueSpeed.js",
+      "sha256": "ff985eef269d3181d829ecc8cccac763e738f8a5f4983e66b99a82d783073e47"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueZones.js",
+      "sha256": "08a5f1442bb02864f7f6014822aa9cd98eadf205bc6b306bd505d7159db6c037"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/ueZones.test.js",
+      "sha256": "bad305f5c0082a8666903cf64f1b63b34f8a62a7a632665738b4fbcf2cebc5bd"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/wallMaterials.js",
+      "sha256": "0ee1a3e66f025196591ebfc4e177fa3371bfd131097d302bee4712e848761d2f"
+    },
+    {
+      "path": "Frontend-React/src/pages/utils/wallMaterials.test.js",
+      "sha256": "cac0b12e6b67826e080aa963f48fb89343e3050b545c5442131121a3db2828af"
+    },
+    {
+      "path": "Frontend-React/src/reportWebVitals.js",
+      "sha256": "714851669856152806c289f9aac6240b414bbac50c60ee4f7e6247f31eac0c1c"
+    },
+    {
+      "path": "Frontend-React/src/setupTests.js",
+      "sha256": "22583759d0045fdf8d62c9db0aacba9fd8bddde79c671aa08c97dcfd4e930cc6"
+    },
+    {
+      "path": "Frontend-React/src/theme.js",
+      "sha256": "dae29b615a141d99ebc403e9f972cff590a16af86cb24016925f301268b246ce"
+    },
+    {
+      "path": "backend/00-vgnb-template.yaml",
+      "sha256": "be646c999e8a705b1029f51a0f293606fdaa901a3128cf81af320f88937aaa97"
+    },
+    {
+      "path": "backend/RADIO_CONTROL.md",
+      "sha256": "7814ac92bde0faa0589d95798416892272b1e54d8816ade51ffd61138b10471b"
+    },
+    {
+      "path": "backend/SCENARIO_AI.md",
+      "sha256": "776d00348add8b30ba62d8d513147e4a03895ff727798b0b8a42c24863f580b4"
+    },
+    {
+      "path": "backend/central-db.yaml",
+      "sha256": "865ad10d5648a537181f6cb7297a2bdb436d50bd242383fc3af3e4809c5d194e"
+    },
+    {
+      "path": "backend/docs/link-adaptation.md",
+      "sha256": "99536971b083b503a99517aa1b4564b87550af89acc868f47ffc6118c4f6341e"
+    },
+    {
+      "path": "backend/docs/radio-control.md",
+      "sha256": "3f3728a22ba2960dea6401046b76c1458b17671e339cc38012ad60e3b732db3a"
+    },
+    {
+      "path": "backend/docs/ue-throughput.md",
+      "sha256": "a2540acdc0d5be2e10291d1cb83d08e49e66328d9a65a8af4ba0236aa67b4daf"
+    },
+    {
+      "path": "backend/docs/wall-propagation.md",
+      "sha256": "8d76e3842316ab1ae1ea6cfe2bf7424700a190061c9f3d49510d92cc622b8bf0"
+    },
+    {
+      "path": "backend/o1-agent/PM_JOBS.md",
+      "sha256": "c2b34ad1a8fab32be3cec92261fd6e7d203db98119ab84714c8a805d66c330b2"
+    },
+    {
+      "path": "backend/o1-agent/README.md",
+      "sha256": "a348a842e6247fdd2ea5b6a21a842d75319b7b9c652d3a23e696ff41e9aabb8d"
+    },
+    {
+      "path": "backend/o1-agent/agent.py",
+      "sha256": "8c0b91a892ef8c8133b68c6f0ba4e553ecf2613abd74e306f739f1a291f5e3ce"
+    },
+    {
+      "path": "backend/o1-agent/airan-o1-gateway.service",
+      "sha256": "b4bd79d7a9d260c3bdfc632646ee364d5eac453587b6297344041410be69c20f"
+    },
+    {
+      "path": "backend/o1-agent/expose.py",
+      "sha256": "285ba0b1f3bff4abfe3520169b4aab5da2fe09dcc76b72d9d75cd65f7642dada"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/SOURCE.json",
+      "sha256": "13585017badbf991be6f98333daa298af95efbbf9a849bbc86f803c3d5affef5"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-5g-common-yang-types.yang",
+      "sha256": "9fff7a0110609c812995efb10d3211712b5824a1d8eceeb24000a6971189e82d"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-5gc-nrm-configurable5qiset.yang",
+      "sha256": "0b5adf8b699d32ec8d5d95a8338a74dfa8ec535a2a35751beeef94bb50b80fa1"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-5gc-nrm-ecmconnectioninfo.yang",
+      "sha256": "57205614b35810df1c44bfa2f5b4707730d173141904664dab34b1c2d8690584"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-files.yang",
+      "sha256": "62a94c67784c4b4345d37ef28c7c5f9d1af9951e4e30850a23e1765162a9f5da"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-fm.yang",
+      "sha256": "4623a7bb6bc6c166c3f704bb5d0d90e381e32ef151195daec303e385472a28ab"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-managed-element.yang",
+      "sha256": "96a50baa2a39e486e5011b167487387db6b65a48ad54b7a464106f0ed1e5c481"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-managed-function.yang",
+      "sha256": "80f9135ae1c1dac8165e8562eaf68254267edbba11cb60b8f4e8e8fc9dd4e9c2"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-measurements.yang",
+      "sha256": "73b463cf4388b166d2d79b135264cd7031566de75a05d3c17c3a4dfd6726c168"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-subscription-control.yang",
+      "sha256": "79bc6ce0d1dfa77e45182354bde802610f2a251756f1094090947a4479f29907"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-top.yang",
+      "sha256": "fb1a7ece80e00b31c96b3a46e1c1338df55a342528228d5926da6f54a132940e"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-trace.yang",
+      "sha256": "8bb135f34e7b1ff73c759edf624822f227d6ed91596f7828c2b1b85e935eda26"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-yang-extensions.yang",
+      "sha256": "4af2caea9fb105a42ea76650228a70e57ff4090c08440a3fc519b94a49da3cf8"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-common-yang-types.yang",
+      "sha256": "cf2fda1d6acd158b0637c03d1e118c74ba7b6d09c41d7c6f279baab2f808e6a3"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-nr-nrm-gnbdufunction.yang",
+      "sha256": "ac272d2e2ee898ab15c1e90c282dd24d689df3bf1eda8078ccde3298885c52c4"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/_3gpp-nr-nrm-nrcelldu.yang",
+      "sha256": "8c8c533039edba078b9958d858fb84a8bcf896a1651bf8e2f9111620ffafb65a"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/ietf-inet-types.yang",
+      "sha256": "c1613a6d8b004ee5d0f0ae95b2ea8b33759801cbaf38f980fbc92bd399a09e6a"
+    },
+    {
+      "path": "backend/o1-agent/netconf/3gpp-rel17/ietf-yang-types.yang",
+      "sha256": "25516798613f862ad20831e59ba02b75ecdc9c6f5547ed5d90bda76143bf0112"
+    },
+    {
+      "path": "backend/o1-agent/netconf/airan-3gpp-pm.yang",
+      "sha256": "82291d497c118ce14533592a52d5e01d2bc8dc24a4ea0652bf806634faa56a67"
+    },
+    {
+      "path": "backend/o1-agent/netconf/airan-3gpp-profile.yang",
+      "sha256": "762e9a73e4dfe1d06cd681ca78e079184f5d494ab6058d795bb83f760c9e6450"
+    },
+    {
+      "path": "backend/o1-agent/netconf/airan-o1.yang",
+      "sha256": "29df4678b691da00033d2a037ae87025dba9c9ef667794f96920b9740571eec2"
+    },
+    {
+      "path": "backend/o1-agent/netconf/launcher.py",
+      "sha256": "53d644b6bcce5e4c84011ef5eb7e5282e01d892ea42b9b77c944fb9cd348cd16"
+    },
+    {
+      "path": "backend/o1-agent/netconf/measData.xsd",
+      "sha256": "8c85d17462eef072778615d9ebb530947d427a7e8aa37d051ec760cba1140cd2"
+    },
+    {
+      "path": "backend/o1-agent/netconf/nrm.py",
+      "sha256": "9a82ee63b2d3feb017c113aabc730963a3dd03c15047efebacafccf0db8b31e9"
+    },
+    {
+      "path": "backend/o1-agent/netconf/oper_provider.c",
+      "sha256": "807e8809084ad778ecbc8bcdb1c1d97c0e6ab50d6ccc0d0567d080a26c27da17"
+    },
+    {
+      "path": "backend/o1-agent/netconf/ready.py",
+      "sha256": "c038fd1bfca90ac7ead91c7262ab805a63d1733269ccb1887f40148bc4149c5b"
+    },
+    {
+      "path": "backend/o1-agent/netconf/smoke.py",
+      "sha256": "2fdeb589b15e0445d7e5d6dd9f178b0f3f6595b8a406101faa7cd80c081d3258"
+    },
+    {
+      "path": "backend/o1-agent/netconf/state.py",
+      "sha256": "f3673bb493a4e894e424028cc2e2cae9dda16c8a611f92a1cb4ba374558cfdc0"
+    },
+    {
+      "path": "backend/o1-agent/netconf/validate_nrm.py",
+      "sha256": "085cee420af58ae52fe2d7d07eeb46a422af7f0e79f425424c0042b81cb6868e"
+    },
+    {
+      "path": "backend/o1-agent/netconf/validate_pm.py",
+      "sha256": "673065424ffc799d55a9a7adc271706e3b03813a17dd8fc71f2c1f982792c9de"
+    },
+    {
+      "path": "backend/o1-agent/pm.py",
+      "sha256": "9f8d7325ed82d03a2ba7e840975b630adfdb1a7a9c1f5241db4dd95ab70d17f9"
+    },
+    {
+      "path": "backend/o1-agent/pm_jobs.py",
+      "sha256": "1470a2d3b4fda7932e8f3beff58753708fa472bbe8e5c9bb1654ffef98acdeaa"
+    },
+    {
+      "path": "backend/o1-agent/test_agent.py",
+      "sha256": "f300add14fb08be0e4f8865904a4f429030e8ff623bfb0f5f238b01944611231"
+    },
+    {
+      "path": "backend/o1-agent/test_netconf.py",
+      "sha256": "2991e08b750015d8a51fcdfb51a41d8421a91d827784772efed8ce444d196cf0"
+    },
+    {
+      "path": "backend/o1-agent/test_nrm.py",
+      "sha256": "167bf5699f8ef1f23d97b3e9f0f1bf6963f301781ed3c447430f59743e5ad739"
+    },
+    {
+      "path": "backend/o1-agent/test_pm.py",
+      "sha256": "9d0925be02ec8d79e3da6e03ac70e32f86f30d77259b68209428cac426b7a179"
+    },
+    {
+      "path": "backend/o1-agent/validate_jobs.py",
+      "sha256": "894f71d9d263ae68bbf686776bca7f40a8e207bb9076889a8b5a1b58f997032d"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "abda9a47e9caefa775cefc9076f270d18fb59fd595fb710c67ebf0908f1aa00e"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/OranDigitalTwinApplication.java",
+      "sha256": "eabe943d20973fe5eff0cfefb37564adb8bea158842af5a2efd1154657c16668"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/config/AppConfig.java",
+      "sha256": "5e309944c14d93c5214d6eaee8146ccc2baa1bfc08ffc2d66a9e532989de0b08"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/E2AgentController.java",
+      "sha256": "b6c1df13cac7432e4cffc1f9a53dcf8ad554595aab6eb69b5a496b5e68eda2f7"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/NdtController.java",
+      "sha256": "7c52c9d637edecf5337c4b97ec8efeae10ec24aec2a4c54464bd452765be785e"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/PmController.java",
+      "sha256": "9e864da60244c36a52e4fe71b16c2e27796122371da12ea5212a44104d20949b"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/RadioControlController.java",
+      "sha256": "89d57f43d2675797a1d3b271641985addbeb4741948890191ed55d56e3ecc407"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/RuController.java",
+      "sha256": "b28a4a5fc97bb618d8175ff385ab080a49b4cc61b3248599c12cd12163a17849"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/ScenarioTemplateController.java",
+      "sha256": "502d4c492f7c161b3ad0a90de50a56cb0c0e607d8c28c91735e03a472e4462a0"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/SceneController.java",
+      "sha256": "74e8b36f92b6a74ed7daa3b50c049c758b58ac0a2f6d1be688a5502421eb4a83"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/SimulationRuntimeController.java",
+      "sha256": "83f5bd8b2b78678de18e93eeb428da8f394a0252ae2850d10333736b295e2e67"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/SimulationStateController.java",
+      "sha256": "a5ad296317d95ca777226646cf8baa46d70ab5dfc7ee13ccab54df92aa014560"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/TestController.java",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/controller/TopologyController.java",
+      "sha256": "a306d9bf213c31d52f810a8902a51d9b8fa011c8585db3c7dc373cadecb339da"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/AlertDto.java",
+      "sha256": "7c4c1beceae346c38a7dbc72eab38fc2085fa43db49246fb3dce3acbb001ceba"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/BbuInfo.java",
+      "sha256": "4367d095f669576add6909be779e877462de27fd0c62959bc387515ca560b38c"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/CellFeature.java",
+      "sha256": "731e4dadf874e3881ada3b37a0bc3f4678f5ffeb5e52a32df264c07c2f94d10e"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/CellKpiResult.java",
+      "sha256": "9ef01152b3566f1056c6caa610a3e990e552213b39e5d19a9c051f0ceaf4299c"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/DeployRequest.java",
+      "sha256": "8fe0cdf22849963bca7c2b8f073310620da53bd7084784814bd4f3653a2f00a7"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/DeployResponse.java",
+      "sha256": "55a8789c694be68678df8ea9bce641b7f41ef6b61bb4c3113f592293ddd9b124"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/E2RuConfig.java",
+      "sha256": "ce98c6cdba921cd97a10c8b42ae653f0abe5d2b0bb85bf668c9d02ff250ef93f"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/GnbKpi.java",
+      "sha256": "f8a73d7f45aa921da621e7af8a437810ef5fbcf77b5b720e82b883b428850d7e"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/KpiSummary.java",
+      "sha256": "a151e709c2bbd982c6af02671a1ec53b459493f5296643aad9dc578e819b28f4"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/NdtResult.java",
+      "sha256": "2228ef6b78bdd74d8abc6b969e023ccd312e8aef41120acd2952009949cb06c1"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/PredEvent.java",
+      "sha256": "7dabd7304d5c3ee6eeffad3ef271ff0212df71e7db11531b1333a6b938fda6ac"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/PredictionRequest.java",
+      "sha256": "04f58ef1941e4f6e37e1885d306e9f58a3abe3292c29af6422f79d660546d75d"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/PredictionResult.java",
+      "sha256": "1e9d0e66d7ab904c3aa7f48e62c37c60a15e66fe26886713d57be182863120ac"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/RadioControlConfig.java",
+      "sha256": "83b7c591baf4962956f839981edb31ccd6eccde0b941398791d41fcf8ed1b31a"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/RuUpdateRequest.java",
+      "sha256": "5fedff449db1d6df2706ce25537a7f8b145234287119faa4a41b04cf5171b260"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/ScenarioConfig.java",
+      "sha256": "9cd72d4b824e56818cd50e3b739313bd1367f77c0153785049dcd010a799590f"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/SnapshotSummary.java",
+      "sha256": "70d83ef8ef00afc477169edb6680e45b29a255fe560eb4c9adc5856daed26f5a"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/StrategyTrigger.java",
+      "sha256": "851db2f8512b60e6ea73f6a4fa2b14122ab6ed194844d6720afa1e201bfcbec6"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/Topology.java",
+      "sha256": "c74f5a44f2734dc2033f82a15fae97987431422b53b0a0ca7c38606075e96ac5"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/UeInfo.java",
+      "sha256": "192a5df74c7c3ac49e99906abc152019901868128020c5f7dd8f7df78aa7fed0"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/UploadResponse.java",
+      "sha256": "6b0e6fc3fb6993fc1d693271f7b9c324103eacd1a882e9dd3ebe7644b0ea4a67"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/dto/WsMessage.java",
+      "sha256": "5fa8d9dc749535a7ba88b4c797d2b9e8a68bd5065eed2895c168780c2b5911d3"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/entity/PmFtpConfig.java",
+      "sha256": "e5f338870c86ed0f190e8c220c6756e66e09ee379dc146fa91ba88242b4c8c26"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/entity/SavedScene.java",
+      "sha256": "c60793b05cea24559fadee764819736377484037b2f54bdbb25e7efe2dbbfcde"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/entity/ScenarioTemplate.java",
+      "sha256": "06919c4349450bc7a658926774f83d05e951125e3f1e79fca6534e3d59c3ca0f"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/entity/SimulationState.java",
+      "sha256": "6e812e759dc69d76da47fa52aa0860ff98243d88a580bc53c38b17ff53877a25"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/entity/StrategyRecord.java",
+      "sha256": "2971554485844505e54dbf8d98ae9bc7fafceec50ac1db6853f369b1290e54ac"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/entity/TelemetrySnapshot.java",
+      "sha256": "b72f3cf33a1286d1d5387c3cebb62d5c1583af05876f4cf53da63e06958b5da8"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/repository/PmFtpConfigRepository.java",
+      "sha256": "1e1d4b1a174f8bd30fabacdf3f62d3af350ffc330d8306d6011ac220634dda22"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/repository/SavedSceneRepository.java",
+      "sha256": "7546aa37b7b24c70944eeb270b22e0928de24388b40d9733c8db7c942442eadb"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/repository/ScenarioTemplateRepository.java",
+      "sha256": "90304355bbab9401947eae3ef62f66e2f358da15dff92084bf21405a8d748874"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/repository/SimulationStateRepository.java",
+      "sha256": "3482f93dc53846b735a529464fdda37029edc884203cb71233d6d5e926fc87c9"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/repository/StrategyRecordRepository.java",
+      "sha256": "624d05cc967622e4a1134f3236f89d009256967d3ccb328d349471941dd1098c"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/repository/TelemetrySnapshotRepository.java",
+      "sha256": "6df90f53c3bdc7ca2f985f24adabcd9f874bcc0dfe3bdbdba7e9c320a671bbba"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/CellFeatureAggregatorService.java",
+      "sha256": "93aed5c761674fa50c544b262edff29fd9457170e4b287215f111d1fb6cf2836"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/CellFeatureAssembler.java",
+      "sha256": "7818eaec81852a62d98f58a0bbc559006e66f005f42aef90ddd7f4b126da6c22"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/CellKpiPredictionService.java",
+      "sha256": "cc8ca16c8100c855d4f03419e8b9712d261767107a32bf217a677fa2aefc73f2"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/GnbProvisioningEngineService.java",
+      "sha256": "65394cec910f4c95689c3f8afed1e108fc2294842007943396c9ff60823772c6"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/InferenceClientService.java",
+      "sha256": "4972a24bc3fe5486ff3000de372a6dc2e2540a9a266958b08095cb0e87798ae0"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/IrmService.java",
+      "sha256": "a9a1d32f0726c3d8e5eb9f605e774924edb5fa40497c44c0b559239ceb16bf4f"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/KpiParserService.java",
+      "sha256": "3151cd16d4ab531543878543fb41a249b1eef12d3adf399064e47274308aa42c"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/LinkAdaptation.java",
+      "sha256": "642964001d0dec7ae8e14a2b0feb101a53ee7be345aab7ccc60a634b34e227ad"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/NdtOutputService.java",
+      "sha256": "5771950d3e1eff7bc78482c30ab00792d95fe49e624b71ed748cd678330e6ba8"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/O1AgentProvisioningService.java",
+      "sha256": "d86dee84b0fdf73fd462c4b40957edf404d1ee94ecb2e660a2c5cdba717ee5f9"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/PredictionService.java",
+      "sha256": "9826e7a6746285952fa9db9cd302e7bde19ef9e20885c223407ba3201f0c3f65"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/PropagationSimulationService.java",
+      "sha256": "05be1fdec1f96b39ca5dc0424a240e9d66659e3054a34532cd8073fd33fd3293"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/RadioControlConfigService.java",
+      "sha256": "08a9aa9659f1564c7e173c08b6a55332f423d78d7d5b04a2dfa15d34a9df70ae"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/RadioControlSshService.java",
+      "sha256": "8c8f1558103c0844da736fa8975638becb4b2081e2e4416d67aa9f95680e265a"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/RadioFrequency.java",
+      "sha256": "dd95cd256db342e9455feb25b024d6069ff1a6418c61e2f12b1253f51e12e5f3"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/RadioRbPolicyService.java",
+      "sha256": "c6dddcb17495806e04c8053eb956d90bf58c06516def9c3dbb53d119d61acb42"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/ScenarioGenerationService.java",
+      "sha256": "2fefa59bd8f5f476c7114c022bf85c48e707fa0636081eb079736f0e62c8370d"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/SceneService.java",
+      "sha256": "a488f66d55b6321c1658c7fb5a7850ff0d89763a579c9bbe881e4edaef1ead96"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/SimulationRuntimeService.java",
+      "sha256": "fad6b9a1308e43f1439d0f511c90c2bf15507490f528e263434ea0c26aba279f"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/SimulationStateService.java",
+      "sha256": "a47b8109b0a362888b18371f96cf8382790307f75d453ebab4c3c5cb4e101b9e"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/SimulatorService.java",
+      "sha256": "3f6f2e15ad8398599fa0606baded76f34e3deaff8e7036270b554f575759b743"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/SionnaClient.java",
+      "sha256": "4d45049c2e8b8cf84d920e89935c1d2fb8c38362651117fe9ba84676f9de3b2a"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/StrategyService.java",
+      "sha256": "3481a46e3a63e0a571940e4c2950349201e35a270077381c28ab684f49dcd285"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/TelemetryService.java",
+      "sha256": "b60f682dfa140992e1f341248025d52c82dbfa1a3dc49a575bda8966cfa3ad3e"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/TopologyService.java",
+      "sha256": "2d72e69fa57fa972ffe67846d51358df819618bfe2fa949e39cf13747ebfb078"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/UeThroughputService.java",
+      "sha256": "580c302552a6e4203ea874a3f06516221ab0c061d47b4c4299ab7b5ce04e30f7"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/service/WallPropagation.java",
+      "sha256": "75a90cb2e0f22bf1f12ded14a8e40d84f6f28ec20a0e448e263955ccfec7c63f"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/websocket/WebSocket.java",
+      "sha256": "a930ae29df23ba32aeddf0cf87083f4f9832a229f3404ae17f3cb3e1fbd65019"
+    },
+    {
+      "path": "backend/src/main/java/com/oran/twin/websocket/WsPublisher.java",
+      "sha256": "2e12c1ef8500018b88880d941a872c78b990a204915e41ae18e6c6303fc17159"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "df516468f125460c5d10ba0371d80ea9a3687e555699c02f2b04a4d6868a7b40"
+    },
+    {
+      "path": "backend/src/main/resources/scenario-schema.json",
+      "sha256": "ecd35f37289a1f5508b94241d62a5ba9fe911f21b92cfbb22131886a117ea88e"
+    },
+    {
+      "path": "sionna-service/README.md",
+      "sha256": "ed46d5a5c6fe2ea7ae38bff10c58ce9fda668507a45255e0566af60c69718fb0"
+    },
+    {
+      "path": "sionna-service/app.py",
+      "sha256": "ab7f8d81cec16a2ed679a4c88972e4516e17d36094f8a201e492eaf9d10d6233"
+    },
+    {
+      "path": "sionna-service/compose.yaml",
+      "sha256": "d62eb8d209bbf86213bba263bcb56581affceda3129c315235f9625ab2f0becf"
+    },
+    {
+      "path": "sionna-service/coverage.py",
+      "sha256": "a49f893f05c67e8b45af5b2df954c1dcce00772e68d2d06add47bd5493b6d603"
+    },
+    {
+      "path": "sionna-service/engine.py",
+      "sha256": "edc624c18b3cab5b70c132f4125f408cbac4b04f8ac514a7474e69567ea74f1d"
+    },
+    {
+      "path": "sionna-service/inspection.py",
+      "sha256": "d1361f4789f3b643bfcdc74fa6906f6ea5cecfa08367383eb87f01391f53251a"
+    },
+    {
+      "path": "sionna-service/requirements.txt",
+      "sha256": "0f9194d5efce36cda5a8862873d9e653f85d4ea0c59c86f285cbc08534b1b73a"
+    },
+    {
+      "path": "sionna-service/start.sh",
+      "sha256": "b3133e71284bcd515e59722f15258954473cafae81cfc8c2e58de83559301a25"
+    },
+    {
+      "path": "sionna-service/tests/test_coverage.py",
+      "sha256": "42aa029b2cb216b57e4d4272663233ec8df5254cc4189b5e7ba723913cc5c2d7"
+    },
+    {
+      "path": "sionna-service/tests/test_engine.py",
+      "sha256": "4172224e4fe9770ed0e33be72bd47de358c23d34e87382523c2eff5b51852f13"
+    },
+    {
+      "path": "sionna-service/tests/test_inspection.py",
+      "sha256": "97633952bfbf89c23c824a914831bf2d892bafb18f5d00282a97aa3e46c49281"
+    }
+  ]
+}

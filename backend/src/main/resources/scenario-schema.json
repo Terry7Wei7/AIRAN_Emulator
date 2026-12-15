@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "properties": {
+    "duration": {
+      "type": "integer"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "random",
+        "static",
+        "route"
+      ]
+    },
+    "a3Offset": {
+      "type": "number"
+    },
+    "timeToTrigger": {
+      "type": "integer"
+    },
+    "dlDemand": {
+      "type": "number"
+    },
+    "ulDemand": {
+      "type": "number"
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "t",
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "points"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "duration",
+    "speed",
+    "mode",
+    "a3Offset",
+    "timeToTrigger",
+    "dlDemand",
+    "ulDemand",
+    "timeline",
+    "routes"
+  ],
+  "additionalProperties": false
+}

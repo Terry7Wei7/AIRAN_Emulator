@@ -1,0 +1,3 @@
+FROM airan-o1-agent:v10-ftp-server
+COPY ftp_server.py test_ftp_server.py /app/
+RUN python -m unittest test_ftp_server -v

@@ -1,0 +1,30 @@
+module gnb_vs_config {
+		yang-version 1.1;
+
+		namespace "urn:rdns:com:radisys:nr:gnb";
+		prefix "vsConfig";
+
+                import gnb_du_vs_config { prefix duVsConfig; }
+                import gnb_cu_vs_config { prefix cuVsConfig; }
+                //import gnb_cu_cp_vs_config { prefix cuCpVsConfig; }
+                //import gnb_cu_up_vs_config { prefix cuUpVsConfig; }
+
+                organization "Radisys India Private Limited
+                             Copyright TODO";
+
+                contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+                      
+
+
+		revision 2019-12-31 {
+				description "Initial revision";
+		}
+
+		container gnbvs {
+				description "VsData GNB level";
+				list gnbDuConfig { key "id"; uses duVsConfig:gnbDuConfig; max-elements 21;}
+				list gnbCuConfig { key "id"; uses cuVsConfig:gnbCuConfig; max-elements 21;}
+				//list gnbCuCpConfig { key "id"; uses cuCpVsConfig:gnbCuCpConfig; max-elements 21;}
+				//list gnbCuUpConfig { key "id"; uses cuUpVsConfig:gnbCuUpConfig; max-elements 21;}
+		}
+}

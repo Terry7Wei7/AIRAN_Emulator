@@ -1,0 +1,636 @@
+submodule gnb_cell_cu_meas_vs_config{
+	yang-version 1.1;
+	belongs-to gnb_cell_cu_vs_config { prefix cellCuVsConfig; }
+
+	organization "Radisys India Private Limited
+		Copyright TODO";
+
+	contact "Balaji Shankaran <balaji.shankaran@radisys.com>";
+
+
+	description " Vendor Specific information for CU CELL Measurement";
+
+	revision 2019-12-31 {     	
+		description "Initial revision";
+	}                         	
+
+	typedef qOffsetRange{
+		type enumeration{
+			enum DB_24;
+			enum DB_22;
+			enum DB_20;
+			enum DB_18;
+			enum DB_16;
+			enum DB_14;
+			enum DB_12;
+			enum DB_10;
+			enum DB_8;
+			enum DB_6;
+			enum DB_5;
+			enum DB_4;
+			enum DB_3;
+			enum DB_2;
+			enum DB_1;
+			enum DB0;
+			enum DB1;
+			enum DB2;
+			enum DB3;
+			enum DB4;
+			enum DB5;
+			enum DB6;
+			enum DB8;
+			enum DB10;
+			enum DB12;
+			enum DB14;
+			enum DB16;
+			enum DB18;
+			enum DB20;
+			enum DB22;
+			enum DB24;
+		}
+	}
+
+	typedef ssbSubCarrierSpacing {
+		type enumeration {
+			enum KHZ15;
+			enum KHZ30;
+			enum KHZ60;
+			enum KHZ120;
+			enum KHZ240;
+			enum SPARE1;
+			enum SPARE2;
+			enum SPARE3;
+		}
+	}
+
+	typedef  measobjectType {
+		type enumeration {
+			enum MEAS_OBJECT_NR;
+			enum MEAS_OBJECT_EUTRA;
+		}
+	}
+
+
+	typedef timeToTrigger {
+		type enumeration {
+			enum MS0;
+			enum MS40; 
+			enum MS64;
+         enum MS80; 
+			enum MS100;
+			enum MS128;
+			enum MS160;
+			enum MS256;
+			enum MS320;
+			enum MS480;
+			enum MS512;
+			enum MS640;
+			enum MS1024;
+			enum MS1280;
+			enum MS2560;
+			enum MS5120;
+		}
+	}
+
+	typedef rsType {
+		type enumeration {
+			enum SSB;
+			enum CSI_RS;
+		}
+	}
+
+	typedef reportInterval {
+		type enumeration {
+			enum  MS120;
+			enum  MS240;  
+			enum  MS480;  
+			enum  MS640;  
+			enum  MS1024; 
+			enum  MS2048; 
+			enum  MS5120; 
+			enum  MS10240;
+			enum  MS20480;
+			enum  MS40960;
+			enum  MIN1;   
+			enum  MIN6;   
+			enum  MIN12;  
+			enum  MIN30;  
+		}
+	}
+
+	typedef reportAmount {
+		type enumeration {
+			enum R1;
+			enum R2;
+			enum R4;
+			enum R8;
+			enum R16;
+			enum R32;
+			enum R64;
+			enum INFINITE;
+		}
+	}
+
+	typedef eventId {
+		type enumeration {
+			enum EVENT_A1;
+			enum EVENT_A2;
+			enum EVENT_A3;
+			enum EVENT_A4;
+			enum EVENT_A5;
+			enum EVENT_A6;
+		}
+	}
+
+	typedef  reportConfigType {
+		type enumeration {
+			enum REPORT_CONFIG_NR;
+			enum REPORT_CONFIG_INTER_RAT;
+		}
+	}
+
+	typedef reportType {
+		type enumeration {
+			enum PERIODICAL; 
+			enum EVENT_TRIGGERED; 
+			enum REPORT_CGI;
+		}
+	}
+
+	grouping reportQuantity {			
+		description "Contains Report Quantity";
+		leaf rsrp {           	
+			description "Indicates the value of Reference Signal Received Power";
+			type boolean;     	
+			mandatory false;
+			config true;   	
+		}                     	
+		leaf rsrq {           	
+			description "Indicates the value of Reference Signal Received Quality";
+			type boolean;     	
+			mandatory false;
+			config true;   	
+		}
+		leaf sinr {
+			description "Indicates the value of Signal to Interference plus Noise Ratio";
+			type boolean;
+			mandatory false;
+			config true;   	
+		}
+	}
+
+	grouping  qOffsetRangeInfo
+	{
+		description "Contains the measurement object specific offset range of the neighbouring cell frequency information";
+		leaf rsrpOffsetSsb{
+			description "Indicates the RSRP Offset of Synchronization Signal Block";
+			type qOffsetRange;
+			mandatory false;
+			config true;   	
+		}
+		leaf rsrqOffsetSsb{
+			description "Indicates the RSRQ Offset of Synchronization Signal Block";
+			type qOffsetRange;
+			mandatory false;
+			config true;   	
+		}   
+		leaf sinrOffsetSsb{
+			description "Indicates the SINR Offset of Synchronization Signal Block ";
+			type qOffsetRange;
+			mandatory false;
+			config true;   	
+		}   
+		leaf rsrpOffsetCsiRs{
+			description "Indicates the RSRP Offset of Channel State Information Reference Signal";
+			type qOffsetRange;
+			mandatory false;
+			config true;   	
+		}
+		leaf rsrqOffsetCsiRs{
+			description "Indicates the RSRQ Offset of Channel State Information Reference Signal";
+			type qOffsetRange;
+			mandatory false;
+			config true;   	
+		}
+		leaf sinrOffsetCsiRs{
+			description "Indicates the SINR Offset of Channel State Information Reference Signal";
+			type qOffsetRange;
+			mandatory false;
+			config true;   	
+		}
+	}
+
+	grouping cellToAddModInfo 
+	{
+		leaf pci {
+			description "Indicates the value of Physical Cell Identifier"; 
+			type uint16 {
+				range "0..1007" {
+					error-message "pci value should be in between 0 to 1007";
+				}
+			}
+		}
+		container cellIndividualOffset {
+			description "Contains the information about individual cell Offset";
+			uses  qOffsetRangeInfo;
+		} 
+	}
+
+	grouping measObjectToAddMod
+	{
+		description "Contains the information about measurement objects to add or modify";
+		leaf measObjectId {
+			description "Indicates the Identifier of Measurement Object";
+			type uint8 {
+				range "1..64" {
+					error-message "measObjectId value should be in between 1 to 64";
+				}
+			}
+		}
+		leaf measObjectType {
+			description "Indicates the type of Measurement Object";
+			type measobjectType;
+			mandatory false;
+			config true;   	
+		}
+		container measObjectNr {
+			description "Contains the information about measurement object new radio";
+			leaf ssbFrequency {
+				description "Indicates the Frequency of Synchronization Signal Block";
+				type uint32 {
+					range "0..3279165" {
+						error-message "ssbFrequency value should be in between 0 to 3279165";
+					}
+				}
+				mandatory false;
+				config true;   	
+			}
+			leaf ssbSubCarrierSpacing {
+				description "Indicates the Sub Carrier Spacing of Synchronization Signal Block";
+				type   ssbSubCarrierSpacing;
+				mandatory false;
+				config true;   	
+			}
+			container qOffsetRangeList {
+				description "Contains the measurement object specific offset range of the neighbouring cell frequency Range List";
+				uses  qOffsetRangeInfo;
+			}
+			list cellToAddModInfo {
+				description "Contains the list of cells to add or modify";
+				max-elements 32; //MAX_NR_CELL_MEAS;
+				key pci;
+				uses cellToAddModInfo;
+			}
+		}
+	}
+
+	grouping measTriggerQuantity {
+		description "Contains the information about measurement trigger quantity";
+		choice triggerQuantity {
+			case measRsrp {
+				leaf rsrp {
+					description "Indicates the value of Reference Signal Received Power";
+					type uint8 {
+						range "0..127" {
+							error-message "rsrp value should be in between 0 to 127";
+						}
+					}
+					mandatory false;
+					config true;   	
+				}
+			}
+			case measRsrq {
+				leaf rsrq {
+					description "Indicates the value of Reference Signal Received Quality";
+					type uint8 {
+						range "0..127" {
+							error-message "rsrp value should be in between 0 to 127";
+						}
+					}
+					mandatory false;
+					config true;   	
+				}
+			}
+			case measSinr {
+				leaf sinr {
+					description "Indicates the value of Signal to Interference plus Noise Ratio";
+					type uint8 {
+						range "0..127" {
+							error-message "rsrp value should be in between 0 to 127";
+						}
+					}
+					mandatory false;
+					config true;   	
+				}
+			}
+		}
+	}
+
+	grouping measTriggerQuantityOffset {
+		description "Contains the information about measurement trigger quantity";
+		choice triggerOffset {
+			case measRsrp {
+				leaf rsrp {
+					description "Indicates the value of Reference Signal Received Power";
+					type uint8 {
+						range "0..60" {
+							error-message "rsrp value should be in between 0 to 60. Converted to (-30..30) internally. 0 means -30, 1 means -29 and 30 means 0 and so on";
+						}
+					}
+					mandatory false;
+					config true;   	
+				}
+			}
+			case measRsrq {
+				leaf rsrq {
+					description "Indicates the value of Reference Signal Received Quality";
+					type uint8 {
+						range "0..60" {
+							error-message "rsrp value should be in between 0 to 60. Converted to (-30..30) internally. 0 means -30, 1 means -29 and 30 means 0 and so on";
+						}
+					}
+					mandatory false;
+					config true;   	
+				}
+			}
+			case measSinr {
+				leaf sinr {
+					description "Indicates the value of Signal to Interference plus Noise Ratio";
+					type uint8 {
+						range "0..60" {
+							error-message "rsrp value should be in between 0 to 60. Converted to (-30..30) internally. 0 means -30, 1 means -29 and 30 means 0 and so on";
+						}
+					}
+					mandatory false;
+					config true;   	
+				}
+			}
+		}
+	}
+
+	grouping commonEventAttribute {
+		description "Contains the information about Common Event Attribute";
+		leaf reportOnLeave {
+			description "Indicates if the UE shall initiate the measurement reporting procedure when the leaving condition is met for a cell in cellsTriggeredList, as specifies in 3gpp 38.331 5.5.4.1";
+			type boolean;
+			mandatory false;
+			config true;   	
+		}
+		leaf hysteresis {
+			description "Indicates the value of hysteresis";
+			type uint8 {
+				range "0..30" {
+					error-message "hysteresis value should be in between 0 to 30";
+				}
+			}
+			mandatory false;
+			config true;   	
+		}
+		leaf timeToTrigger {
+			description "Indicates the time to trigger";
+			type timeToTrigger;
+			mandatory false;
+			config true;   	
+		}
+	}
+
+	grouping eventReportConfig {
+		leaf eventRsType {
+			description "Indicates the type of Reference Signal";
+			type rsType;
+			mandatory false;
+			config true;   	
+		}
+		leaf eventReportInterval {
+			description "Indicates reporting interval";
+			type reportInterval;
+			mandatory false;
+			config true;   	
+		}
+		leaf eventReportAmount {
+			description "Indicates reporting amount";
+			type reportAmount;
+			mandatory false;
+			config true;   	
+		}
+		container eventMeasReportQuantity {
+			description "Contains the information about measurement report quantity";
+			uses reportQuantity;
+		}
+		leaf eventMaxReportCell {
+			description "Indicates the maximum number of non-serving cells to include in the measurement report";
+			type uint8;
+			mandatory false;
+			config true;   	
+		}
+		leaf eventInculdeBeamMeasurements {
+			description "To indicate beam measurement if included or not";
+			type boolean;
+			mandatory false;
+			config true;   	
+		} 
+	}
+
+	grouping eventA3 {
+		leaf eventA3useWhiteCellList {
+			type boolean;
+			mandatory false;
+			config true;   	
+		}
+	}
+
+	grouping eventA4 {
+		leaf eventA4UseWhiteCellList {
+			type boolean;
+			mandatory false;
+			config true;   	
+		}
+	}
+
+	grouping eventReport {
+		description "Contains the information about event report";
+		leaf eventId {
+			description "Indicates the identifier of the event";
+			type eventId;
+			mandatory false;
+			config true;   	
+		}
+		choice event {
+			case A1 {
+				container  measTriggerQuantityA1{ 
+					uses measTriggerQuantity;
+				}
+			}
+			case A2 {
+				container  measTriggerQuantityA2{ 
+					uses measTriggerQuantity;
+				}
+			}
+			case A3 {
+				container  measTriggerQuantityOffsetA3{ 
+					uses measTriggerQuantityOffset;
+					uses eventA3;
+				}
+			}
+			case A4 {
+				container  measTriggerQuantityA4{ 
+					uses measTriggerQuantity;
+					uses eventA4;
+				}
+			}
+		}
+		uses commonEventAttribute;
+		uses eventReportConfig;
+
+	}
+
+	grouping periodicReportConfig {
+		description "Contains the information about periodic report configuration";
+		leaf periodicRsType {
+			type rsType;
+			mandatory false;
+			config true;   	
+		}
+		leaf periodicReportInterval {
+			description "Indicates reporting interval";
+			type reportInterval;
+			mandatory false;
+			config true;   	
+		}
+		leaf periodicReportAmount {
+			description "Indicates reporting amount";
+			type reportAmount;
+			mandatory false;
+			config true;   	
+		}
+		container periodicMeasReportQuantity {
+			description "Contains the information about measurement report quantity";
+			uses reportQuantity;
+		}
+		leaf periodicMaxReportCell {
+			description "Indicates the maximum number of non-serving cells to include in the measurement report";
+			type uint8;
+			mandatory false;
+			config true;   	
+		}
+		leaf periodicInculdeBeamMeasurements {
+			description "To indicate beam measurement if included or not";
+			type boolean;
+			mandatory false;
+			config true;   	
+		} 
+	}
+
+	grouping periodicReport {
+		description "Contains the information about periodic report";
+		uses periodicReportConfig;
+		leaf useWhiteCellList {
+			description "To indicate whether to use white cell list or not";
+			type boolean;
+			mandatory false;
+			config true;   	
+		}
+	} 
+
+
+	grouping reportConfigToAddMod
+	{
+		description "Contains information about report configuration to add or modify";
+		leaf measObjectId {
+			description "Indicates the identifier of measurement object";
+			type uint8 {
+				range "1..64" {
+					error-message "measObjectId value should be in between 1 to 64";
+				}
+			}
+			mandatory false;
+			config true;   	
+		}
+		leaf reportConfigId {
+			description "Indicates the identifier of report configuration";
+			type uint8 {
+				range "1..64" {
+					error-message "reportConfigId value should be in between 1 to 64";
+				}
+			}
+		}
+		leaf reportConfigType {
+			description "Indicates the type of report configuration";
+			type reportConfigType;
+			mandatory false;
+			config true;   	
+		}
+		container reportConfigNr {
+			description "Contains the information about report configuration new radio";
+			leaf reportType {
+				description "Indicates the type of report";
+				type reportType;
+				mandatory false;
+				config true;   	
+			}
+			choice configType {
+				mandatory false;
+				config true;   	
+				case CFG_PERIODICAL{
+					container periodicReport {
+						uses periodicReport;
+					}
+				}
+				case CFG_EVENT_TRIGGERED {
+					container eventReport {
+						uses eventReport;
+					}
+				}
+			}
+		}
+	} 
+
+	grouping measIdToAddMod
+	{
+		description "Contains the information about measurement identifier to add or modify";
+		leaf measId {
+			description "Indicates the identifier of measurement";
+			type uint8;
+		}
+		leaf measObjectId {
+			description "Indicates the identifier of measurement object";
+			type uint8 {
+				range "1..64" {
+					error-message "measObjectId value should be in between 1 to 64";
+				}
+			}
+			mandatory false;
+			config true;   	
+		}
+		leaf reportConfigId {
+			description "Indicates the identifier of report configuration";
+			type uint8 {
+				range "1..64" {
+					error-message "reportConfigId value should be in between 1 to 64";
+				}
+			}
+			mandatory false;
+			config true;   	
+		}
+	} 
+
+	grouping gnbCellCuMeasVsConfig{
+		description "Contains the information about vendor specific data container Cell_CU Measurement";
+		list measObjectToAddMod {
+			max-elements 8; //MAX_MEAS_OBJECT;
+			key measObjectId;
+			uses measObjectToAddMod;
+		}
+		list reportConfigToAddMod {
+			max-elements 8; //MAX_REPORT_CONFIG;
+			key reportConfigId;
+			uses reportConfigToAddMod;
+		}
+		list measIdToAddMod {
+			max-elements 8; //MAX_MEAS_ID;
+			key measId;
+			uses measIdToAddMod;
+		}
+	}
+
+}

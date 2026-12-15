@@ -1,0 +1,12 @@
+.twin-pairing { border:1px solid var(--line); border-radius:10px; padding:12px; margin:0 0 12px; background:transparent; color:#67899566; font-size:var(--type-detail); line-height:1.7; }
+.twin-pairing label {display:block; margin:8px 0;}
+.twin-pairing select {display:block; width:100%; max-width:100%; padding:6px;}
+.twin-unit-list {display:flex; flex-wrap:wrap; gap:12px;}
+.twin-unit-list label {flex:1 1 180px;}
+.topology-page.ran-digital-twin { color-scheme:dark; }
+.topology-page.ran-digital-twin input,.topology-page.ran-digital-twin select,.topology-page.ran-digital-twin textarea { background:#0b1423 !important; color:#67899566 !important; border-color:var(--line) !important; }
+.topology-page.ran-digital-twin button { color:#67899566; }
+.topology-page.ran-digital-twin [role=tooltip] {background:#102034 !important;color:#67899566 !important;border-color:var(--line) !important;}
+
+.twin-inventory-status { max-height:76px; overflow:auto; }
+.twin-unit-list { max-height:180px; overflow:auto; }

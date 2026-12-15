@@ -16,11 +16,61 @@ public class SimulatorService {
     private static final double DEFAULT_UE_HEIGHT_M = 1.5;
     private static final double DEFAULT_A3_OFFSET_DB = 3.0;
     private static final double DEFAULT_A3_HYSTERESIS_DB = 0.0;
+
+    // ============================================================
+    // RF Calibration Parameters
+    // ============================================================
+
+    // Log-normal shadow fading standard deviation
+    // UMi-NLOS 可以先從 4~6 dB 校準
+    private static final double SHADOW_FADING_STD_DB = 4.0;
+
+    // 鄰站實際同頻干擾比例
+    // 1.0 = 鄰站 100% active
+    // 0.5 = 平均約 50% PRB activity
+    private static final double DEFAULT_INTERFERENCE_ACTIVITY = 0.50;
+
+    // 額外的 interference margin
+    // 用來模擬未建模的干擾來源
+    private static final double INTERFERENCE_MARGIN_DB = 2.0;
+
+    // 避免數值異常
+    private static final double MIN_SINR_DB = -20.0;
+    private static final double MAX_SINR_DB = 35.0;
+
+    // Keep the latest actual handover on the UE so polling cannot miss a one-tick event.
+    static CellMeasurementDTO selectServingCell(UserEquipmentDTO ue, List<CellMeasurementDTO> measurements,
+                                                double thresholdDb) {
+        CellMeasurementDTO strongest = measurements.stream()
+                .max(Comparator.comparingDouble(CellMeasurementDTO::getRsrpDbm)).orElseThrow();
+        CellMeasurementDTO previous = measurements.stream()
+                .filter(m -> Objects.equals(m.getRuId(), ue.getServingRuId()))
+                .findFirst().orElse(null);
+        CellMeasurementDTO serving = previous == null ? strongest : previous;
+        if (previous != null && !Objects.equals(previous.getRuId(), strongest.getRuId())
+                && strongest.getRsrpDbm() >= previous.getRsrpDbm() + thresholdDb) {
+            serving = strongest;
+        }
+        if (ue.getServingRuId() != null && !Objects.equals(ue.getServingRuId(), serving.getRuId())) {
+            ue.setHandoverTriggered(true);
+            ue.setHandoverFromRuId(ue.getServingRuId());
+            ue.setHandoverTargetRuId(serving.getRuId());
+            ue.setHandoverRsrpDiffDb(previous == null ? null
+                    : serving.getRsrpDbm() - previous.getRsrpDbm());
+        }
+        return serving;
+    }
+
     private final TopologyService topologyService;   // ← 新增
     private final GnbProvisioningEngineService gnbProvisioningEngineService; // ← 1. 新增引擎欄位
 
-    public SimulatorService(TopologyService topologyService, GnbProvisioningEngineService gnbProvisioningEngine) {  // ← 新增建構子
+    private final RadioRbPolicyService rbPolicy;
+    private final UeThroughputService ueThroughput;
+
+    public SimulatorService(TopologyService topologyService, GnbProvisioningEngineService gnbProvisioningEngine, RadioRbPolicyService rbPolicy, UeThroughputService ueThroughput) {  // ← 新增建構子
         this.topologyService = topologyService;
+        this.rbPolicy = rbPolicy;
+        this.ueThroughput = ueThroughput;
         this.gnbProvisioningEngineService = gnbProvisioningEngine;
     }
 
@@ -71,6 +121,29 @@ public class SimulatorService {
     // ══════════════════════════════════════════════════════════════════
 
     public Topology runSimulation(Topology inputTopology) {
+        return runSimulation(inputTopology, null, true);
+    }
+
+    public Map<String, Number> coverageRadioConfig(Topology input) {
+        double frequency = parseFrequencyToGhz(input.getMeta().getCarrier().getFrequency());
+        int scs = getScsKhz(input);
+        return Map.of("n_prb", lookupNPrb(getBandwidthMhz(input), scs, getFreqScsConfig(input).startsWith("FR2") || frequency >= 24.25),
+                "scs_khz", scs, "noise_figure_db", getNoiseFigureDb(input), "tx_power_dbm", getTxPowerDbm(input));
+    }
+
+    public record RtLink(double channelGainDb, int pathCount) {}
+    public record LinkKey(String ueId, String ruId) {}
+
+    public Topology runSimulation(Topology inputTopology, Map<LinkKey, RtLink> rtLinks, boolean publish) {
+        return calculateTopology(inputTopology, rtLinks, publish, true);
+    }
+
+    /** Stateless Digital Twin prediction: no policy read, publication, deployment or PM write. */
+    public Topology predictTopology(Topology inputTopology) {
+        return calculateTopology(inputTopology, null, false, false);
+    }
+
+    private Topology calculateTopology(Topology inputTopology, Map<LinkKey, RtLink> rtLinks, boolean publish, boolean applyControl) {
         List<RadioUnitDTO> ruList = inputTopology.getRuList();
         List<UserEquipmentDTO> ueList = inputTopology.getUeList();
 
@@ -137,39 +210,60 @@ public class SimulatorService {
 
             // 先算所有 cell 的 path loss / RSRP
             for (RadioUnitDTO ru : ruList) {
-                double pathLossDb = calculate3GppPathLoss(ru, ue, carrierFreqGhz);
-
+                if (Boolean.FALSE.equals(ru.getEnabled()) || Boolean.FALSE.equals(ue.getActive())) continue;
+                WallPropagation.Result wallLoss = WallPropagation.calculate(
+                        ru.getPosition().getXM(), ru.getPosition().getYM(),
+                        ue.getPosition().getXM(), ue.getPosition().getYM(),
+                        inputTopology.getTopology() == null ? null : inputTopology.getTopology().getWalls());
+                RtLink rt = rtLinks == null ? null : rtLinks.get(new LinkKey(ue.getUeId(), ru.getRuId()));
+                if (rtLinks != null && rt == null) throw new IllegalArgumentException("Missing Sionna link for " + ue.getUeId() + "/" + ru.getRuId());
+                if (rt != null && rt.pathCount() == 0) continue;
+                double pathLossDb = calculate3GppPathLoss(ru, ue, parseFrequencyToGhz(ru.getFrequency())) + wallLoss.lossDb();
+                if (rt != null) pathLossDb = -rt.channelGainDb();
+                double txPowerDbm =
+                        ru.getTxPowerDbm() != null
+                                ? ru.getTxPowerDbm()
+                                : totalCellTxPowerDbm;
                 // 單一 PRB 功率 = 總發射功率 - 10log10(PRB數)
                 // 注意：這裡是「每 RB」的簡化模型
-                double rbTxPowerDbm = totalCellTxPowerDbm - 10.0 * Math.log10(nPrb);
+                double rbTxPowerDbm = txPowerDbm - 10.0 * Math.log10(nPrb);
+
+                double shadowFadingDb =
+                        calculateShadowFading(ru, ue);
 
                 double rsrpDbm = rbTxPowerDbm
                         - pathLossDb
-                        + safeAntennaGain(ru);
+                        + safeAntennaGain(ru)
+                        + shadowFadingDb;
 
                 CellMeasurementDTO m = new CellMeasurementDTO();
                 m.setRuId(ru.getRuId());
                 m.setPlmn(ru.getPlmn());
                 m.setPci(ru.getPci());
                 m.setArfcn(ru.getArfcn());
+                m.setFrequency(ru.getFrequency());
+                // Sionna gain already contains EM wall effects; never add fixed wall losses/shadow twice.
+                if (rt != null) rsrpDbm = rbTxPowerDbm + rt.channelGainDb() + safeAntennaGain(ru);
                 m.setPathLossDb(pathLossDb);
+                m.setChannelGainDb(-pathLossDb);
+                m.setPathCount(rt == null ? null : rt.pathCount());
+                m.setWallCount(wallLoss.count());
+                m.setWallLossDb(rt == null ? wallLoss.lossDb() : null);
                 m.setRsrpDbm(rsrpDbm);
                 m.setServing(false);
                 m.setNeighbor(true);
                 measurements.add(m);
             }
-            if (measurements.isEmpty()) continue;
+            if (measurements.isEmpty()) {
+                ue.setCellMeasurements(measurements);
+                ue.setServingRuId(null);
+                ue.setCalculatedRsrp(null); ue.setCalculatedSinr(null);
+                ue.setCqi(0); ue.setMcsIndex(null); ue.setSpectralEfficiency(0.0);
+                continue;
+            }
 
-            // serving cell = RSRP 最大
-            //CellMeasurementDTO serving = measurements.stream()
-            //        .max(Comparator.comparingDouble(CellMeasurementDTO::getRsrpDbm))
-            //        .orElse(measurements.get(0));
-            CellMeasurementDTO serving = ue.getCellMeasurements().stream()
-                .max(Comparator.comparingDouble(CellMeasurementDTO::getRsrpDbm))
-                .orElse(measurements.get(0));
-                //.filter(c -> Boolean.TRUE.equals(c.getServing()))
-                //.findFirst().orElse(null);
-
+            CellMeasurementDTO serving = selectServingCell(
+                    ue, measurements, a3OffsetDb + a3HysteresisDb);
 
             // noise floor：依照「單一 RB」帶寬計算
             double rbBandwidthHz = 12.0 * scsKhz * 1000.0;
@@ -180,7 +274,8 @@ public class SimulatorService {
                 double signalW = dbmToWatt(target.getRsrpDbm());
                 double interferenceW = measurements.stream()
                     .filter(m -> !m.getRuId().equals(target.getRuId()))
-                    .mapToDouble(m -> dbmToWatt(m.getRsrpDbm()))
+                    .filter(m -> Math.abs(RadioFrequency.parseMhz(m.getFrequency()) - RadioFrequency.parseMhz(target.getFrequency())) < 0.001)
+                    .mapToDouble(m -> dbmToWatt(m.getRsrpDbm())* DEFAULT_INTERFERENCE_ACTIVITY)
                     .sum();
                 //double interferenceW = 0.0;
                 //for (CellMeasurementDTO other : measurements) {
@@ -190,8 +285,18 @@ public class SimulatorService {
                 //}
 
                 double noiseW = dbmToWatt(noiseFloorDbm);
-                double sinrDb = wattToDb(signalW / (interferenceW + noiseW));
+                double rawSinrDb =
+                    wattToDb(
+                            signalW /
+                            (interferenceW + noiseW)
+                    );
+                double sinrDb =
+                        rawSinrDb - INTERFERENCE_MARGIN_DB;
 
+                sinrDb = Math.max(
+                        MIN_SINR_DB,
+                        Math.min(MAX_SINR_DB, sinrDb)
+                );
                 target.setSinrDb(sinrDb);
             }
 
@@ -201,27 +306,23 @@ public class SimulatorService {
                 m.setServing(isServing);
                 m.setNeighbor(!isServing);
             }
-            // A3 HO：簡化判斷
-            // 條件：neighbor RSRP >= serving RSRP + offset + hysteresis
-            CellMeasurementDTO hoTarget = measurements.stream()
-                    .filter(m -> !Boolean.TRUE.equals(m.getServing()))
-                    .filter(m -> m.getRsrpDbm() >= serving.getRsrpDbm() + a3OffsetDb + a3HysteresisDb)
-                    .max(Comparator.comparingDouble(CellMeasurementDTO::getRsrpDbm))
-                    .orElse(null);
-
-            boolean handoverTriggered = hoTarget != null;
-
             // 回填 UE
 
             ue.setCalculatedRsrp(serving.getRsrpDbm());
             ue.setCalculatedSinr(serving.getSinrDb());
+            LinkAdaptation.Result link = LinkAdaptation.fromSinr(serving.getSinrDb());
+            ue.setCqi(link.cqi());
+            ue.setMcsIndex(link.mcsIndex());
+            ue.setSpectralEfficiency(link.spectralEfficiency());
             ue.setCellMeasurements(measurements);
             ue.setServingRuId(serving.getRuId());
-            ue.setHandoverTriggered(handoverTriggered);
-            ue.setHandoverTargetRuId(handoverTriggered ? hoTarget.getRuId() : null);
+
             // ====================== 新增：吞吐量與 RB 資源分配計算 ======================
             //calculateUePerformanceMetrics(ue, serving, cellBandwidthMhz, scsKhz, tddPattern, prbCount ,28);
-            applyUePerformanceMetrics(ue, serving, cellDlPeakMbps, cellUlPeakMbps, nPrb);
+            //////applyUePerformanceMetrics(ue, serving, cellDlPeakMbps, cellUlPeakMbps, nPrb);
+            // Throughput / PRB 不在這裡逐 UE 計算。
+            // 等所有 UE 完成 Serving Cell selection 後，
+            // 再由 Cell Scheduler 統一分配。
             // ==========================================================================
 
             // 建立 serving edge
@@ -230,7 +331,20 @@ public class SimulatorService {
             edge.setServingRu(serving.getRuId());
             newEdges.add(edge);
         }
-
+        // ============================================================
+        // Cell Resource Scheduling
+        //
+        // 所有 UE 已完成：
+        // RSRP / SINR / Serving RU / HO
+        //
+        // 現在才依 Serving RU(Cell) 統一分配 PRB / Throughput
+        // ============================================================
+        try {
+            if (applyControl) rbPolicy.applyTopology(inputTopology, nPrb);
+            ueThroughput.applyTopology(inputTopology);
+        } catch (Exception e) {
+            throw new IllegalStateException("UE RB／吞吐量計算失敗", e);
+        }
         // ====== 更新 topology ======
         TopologyData topologyData = new TopologyData();
         topologyData.setNRu(ruList.size());
@@ -238,18 +352,19 @@ public class SimulatorService {
         topologyData.setEdgeList(newEdges);
 
         // ==================== 新增：存入 TopologyService ====================
-        topologyService.setCurrentTopology(inputTopology);
+        if (publish) topologyService.setCurrentTopology(inputTopology);
         // ================================================================
         // ==================== 🔥 新增：同步部署到 K8s 叢集 ====================
-        try {
+        //try {
             // 當前 inputTopology 內部的 RU 已經被 initializeRuStaticConfig 補滿了 PCI, PLMN 等參數
-            gnbProvisioningEngineService.deployTopology(inputTopology);
-        } catch (Exception e) {
+            //gnbProvisioningEngineService.deployTopology(inputTopology);
+        //} catch (Exception e) {
             // 用 try-catch 包起來，避免 K8s 環境有問題時連帶導致模擬功能壞掉
-            System.err.println("🚨 K8s 自動部署失敗，但模擬計算仍正常回傳: " + e.getMessage());
-            e.printStackTrace();
-        }
+            //System.err.println("🚨 K8s 自動部署失敗，但模擬計算仍正常回傳: " + e.getMessage());
+            //e.printStackTrace();
+        //}
         // ====================================================================
+        topologyData.setWalls(inputTopology.getTopology() == null ? null : inputTopology.getTopology().getWalls());
         inputTopology.setTopology(topologyData);
         return inputTopology;
     }
@@ -287,6 +402,129 @@ public class SimulatorService {
         return new double[]{dl, ul};
     }
     
+    /**
+     * Cell-level Resource Scheduler
+     *
+     * 1 RU = 1 Cell
+     *
+     * 同一 Cell 的所有 UE 共用：
+     * - DL Cell Peak Throughput
+     * - UL Cell Peak Throughput
+     * - PRB Pool
+     *
+     * 保證：
+     * Σ UE DL Throughput <= Cell DL Capacity
+     * Σ UE UL Throughput <= Cell UL Capacity
+     */
+    public static int configuredPrbCount(int bandwidthMhz, int scsKhz, boolean fr2) {
+        return PRB_TABLE.getOrDefault(bandwidthMhz + "_" + scsKhz + (fr2 ? "_FR2" : ""), -1);
+    }
+
+    /**
+     * Max-Min Fair Throughput Allocation
+     *
+     * capacityMbps:
+     * Cell 可用總 Throughput
+     *
+     * downlink:
+     * true  -> DL demand
+     * false -> UL demand
+     */
+    private Map<UserEquipmentDTO, Double> maxMinAllocate(
+            List<UserEquipmentDTO> users,
+            double capacityMbps,
+            boolean downlink) {
+
+        Map<UserEquipmentDTO, Double> allocation =
+                new LinkedHashMap<>();
+
+        if (users == null ||
+            users.isEmpty() ||
+            capacityMbps <= 0) {
+
+            return allocation;
+        }
+
+        for (UserEquipmentDTO ue : users) {
+            allocation.put(ue, 0.0);
+        }
+
+        List<UserEquipmentDTO> remaining =
+                new ArrayList<>(users);
+
+        double remainingCapacity =
+                capacityMbps;
+
+        while (!remaining.isEmpty() &&
+            remainingCapacity > 1e-9) {
+
+            double fairShare =
+                    remainingCapacity /
+                    remaining.size();
+
+            double allocatedThisRound =
+                    0.0;
+
+            List<UserEquipmentDTO> nextRound =
+                    new ArrayList<>();
+
+            for (UserEquipmentDTO ue : remaining) {
+
+                if (ue.getTraffic() == null) {
+                    continue;
+                }
+
+                double demand =
+                        downlink
+                        ? ue.getTraffic().getDlDemandMbps()
+                        : ue.getTraffic().getUlDemandMbps();
+
+                double alreadyAllocated =
+                        allocation.getOrDefault(
+                                ue,
+                                0.0
+                        );
+
+                double remainingDemand =
+                        Math.max(
+                                0.0,
+                                demand - alreadyAllocated
+                        );
+
+                double amount =
+                        Math.min(
+                                fairShare,
+                                remainingDemand
+                        );
+
+                allocation.put(
+                        ue,
+                        alreadyAllocated + amount
+                );
+
+                allocatedThisRound += amount;
+
+                if (remainingDemand - amount > 1e-9) {
+                    nextRound.add(ue);
+                }
+            }
+
+            remainingCapacity -=
+                    allocatedThisRound;
+
+            if (allocatedThisRound <= 1e-9) {
+                break;
+            }
+
+            remaining =
+                    nextRound;
+        }
+
+        return allocation;
+    }
+    private double round2(double value) {
+        return Math.round(value * 100.0) / 100.0;
+    }
      /**
      * 把 Cell 峰值分配給 UE，依照 UE 需求計算實際速率和 RB 使用率
      */
@@ -445,11 +683,15 @@ public class SimulatorService {
             String tddPattern) {
 
         String plmn = getPlmn(topology);
-        int arfcn = calculateNrarfcn(carrierFreqGhz);
+        //int arfcn = calculateNrarfcn(carrierFreqGhz);
 
         List<RadioUnitDTO> ruList = topology.getRuList();
         for (int i = 0; i < ruList.size(); i++) {
             RadioUnitDTO ru = ruList.get(i);
+
+            if (ru.getFrequency() == null || ru.getFrequency().isBlank()) {
+                ru.setFrequency(carrierFreqGhz * 1000.0 + " MHz");
+            }
 
             // PLMN：通常是設定值，不是算出來的
             if (ru.getPlmn() == null || ru.getPlmn().isBlank()) {
@@ -461,10 +703,8 @@ public class SimulatorService {
                 ru.setPci((i * 3) % 1008);
             }
 
-            // ARFCN：若未設定，使用頻率估算
-            if (ru.getArfcn() == null) {
-                ru.setArfcn(arfcn);
-            }
+            // Frequency is authoritative; derive the nearest NR global raster channel.
+            ru.setArfcn(RadioFrequency.toArfcn(parseFrequencyToGhz(ru.getFrequency()) * 1000.0));
 
             // Tx Power：若未設定，沿用 topology 的設定值
             if (ru.getTxPowerDbm() == null) {
@@ -489,7 +729,10 @@ public class SimulatorService {
         double dy = ru.getPosition().getYM() - ue.getPosition().getYM();
 
         double ruHeight = ru.getPosition().getHeightM() > 0 ? ru.getPosition().getHeightM() : 10.0;
-        double dz = ruHeight - DEFAULT_UE_HEIGHT_M;
+        Double configuredHeight = ue.getPosition().getHeightM();
+        double ueHeight = configuredHeight != null && Double.isFinite(configuredHeight) && configuredHeight > 0
+                ? configuredHeight : DEFAULT_UE_HEIGHT_M;
+        double dz = ruHeight - ueHeight;
 
         double d3d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         d3d = Math.max(d3d, 10.0);
@@ -498,7 +741,7 @@ public class SimulatorService {
         return 35.3 * Math.log10(d3d)
                 + 22.4
                 + 21.3 * Math.log10(freqGhz)
-                - 0.3 * (DEFAULT_UE_HEIGHT_M - 1.5);
+                - 0.3 * (ueHeight - 1.5);
     }
 
     private double calculateNoiseFloorDbm(double bandwidthHz, double noiseFigureDb) {
@@ -506,7 +749,26 @@ public class SimulatorService {
                 + 10.0 * Math.log10(bandwidthHz)
                 + noiseFigureDb;
     }
+    private double calculateShadowFading(
+            RadioUnitDTO ru,
+            UserEquipmentDTO ue) {
 
+        if (SHADOW_FADING_STD_DB <= 0) {
+            return 0.0;
+        }
+
+        // 使用固定 seed，避免每次 simulation 結果完全亂跳
+        String key =
+                String.valueOf(ru.getRuId())
+                + "_"
+                + String.valueOf(ue.getUeId());
+
+        long seed = key.hashCode();
+
+        Random random = new Random(seed);
+
+        return random.nextGaussian() * SHADOW_FADING_STD_DB;
+    }
     private double dbmToWatt(double dbm) {
         return Math.pow(10.0, (dbm - 30.0) / 10.0);
     }
@@ -567,20 +829,20 @@ public class SimulatorService {
 
 
 
-    private int calculateNrarfcn(double frequencyGhz) {
+    //private int calculateNrarfcn(double frequencyGhz) {
         // 簡化估算：適合你目前做模擬配置使用
         // 若你已知 band，建議直接由 band table 給值
-        double frequencyMhz = frequencyGhz * 1000.0;
+        //double frequencyMhz = frequencyGhz * 1000.0;
 
         // n78 常見區間大約 3300~3800 MHz
-        if (frequencyMhz >= 3300.0 && frequencyMhz <= 3800.0) {
+        //if (frequencyMhz >= 3300.0 && frequencyMhz <= 3800.0) {
             // 粗略線性 mapping，足夠做 simulator config
-            return (int) Math.round((frequencyMhz - 3300.0) * 5.0 + 620000);
-        }
+            //return (int) Math.round((frequencyMhz - 3300.0) * 5.0 + 620000);
+        //}
 
         // generic fallback
-        return (int) Math.round((frequencyMhz - 3000.0) * 66.6667 + 600000);
-    }
+        //return (int) Math.round((frequencyMhz - 3000.0) * 66.6667 + 600000);
+    //}
 
     private double getTxPowerDbm(Topology topology) {
         if (topology.getMeta() != null && topology.getMeta().getTxPowerDbm() != null) {
@@ -704,9 +966,21 @@ public class SimulatorService {
                 && !topology.getMeta().getPlmn().isBlank()) {
             return topology.getMeta().getPlmn().trim();
         }
-        return "46692";
+        return "99966";
     }
-
+    private Integer getArfcn(Topology topology) {
+        if (topology.getMeta() != null
+                && topology.getMeta().getCarrier() != null
+                && topology.getMeta().getCarrier().getArfcn() != null) {
+            
+            // 如果 Carrier 裡面的 arfcn 是 Integer
+            return topology.getMeta().getCarrier().getArfcn();
+            
+            // 💡 如果 Carrier 裡面的 arfcn 是 String，請改用下面這行進行轉換：
+            // return Integer.parseInt(topology.getMeta().getCarrier().getArfcn().trim());
+        }
+        return 620000; // 預設 ARFCN 整數值（例如 n78 頻段）
+    }
     /**
      * 計算 UE 的 DL/UL Throughput、RB Utilization 與資源分配
      */

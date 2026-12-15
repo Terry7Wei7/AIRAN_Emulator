@@ -1,7 +1,8 @@
 // src/api/api.js
 // 所有 API 呼叫集中在此，對應 Spring Boot Controllers
 
-const BASE = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+//const BASE = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+const BASE = process.env.REACT_APP_API_URL || '';
 
 // ── Generic fetch wrapper ─────────────────────────────────────
 async function req(path, init) {
@@ -15,7 +16,12 @@ async function req(path, init) {
   }
   return res.json();
 }
-
+// Topology Builder：執行拓樸模擬 + 自動部署 E2 Agent
+export const runTopologySimulation = (sceneId, topology) =>
+  req(`/api/topology/simulate?sceneId=${sceneId}`, {
+    method: 'POST',
+    body: JSON.stringify(topology),
+  });
 // ── API functions ─────────────────────────────────────────────
 
 // 1. Telemetry
@@ -58,3 +64,10 @@ export const deployStrategy = (params) =>
 
 export const getStrategyRecords = (limit = 20) =>
   req(`/api/strategy/records?limit=${limit}`);
+export const getSavedScenes = () => req('/api/scenes');
+export const getSimulationRuntimes = () => req('/api/simulation-runtime');
+
+export const getRadioControlTargets = sceneId => req(`/api/strategy/radio-control/targets/${sceneId}`);
+export const previewRadioControl = (sceneId, radioControl, expectedRunId) => req('/api/strategy/radio-control/preview', {
+  method: 'POST', body: JSON.stringify({ sceneId: Number(sceneId), radioControl, expectedRunId }),
+});

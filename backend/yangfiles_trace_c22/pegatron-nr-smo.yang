@@ -1,0 +1,13 @@
+module pegatron-nr-smo {
+  yang-version 1.1;
+  namespace "urn:rdns:com:pegatron:nr-smo:1.0";
+  prefix "pegatron-nr-smo";
+  revision 2021-04-24;
+
+  container SMO {
+    leaf TxPower {
+        type int16;
+        description "TxPower";
+    }
+  }
+}
